@@ -2,7 +2,7 @@
 import asyncio, json, os, sys, subprocess, time, socket
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=os.path.join(ROOT,"docs"); OUT=os.path.join(ROOT,"build","qa"); os.makedirs(OUT,exist_ok=True)
-PAGES=[f for f in sorted(os.listdir(D)) if f.endswith(".html")]
+PAGES=[f for f in sorted(os.listdir(D)) if f.endswith(".html") and (not os.environ.get("ONLY") or f[:-5] in os.environ["ONLY"].split(","))]
 WIDTHS=[int(x) for x in os.environ.get("WIDTHS","360,390,768,1024,1440").split(",")]
 CHECK=r"""()=>{const de=document.documentElement,vw=de.clientWidth,res={sw:de.scrollWidth,vw:vw,off:[],clip:[],hdr:[]};
 const scrollers=n=>{for(let p=n.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(/(auto|scroll|hidden|clip)/.test(s.overflowX)&&p!==document.body&&p!==de)return true;if(p.id==='toc'||p.id==='navdrop')return true}return false};
@@ -80,7 +80,7 @@ async def run_page(pg, url, f, w, errs):
     await safe_click(pg, pg.locator("#markbtn2"), log, "markbtn2")
     await safe_click(pg, pg.locator("#themebtn"), log, "theme"); await safe_click(pg, pg.locator("#themebtn"), log, "theme2")
     # 4 经文弹窗（和合本修订版）：每页抽样 6 处；打开→内容→越界→再点同一处关闭；点外部关闭；Esc 关闭；手机为底部抽屉
-    vs=pg.locator("main .vr[data-r]"); n=await vs.count(); stats["vr"]=n; stats["vr_ok"]=0
+    stats["vr"]=await pg.locator("main .vr[data-r]").count(); vs=pg.locator("main .vr[data-r]:not(.fb .vr):visible"); n=await vs.count(); stats["vr_ok"]=0
     PS="(()=>{const p=document.querySelector('#vpop');if(!p||p.hidden)return null;const r=p.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,vw:document.documentElement.clientWidth,vh:innerHeight,sheet:p.classList.contains('sheet'),txt:p.querySelector('.vpbd').textContent}})()"
     picks=sorted(set([0,n-1]+[k*n//6 for k in range(6)])) if n else []
     for k,i in enumerate(picks):
@@ -88,6 +88,7 @@ async def run_page(pg, url, f, w, errs):
         if not await safe_click(pg, el, log, "vr"): continue
         try: await pg.wait_for_function("(()=>{const p=document.querySelector('#vpop');return p&&!p.hidden&&!/载入经文/.test(p.textContent)})()",timeout=4000)
         except Exception: log.append("popover not loaded "+(await el.get_attribute("data-r") or "")); continue
+        await pg.wait_for_timeout(450)
         r=await pg.evaluate(PS)
         if not r: log.append("popover missing"); continue
         if r["l"]<-1 or r["r"]>r["vw"]+1 or r["b"]>r["vh"]+1 or r["t"]<0: log.append(f"popover overflow {r['l']:.0f},{r['r']:.0f},{r['t']:.0f},{r['b']:.0f}")
@@ -96,17 +97,20 @@ async def run_page(pg, url, f, w, errs):
         else: stats["vr_ok"]+=1
         m=k%3
         if m==0:
-            await el.click(timeout=3000, force=True); await pg.wait_for_timeout(120)
+            try: await el.click(timeout=3000)
+            except Exception as ex: log.append("re-click blocked "+str(ex)[:60])
+            await pg.wait_for_timeout(120)
             if await pg.evaluate(PS): log.append("re-click did not close")
         elif m==1:
             await pg.keyboard.press("Escape"); await pg.wait_for_timeout(80)
             if await pg.evaluate(PS): log.append("Esc did not close")
         else:
-            await pg.mouse.click(4, 120 if w>=600 else 70); await pg.wait_for_timeout(120)
+            await pg.evaluate("(()=>{const r=document.querySelector('#vpop').getBoundingClientRect(),vw=innerWidth;for(const y of [140,200,260,320]){const e=document.elementFromPoint(vw-6,y)||document.elementFromPoint(6,y);if(e&&e.closest('main')&&!e.closest('.vr,a,button,#vpop,summary,.hot')&&(y<r.top||y>r.bottom)){e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));return}}document.querySelector('main').click()})()"); await pg.wait_for_timeout(120)
             if await pg.evaluate(PS): log.append("outside click did not close")
     if n:  # 键盘：Enter 打开，Esc 关闭
-        await vs.first.focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(200)
-        if not await pg.evaluate(PS): log.append("keyboard Enter did not open")
+        await pg.keyboard.press("Escape"); await pg.wait_for_timeout(100)
+        await vs.first.focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(300)
+        if not await pg.evaluate(PS): log.append("keyboard Enter did not open: "+str(await pg.evaluate("[document.activeElement.className,document.activeElement.dataset.r,window.__verse&&!!window.__verse.cur]")))
         await pg.keyboard.press("Escape")
     # 5 expand all details, flip all cards
     stats["details"]=await pg.evaluate("(()=>{const d=[...document.querySelectorAll('main details')];d.forEach(x=>x.open=true);return d.length})()")

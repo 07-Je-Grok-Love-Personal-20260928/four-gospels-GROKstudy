@@ -43,28 +43,28 @@ function ensure(){if(pop)return pop;pop=document.createElement('div');pop.id='vp
 function place(adj){if(!cur||!pop||pop.hidden)return;var rs=cur.getClientRects(),vw=document.documentElement.clientWidth,vh=innerHeight;
   var r=rs[0]||cur.getBoundingClientRect();if(cur._px!=null){for(var i=0;i<rs.length;i++){var x=rs[i];if(cur._px>=x.left-2&&cur._px<=x.right+2&&cur._py>=x.top-2&&cur._py<=x.bottom+2){r=x;break}}}
   var sheet=vw<600;pop.classList.toggle('sheet',sheet);
-  if(sheet){pop.style.left='';pop.style.top='';pop.style.maxHeight='';if(adj){var lim=vh-pop.offsetHeight-14;if(r.bottom>lim&&r.top>70){var dy=Math.min(r.bottom-lim+8,r.top-70);lastY+=dy;scrollBy({top:dy,behavior:'smooth'})}}return}
+  if(sheet){pop.style.left='';pop.style.top='';pop.style.maxHeight='';if(adj){var lim=vh-pop.offsetHeight-14;if(r.bottom>lim&&r.top>70){var dy=Math.min(r.bottom-lim+8,r.top-70),de=document.documentElement,room=de.scrollHeight-vh-scrollY;if(dy>room){de.style.setProperty('--vpad',Math.ceil(dy-room+8)+'px');de.classList.add('vsheet')}lastY+=dy;scrollBy({top:dy,behavior:'smooth'})}}return}
   if(r.bottom<56||r.top>vh){close();return}
   var w=pop.offsetWidth,x0=Math.min(Math.max(8,r.left+r.width/2-w/2),vw-w-8),below=vh-r.bottom-14,above=r.top-14-60;
   var mh=Math.max(170,Math.min(440,Math.max(below,above)));pop.style.maxHeight=mh+'px';var h=pop.offsetHeight;
   var up=below<h&&above>below,y=up?r.top-h-10:r.bottom+10;
   pop.classList.toggle('up',up);pop.style.left=x0+'px';pop.style.top=Math.max(62,Math.min(y,vh-h-6))+'px';
   pop.querySelector('.vpa').style.left=Math.min(w-22,Math.max(12,r.left+r.width/2-x0-7))+'px'}
-function open(el){var r=parse(el.dataset.r||'');if(!r)return;var p=ensure();
+function open(el){var r=parse(el.dataset.r||'');if(!r)return;var p=ensure();var q0=el.getBoundingClientRect();if(q0.bottom<60||q0.top>innerHeight-40)try{el.scrollIntoView({block:'center',behavior:'instant'})}catch(x){el.scrollIntoView()}
   if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false')}
   cur=el;el.classList.add('on');el.setAttribute('aria-expanded','true');el.setAttribute('aria-controls','vpop');
   var tt=title(r);p.setAttribute('aria-label',tt+'（和合本修订版）');p.querySelector('.vpt').textContent=tt;p.querySelector('.vpl').href=url(r);p._txt='';
   var bd=p.querySelector('.vpbd');bd.innerHTML='<p class="vpx vpld">载入经文…</p>';p.classList.remove('in');p.hidden=false;lastY=scrollY;
   place();requestAnimationFrame(function(){p.classList.add('in')});
   load(r.b).then(function(d){if(cur!==el)return;var o=body(r,d);bd.innerHTML=o.h;p._txt=o.t;p.querySelector('.vpk').hidden=!o.t;bd.scrollTop=0;place(true)})}
-function close(focus){if(!pop||pop.hidden)return;pop.classList.remove('in');pop.hidden=true;pop.style.transform='';if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false');if(focus)try{cur.focus({preventScroll:true})}catch(e){}}cur=null}
+function close(focus){if(!pop||pop.hidden)return;document.documentElement.classList.remove('vsheet');pop.classList.remove('in');pop.hidden=true;pop.style.transform='';if(cur){cur.classList.remove('on');cur.setAttribute('aria-expanded','false');if(focus)try{cur.focus({preventScroll:true})}catch(e){}}cur=null}
 function act(el,e){e.preventDefault();e.stopPropagation();if(el===cur){close();return}el._px=e.clientX!=null&&e.detail?e.clientX:null;el._py=e.clientY;open(el)}
 document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('.vr[data-r]');if(el){act(el,e);return}if(pop&&!pop.hidden&&!pop.contains(e.target))close()},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){close(true);return}var el=e.target.closest&&e.target.closest('.vr[data-r]');if(el&&(e.key==='Enter'||e.key===' '))act(el,e)});
 /* 预取：悬停 / 按下 / 聚焦时先载入该卷 */
 function pre(e){var el=e.target.closest&&e.target.closest('.vr[data-r]');if(el){var b=(el.dataset.r||'').split('.')[0];if(b)load(b)}}
 document.addEventListener('pointerover',pre,{passive:true});document.addEventListener('pointerdown',pre,{passive:true});document.addEventListener('focusin',pre);
-addEventListener('scroll',function(){if(!cur||raf)return;raf=requestAnimationFrame(function(){raf=0;if(pop.classList.contains('sheet')){if(Math.abs(scrollY-lastY)>innerHeight*0.9)close();return}place()})},{passive:true});
+addEventListener('scroll',function(){if(!cur||raf)return;raf=requestAnimationFrame(function(){raf=0;if(pop.classList.contains('sheet')){var q=cur.getBoundingClientRect();if(Math.abs(scrollY-lastY)>innerHeight*0.9&&(q.bottom<0||q.top>innerHeight))close();return}place()})},{passive:true});
 addEventListener('resize',function(){if(cur)place()},{passive:true});
 window.__verse={open:open,close:function(){close()},get cur(){return cur}};
 })();
