@@ -49,7 +49,7 @@ def imap(pid, title, modes, parts, threads, items, note):
     body = "".join(f'<div class="im-pane" data-pane="{k}" role="tabpanel"{"" if i == 0 else " hidden"}>{h}</div>' for i, (k, h) in enumerate(panes))
     key = "".join(f'<span style="--c:{c}"><i></i>{esc(n)}</span>' for n, c, _, _ in parts)
     return (f'<h2 id="imap">🧩 图标记忆地图</h2><div class="imap glass" id="imap-{pid}" data-im="{pid}">'
-            f'<div class="im-h"><b>{esc(title)}</b><span class="im-k">{key}</span></div>'
+            f'<div class="im-h"><b class="noref">{esc(title)}</b><span class="im-k">{key}</span></div>'
             f'<div class="im-bar"><div class="im-tabs" role="tablist" aria-label="记忆地图模式">{tabs}</div>'
             f'<button type="button" class="im-play btn sm" aria-pressed="false" title="按顺序逐个点亮，边看边背">▶ 串讲</button></div>'
             f'{body}<p class="im-cap" aria-live="polite">👆 点图块：{"看经文（和合本修订版）" if items[0].get("ref") else "跳到对应段落"}；▶ 串讲逐个点亮。</p>'

@@ -146,6 +146,54 @@ async def run_page(pg, url, f, w, errs):
         await pg.route("**/*youtube*/**", lambda r: r.fulfill(status=200, body="<html></html>", content_type="text/html"))
         await safe_click(pg, vb.first, log, "vid"); await pg.wait_for_timeout(200)
         if not await pg.locator(".vid.on iframe").count(): log.append("video iframe not inserted")
+    # 8c v2.3.0 图标记忆地图：五种模式逐个切换两轮；一屏图块逐个点开再点收起；其他模式抽样；检查图块文字不被截断、不越界；串讲开始/停止
+    im=pg.locator(".imap")
+    if await im.count():
+        stats["im_tiles"]=0; stats["im_clicks"]=0
+        await im.scroll_into_view_if_needed()
+        tabs=im.locator(".im-tab"); nt=await tabs.count(); stats["im_tabs"]=nt
+        TRUNC="""m=>{const vw=document.documentElement.clientWidth,mr=m.getBoundingClientRect(),bad=[];const p=m.querySelector('.im-pane:not([hidden])');
+          p.querySelectorAll('.im-t,.im-kw').forEach(t=>{const r=t.getBoundingClientRect();if(r.right>mr.right+1||r.left<mr.left-1||r.right>vw)bad.push('out:'+t.textContent.slice(0,8));
+            t.querySelectorAll('small,span,b,em').forEach(x=>{if(x.scrollWidth>x.clientWidth+1&&getComputedStyle(x).display!=='inline')bad.push('trunc:'+x.textContent.slice(0,8))});
+            if(t.scrollHeight>t.clientHeight+2||t.scrollWidth>t.clientWidth+2)bad.push('clip:'+t.textContent.slice(0,8))});
+          const ts=[...p.querySelectorAll('.im-t,.im-kw')].map(t=>t.getBoundingClientRect());
+          for(let i=0;i<ts.length;i++)for(let j=i+1;j<Math.min(ts.length,i+8);j++){const a=ts[i],b=ts[j];if(a.right>b.left+1&&b.right>a.left+1&&a.bottom>b.top+1&&b.bottom>a.top+1)bad.push('overlap '+i+'/'+j)}
+          return {bad:bad.slice(0,5),n:ts.length,h:p.getBoundingClientRect().height}}"""
+        for rnd in range(2):
+            for k in range(nt):
+                await safe_click(pg, tabs.nth(k), log, "im-tab"); await pg.wait_for_timeout(420)
+                name=await tabs.nth(k).get_attribute("data-pane")
+                vis=await im.evaluate("(m,n)=>{const p=m.querySelector('.im-pane:not([hidden])');return p&&p.dataset.pane===n&&m.querySelectorAll('.im-pane:not([hidden])').length===1}", name)
+                if not vis: log.append("imap pane not switched "+name)
+                r=await im.evaluate(TRUNC)
+                if r["bad"]: log.append(f"imap {name}: {r['bad']}")
+                if rnd==0 and name=="fit": stats["im_tiles"]=r["n"]; stats["im_fit_h"]=round(r["h"])
+                # 点图块
+                tl=im.locator(".im-pane:not([hidden]) .im-t, .im-pane:not([hidden]) .im-kw"); n=await tl.count()
+                idx=list(range(n)) if (name=="fit" and rnd==0) else sorted(set([0,n//2,n-1]))
+                for i in idx:
+                    t=tl.nth(i); href=await t.get_attribute("href"); isref=await t.get_attribute("data-r")
+                    if href and not href.startswith("#"):
+                        if not os.path.exists(os.path.join(D,href.split("#")[0])): log.append("imap bad link "+href)
+                        continue
+                    if not await safe_click(pg, t, log, "im-tile"): continue
+                    stats["im_clicks"]+=1
+                    if isref:
+                        await pg.wait_for_timeout(180)
+                        if not await pg.evaluate("(()=>{const p=document.querySelector('#vpop');return p&&!p.hidden})()"): log.append("imap tile popover not open "+isref)
+                        try: await t.click(timeout=2500)
+                        except Exception: await pg.keyboard.press("Escape")
+                        await pg.wait_for_timeout(120)
+                        if await pg.evaluate("(()=>{const p=document.querySelector('#vpop');return p&&!p.hidden})()"): log.append("imap tile re-click did not close "+isref); await pg.keyboard.press("Escape")
+                    else:
+                        await pg.wait_for_timeout(150)
+                        if href and await pg.evaluate("h=>!document.querySelector(h)",href): log.append("imap anchor missing "+href)
+                        await im.scroll_into_view_if_needed()
+        await safe_click(pg, tabs.nth(0), log, "im-tab0")
+        pb=im.locator(".im-play"); await safe_click(pg, pb, log, "im-play"); await pg.wait_for_timeout(1700)
+        if not await im.locator(".im-t.on, .im-kw.on").count(): log.append("imap play did not highlight")
+        await safe_click(pg, pb, log, "im-stop")
+        if await im.locator(".im-t.on, .im-kw.on").count(): log.append("imap play did not stop")
     # 9 map modules
     mods=pg.locator(".mapmod"); nm=await mods.count(); stats["maps"]=nm; stats["map_ok"]=0
     for i in range(nm):
