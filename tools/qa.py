@@ -80,7 +80,7 @@ async def run_page(pg, url, f, w, errs):
     await safe_click(pg, pg.locator("#markbtn2"), log, "markbtn2")
     await safe_click(pg, pg.locator("#themebtn"), log, "theme"); await safe_click(pg, pg.locator("#themebtn"), log, "theme2")
     # 4 经文弹窗（和合本修订版）：每页抽样 6 处；打开→内容→越界→再点同一处关闭；点外部关闭；Esc 关闭；手机为底部抽屉
-    stats["vr"]=await pg.locator("main .vr[data-r]").count(); vs=pg.locator("main .vr[data-r]:not(.fb .vr):visible"); n=await vs.count(); stats["vr_ok"]=0
+    stats["vr"]=await pg.locator("main .vr[data-r]").count(); vs=pg.locator("main .vr[data-r]:not(.fb .vr):not(.sa .vr):visible"); n=await vs.count(); stats["vr_ok"]=0
     PS="(()=>{const p=document.querySelector('#vpop');if(!p||p.hidden)return null;const r=p.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,vw:document.documentElement.clientWidth,vh:innerHeight,sheet:p.classList.contains('sheet'),txt:p.querySelector('.vpbd').textContent}})()"
     picks=sorted(set([0,n-1]+[k*n//6 for k in range(6)])) if n else []
     for k,i in enumerate(picks):
@@ -137,6 +137,10 @@ async def run_page(pg, url, f, w, errs):
         if await loc.count(): await safe_click(pg, loc.first, log, sel)
     if await pg.locator(".sa").count():
         if await pg.locator(".sa-s.on").count()!=await pg.locator(".sa").count(): log.append("story anim no active scene")
+        if await safe_click(pg, pg.locator(".sa-s.on .vr").first, log, "sa-vr"):
+            await pg.wait_for_timeout(300)
+            if not await pg.evaluate("(()=>{const p=document.querySelector('#vpop');return p&&!p.hidden})()"): log.append("story ref popover did not open")
+            await pg.keyboard.press("Escape")
     vb=pg.locator(".vid-play"); stats["vids"]=await vb.count()
     if stats["vids"]:
         await pg.route("**/*youtube*/**", lambda r: r.fulfill(status=200, body="<html></html>", content_type="text/html"))

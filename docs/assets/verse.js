@@ -42,6 +42,7 @@ function ensure(){if(pop)return pop;pop=document.createElement('div');pop.id='vp
   var sy=null;pop.addEventListener('touchstart',function(e){if(!pop.classList.contains('sheet'))return;var bd=pop.querySelector('.vpbd');if(e.target.closest('.vpbd')&&bd.scrollTop>0)return;sy=e.touches[0].clientY},{passive:true});
   pop.addEventListener('touchmove',function(e){if(sy==null)return;var dy=e.touches[0].clientY-sy;if(dy>0)pop.style.transform='translateY('+dy+'px)'},{passive:true});
   pop.addEventListener('touchend',function(e){if(sy==null)return;var dy=(e.changedTouches[0]||{}).clientY-sy;sy=null;pop.style.transform='';if(dy>70)close()},{passive:true});
+  if(window.ResizeObserver){var rh=0;new ResizeObserver(function(){if(cur&&!pop.hidden&&Math.abs(pop.offsetHeight-rh)>1){rh=pop.offsetHeight;place()}}).observe(pop)}
   return pop}
 function place(adj){if(!cur||!pop||pop.hidden)return;var rs=cur.getClientRects(),vw=document.documentElement.clientWidth,vh=innerHeight;
   var r=rs[0]||cur.getBoundingClientRect();if(cur._px!=null){for(var i=0;i<rs.length;i++){var x=rs[i];if(cur._px>=x.left-2&&cur._px<=x.right+2&&cur._py>=x.top-2&&cur._py<=x.bottom+2){r=x;break}}}

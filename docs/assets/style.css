@@ -616,3 +616,4 @@ html.scrolling .sky i{animation-play-state:paused}
 
 html.vsheet body{padding-bottom:var(--vpad,0px)}
 @media (max-width:520px){.vr{white-space:normal}}
+.appl{padding:1px 2px}
