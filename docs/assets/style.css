@@ -530,14 +530,14 @@ main h4[id]{scroll-margin-top:calc(var(--hh) + 14px)}
 .p3bar::before{content:"";position:absolute;left:0;right:0;top:40px;height:6px;border-radius:6px;background:var(--line)}
 .p3fill{position:absolute;left:0;top:40px;height:6px;border-radius:6px;width:94%;background:linear-gradient(90deg,var(--term),var(--gold),var(--rose));transform-origin:left;animation:p3 2.4s cubic-bezier(.3,.7,.2,1) both}
 @keyframes p3{from{transform:scaleX(0)}to{transform:none}}
-.p3pt{position:absolute;left:var(--x);top:20px;width:min(23%,210px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;animation:fpop .6s both;animation-delay:calc(.4s + var(--k)*.45s)}
-.p3pt[style*="--k:0"]{transform:translateX(-14%)}.p3pt[style*="--k:1"]{transform:translateX(-42%)}.p3pt[style*="--k:3"]{transform:translateX(-86%)}
+.p3pt{position:absolute;left:var(--x);top:20px;width:min(23%,210px);translate:-50% 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;animation:fpop .6s both;animation-delay:calc(.4s + var(--k)*.45s)}
+.p3pt[style*="--k:0"]{translate:-14% 0}.p3pt[style*="--k:1"]{translate:-42% 0}.p3pt[style*="--k:3"]{translate:-86% 0}
 .p3d{font-size:24px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
 .p3pt b{font-size:13.5px;color:var(--gold);margin-top:6px;line-height:1.35}.p3pt em{font-style:normal;font-size:12.5px}.p3pt small{font-size:12px;color:var(--mut);line-height:1.45}
 .p3yrs{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
 .pass3 figcaption{font-size:13px;color:var(--mut);margin-top:6px}
 @media (max-width:640px){.p3bar{height:auto;display:grid;gap:10px;padding-left:22px}.p3bar::before,.p3fill{left:6px;top:0;bottom:0;width:4px;height:auto;right:auto}
- .p3fill{transform-origin:top;animation-name:p3v}.p3pt,.p3pt[style*="--k"]{position:relative;left:auto;top:auto;width:auto;transform:none;align-items:flex-start;text-align:left}}
+ .p3fill{transform-origin:top;animation-name:p3v}.p3pt,.p3pt[style*="--k"]{position:relative;left:auto;top:auto;width:auto;translate:none;align-items:flex-start;text-align:left}}
 @keyframes p3v{from{transform:scaleY(0)}to{transform:none}}
 /* 时辰表盘 */
 .hrs-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:stretch}
@@ -606,8 +606,8 @@ main h4[id]{scroll-margin-top:calc(var(--hh) + 14px)}
 @media (prefers-reduced-motion:reduce){.xpath,.abar,.p3fill,.p3pt,.fl-ful .fstep,.sa-glow,.sa-ic,.vp-ic,.tri3 span,.hr-sun,.hr-rot{animation:none!important}}
 .agri-wrap{display:block}
 
-/* ===== v2.2.0 顺滑：滚动中不触发悬停重绘；触屏背景静止为单层；跨页淡入 ===== */
-@media (hover:hover){html.scrolling main{pointer-events:none}}
+/* ===== v2.2.0 顺滑：触屏背景静止为单层；跨页淡入 ===== */
+
 html.scrolling .sky i{animation-play-state:paused}
 @media (pointer:coarse){.sky i{animation:none!important;will-change:auto}.sky{will-change:auto}.reveal{transition-duration:.45s}}
 @view-transition{navigation:auto}
