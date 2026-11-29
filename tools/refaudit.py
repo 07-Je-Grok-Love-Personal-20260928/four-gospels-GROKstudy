@@ -10,6 +10,7 @@ for p in sorted(glob.glob(D + '/*.html')):
     s = h.find('<main'); e = h.rfind('</main>'); m = h[s:e]
     for x in re.findall(r'<span class="vsx">(.*?)</span>', m):
         if 'class="vr"' not in x: vsx_bad += 1; bad.append((fn, 'VSX', x))
+    m = re.sub(r'(?s)<(b|small|span) class="noref">.*?</\1>', ' ', m)
     m = re.sub(r'(?s)<span class="vr im-kw"[^>]*><b>.*?</b><span>.*?</span></span>', '⟦T⟧', m)
     m = re.sub(r'(?s)<span class="vr im-t"[^>]*>.*?</span>', '⟦T⟧', m)
     m = re.sub(r'(?s)<span class="vr"[^>]*>.*?</span>', '⟦R⟧', m)
