@@ -63,8 +63,11 @@ for f in glob.glob(os.path.join(ROOT, "build", "cache", "*_*.json")):
     try:
         j = json.load(open(f)); cuv += "".join(str(v) for v in (j.values() if isinstance(j, dict) else j))
     except Exception: pass
-def nq(s): return re.sub(r'[\s　「」『』，。；：、！？“”‘’（）,.;:!?\-—…·]', '', s).replace('祂', '他')
-CUV = nq(cuv)
+def nq(s): return re.sub(r'[\s　「」『』，。；：、！？“”‘’（）,.;:!?\-—…·・]', '', s).replace('祂', '他').replace('上帝', '神')
+import sys as _s; _s.path.insert(0, os.path.join(ROOT, "build")); import rcuv as _r, vref as _v
+rc = "".join(_r.plain(t) for c in _v.CODES for ch in _v.VC[c] for t, *_ in _r.chapter(c, ch).values())
+cuv += rc
+CUV = nq(cuv); RC = nq(rc)
 corpus = json.load(open("/workspace/cci_crawl/corpus.json")); CORP = nq("".join(v.get("text", "") for v in corpus.values()))
 CC = nq(LOCAL); WW = nq(WT)
 unk = []; total = 0
@@ -88,6 +91,6 @@ stats = [["CCI 引文块（海德堡/比利时/多特）", f'{res["cci_blocks"]}
          ["CCI 讲道逐字节录", f'{res["sermon_ok"]}/{res["sermon_blocks"]} 与 ccifellowship.org 现场页面逐字一致'],
          ["三大信经背诵版全文", f'{res["creed_ok"]}/3 与 CCI 页面逐字一致'],
          ["威斯敏斯特引文（RTF-USA 数据）", f'{res["ws_ok"]}/{res["ws_paras"]} 通过'],
-         ["正文引号片段核对（和合本/CCI/威斯敏斯特）", f'{total} 处引号；≥7 字且未匹配：{len(unk)} 处（多为术语或意译，已人工复核）'],
+         ["正文引号片段核对（和合本修订版 / 和合本 / CCI / 威斯敏斯特）", f'{total} 处引号；≥7 字且未匹配：{len(unk)} 处（多为术语或意译，已人工复核）'],
          ["比对方法", "去除空白与脚注数字后做子串比对；“祂/他”视为同字"]]
 json.dump(stats, open(os.path.join(ROOT, "build", "verify_stats.json"), "w"), ensure_ascii=False)

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import json, re, html as H
-from bible import verses
+from rcuv import verses
 CCI = "/workspace/cci"
-VER = "v2.1.1"; DATE = "2026-11-14"; ASSET_V = "20261114f"
+VER = "v2.2.0"; DATE = "2026-11-29"; ASSET_V = "20261129a"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -60,8 +60,7 @@ def md(s):
     s = esc(s).replace("&quot;", "\"")
     def vref(m):
         r = H.unescape(m.group(1)); t = vtext(r)
-        if t: return f'<button type="button" class="vs" data-t="{esc(t)}">{esc(r)}</button>'
-        return f'<span class="vs0">{esc(r)}</span>'
+        return f'<span class="vsx">{esc(r)}</span>'
     s = re.sub(r'\{\{(.+?)\}\}', vref, s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b class="key">\1</b>', s)
     s = re.sub(r'!!(.+?)!!', r'<span class="hard">\1</span>', s)
@@ -75,12 +74,12 @@ def md(s):
 
 def verse_card(ref, cls=""):
     t = vtext(ref); assert t, ref
-    return f'<figure class="kv {cls}"><blockquote>{esc(t)}</blockquote><figcaption>— {esc(ref)}（和合本）</figcaption></figure>'
+    return f'<figure class="kv {cls}"><blockquote>{esc(t)}</blockquote><figcaption>— {esc(ref)}（和合本修订版）</figcaption></figure>'
 
 NAV = [("index.html","🏠","首页总览"),("bible.html","📜","整本圣经·圣约"),("history.html","🗺️","时间·故事·地图"),("maps.html","🌍","地图·历史·文化"),
        ("matthew.html","👑","马太福音"),("mark.html","🦁","马可福音"),("luke.html","🩺","路加福音"),("john.html","🦅","约翰福音"),
        ("synoptic.html","🔀","对观·和谐·受难周"),("doctrine.html","🧭","教义主题·信条"),("creeds.html","✝️","三大信经"),
-       ("memory.html","🧠","记忆·自测"),("sources.html","🔖","来源·校验")]
+       ("memory.html","🧠","记忆·自测"),("media.html","🎬","视频·动画"),("sources.html","🔖","来源·校验")]
 
 CN = "一二三四五六七八九十"
 def cnum(n): return CN[n-1] if n <= 10 else ("十" + CN[n-11] if n < 20 else str(n))
@@ -133,7 +132,7 @@ LEGEND = [("key","重点","**金色粗体 + 荧光底**","必须记住的核心�
 def legend_bar():
     chips = "".join(f'<span class="lgc">{md(m)}<small>{esc(t)}</small></span>' for _, t, m, _ in LEGEND)
     return (f'<details class="legend" id="legend"><summary><span>🎨 标记图例</span><em>全站统一 · 点开查看</em></summary><div class="lg-in">{chips}'
-            '<span class="lgc"><button type="button" class="vs" data-t="点按蓝色经文出处，可弹出和合本经文。">太1:1</button><small>经文（点按弹出）</small></span>'
+            '<span class="lgc"><span class="vsx">太1:1</span><small>经文出处：点按弹出和合本修订版，再点收起</small></span>'
             '<span class="lgc"><span class="lg-cci">📘📗📕📙</span><small>信条逐字引文（左边框颜色区分）</small></span>'
             '<span class="lg-tools"><button type="button" class="btn sm" id="markbtn" aria-pressed="true">🖍️ 标记：开</button><button type="button" class="btn sm" id="smoothbtn" aria-pressed="true">🌊 顺滑滚动：开</button></span></div></details>')
 
@@ -147,25 +146,26 @@ def page(fn, title, sub, body, hero_cls="", extra_head=""):
     idx = [h for h, _, _ in NAV].index(fn)
     prv = NAV[idx-1] if idx > 0 else None; nxt = NAV[idx+1] if idx < len(NAV)-1 else None
     pn = '<nav class="pn">' + (f'<a href="{prv[0]}">← {prv[1]} {prv[2]}</a>' if prv else '<span></span>') + (f'<a href="{nxt[0]}">{nxt[1]} {nxt[2]} →</a>' if nxt else '<span></span>') + '</nav>'
+    bk = {"matthew.html":' data-bk="MAT"',"mark.html":' data-bk="MRK"',"luke.html":' data-bk="LUK"',"john.html":' data-bk="JHN"'}.get(fn, "")
     maps_js = f'<script src="assets/maps.js?v={ASSET_V}" defer></script>' if 'class="mapmod"' in body else ''
     return f'''<!doctype html><html lang="zh-CN" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title) + " · " if title != "四福音书深读" else ""}四福音书深读 GROKstudy · {DATE} {VER}</title><meta name="description" content="{esc(sub)}"><meta name="theme-color" content="#0b1226"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E✝️%3C/text%3E%3C/svg%3E">
 <script>try{{var d=document.documentElement,t=localStorage.getItem('fg-theme');if(t)d.dataset.theme=t;if(localStorage.getItem('fg-toc')==='0')d.classList.add('toc-off');if(localStorage.getItem('fg-mark')==='0')d.classList.add('nomark');var w=+localStorage.getItem('fg-tocw');if(w>=220&&w<=720)d.style.setProperty('--tocw',w+'px')}}catch(e){{}}</script>
-<link rel="stylesheet" href="assets/style.css?v={ASSET_V}">{extra_head}</head><body>
+<link rel="stylesheet" href="assets/style.css?v={ASSET_V}"><script type="speculationrules">{{"prefetch":[{{"where":{{"selector_matches":".mainnav a, .pn a"}},"eagerness":"moderate"}}]}}</script>{extra_head}</head><body>
 <div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div><div id="prog"></div>
 <header class="top"><button id="tocbtn" class="ib" aria-label="目录" title="显示/隐藏目录 (T)">☰</button><a class="brand" href="index.html">✝️ 四福音书<b>深读</b></a>
 <nav class="mainnav">{nav}</nav><button id="navbtn" class="ib" aria-label="页面菜单">▦</button><button id="markbtn2" class="ib" aria-label="标记开关" title="重点标记 开/关 (M)">🖍️</button><button id="themebtn" class="ib" aria-label="切换主题" title="切换明暗">🌗</button></header>
 <div class="navdrop" id="navdrop">{nav}</div>
 <aside id="toc" aria-label="本页目录"><div class="toc-h"><b>📑 本页目录</b><input id="tocq" type="search" placeholder="筛选目录…" aria-label="筛选目录"><button class="ib sm" id="tocx" aria-label="收起目录">✕</button><span class="toc-tools"><button type="button" class="btn sm" data-tx="all">⊞ 全部展开</button><button type="button" class="btn sm" data-tx="l1">☰ 只看一级</button><button type="button" class="btn sm" data-tx="l2">≡ 展开到二级</button></span></div>{toc_from(body)}</aside><div id="tocrs" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度（双击复原）" tabindex="0" title="拖动调整目录宽度 · 双击复原"><i></i></div>
 <div id="scrim"></div>
-<main id="main"><section class="hero {hero_cls}"><div class="hero-in"><p class="eyebrow">四福音书 · 欧陆改革宗深读 · {VER} · {DATE}</p><h1>{title}</h1><p class="sub">{sub}</p></div></section>
+<main id="main"{bk}><section class="hero {hero_cls}"><div class="hero-in"><p class="eyebrow">四福音书 · 欧陆改革宗深读 · {VER} · {DATE}</p><h1>{title}</h1><p class="sub">{sub}</p></div></section>
 {legend_bar()}
 {_quick(fn)}
 {body}
 {pn}
-<footer class="foot"><p>四福音书深读 · 四福音书-{DATE.replace("-","")}-{VER}-GROKstudy · 信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（构建时程序核对）；经文为和合本。讲解、图表与口诀为本站学习整理。</p></footer>
+<footer class="foot"><p>四福音书深读 · 四福音书-{DATE.replace("-","")}-{VER}-GROKstudy · 信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（构建时程序核对）；经文为和合本修订版（RCUV 2010，点按出处即弹出）。讲解、图表与口诀为本站学习整理。</p></footer>
 </main><button id="totop" class="fab" aria-label="回到顶部">↑</button>
-<script src="assets/app.js?v={ASSET_V}" defer></script>{maps_js}</body></html>'''
+<script src="assets/app.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script>{maps_js}</body></html>'''
 
 _W = json.load(open("/workspace/Westminster-Standards-GROKstudy/generator/data/standards.json"))
 def _ws(t): return re.sub(r'⟦\d+⟧', '', t)

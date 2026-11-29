@@ -59,23 +59,27 @@ def feasts():
     s.append('<div class="mm-info fw-info" aria-live="polite">👆 点按节期轮上的节期，查看旧约含义与在基督里的应验。</div>')
     return "".join(s)
 def build():
+    import p_v22
     b = []
-    cards = [("map-med","maps.html","🌍","罗马世界与四福音写作地"),("map-galilee","maps.html","⛵","加利利海事工圈"),("map-elev","maps.html","⛰️","地形剖面：上耶路撒冷"),("map-temple","maps.html","🏛️","希律圣殿平面"),
+    cards = [("map-med","maps.html","🌍","罗马世界与四福音写作地"),("map-galilee","maps.html","⛵","加利利海事工圈"),("map-elev","maps.html","⛰️","地形剖面：上耶路撒冷"),("map-temple","maps.html","🏛️","希律圣殿平面"),("map-culture","maps.html","🎭","文化区域：福音跨越的八种文化"),
              ("map-pal","history.html","🗺️","巴勒斯坦七段路线"),("map-jer","history.html","🏙️","耶路撒冷受难周"),("map-herod","history.html","👑","希律分封与罗马巡抚"),
              ("map-mat","matthew.html","👑","马太的足迹"),("map-mrk","mark.html","🦁","马可的足迹"),("map-luk","luke.html","🩺","路加的足迹"),("map-jhn","john.html","🦅","约翰的足迹")]
-    b.append('<h2 id="m0">🧭 地图总览：11 张地图 × 2 层</h2><div class="callout c-key"><b>💡 怎样用这些地图</b><p>'+md("每张地图 = **🎨 讲解图**（内联 SVG，离线也一定显示，可点按地点） + **🛰️ 实时地图**（Leaflet 本地打包，不依赖 CDN）。实时地图有 **17 个全球底图**：打开时先@@并行测速@@，把你网络下连得上的排在前面；某个源中途失败就@@自动换下一个@@；全部失败时讲解图照常可用。地图在滑到附近时才载入，不拖慢页面。")+'</p></div>')
+    b.append('<h2 id="m0">🧭 地图总览：12 张地图 × 2 层</h2><div class="callout c-key"><b>💡 怎样用这些地图</b><p>'+md("每张地图 = **🎨 讲解图**（内联 SVG，离线也一定显示，可点按地点） + **🛰️ 实时地图**（Leaflet 本地打包，不依赖 CDN）。实时地图有 **17 个全球底图**：打开时先@@并行测速@@，把你网络下连得上的排在前面；某个源中途失败就@@自动换下一个@@；全部失败时讲解图照常可用。地图在滑到附近时才载入，不拖慢页面。")+'</p></div>')
     b.append('<div class="atlas">'+"".join(f'<a class="atl" href="{h if h!="maps.html" else ""}#{i}"><span>{ic}</span><b>{t}</b><small>{h.replace(".html","")}</small></a>' for i,h,ic,t in cards)+'</div>')
-    b.append('<h2 id="mw">🗺️ 四张专题地图</h2>')
+    b.append('<h2 id="mw">🗺️ 五张专题地图</h2>')
     b.append('<h3 id="m1">🌍 罗马世界：福音从耶路撒冷到万邦</h3>'+maps.med())
     b.append('<h3 id="m2">⛵ 加利利海：事工的心脏地带</h3>'+maps.galilee())
     b.append('<h3 id="m3">⛰️ 地形剖面：上耶路撒冷，下耶利哥</h3>'+maps.elevation())
     b.append('<h3 id="m4">🏛️ 希律圣殿：从隔离到开路</h3>'+maps.temple())
+    b.append('<h3 id="m4c">🎭 文化区域：福音跨越的八种文化</h3>'+p_v22.culture_map())
     b.append('<h2 id="mg">🧩 地理 · 距离 · 节期：读懂福音书的空间与时间</h2>')
     b.append('<h3 id="m5">🧩 地理就是神学：七个地方，一条救赎线</h3><p class="note">'+md("福音书作者不是随意记地名：同一个地方在旧约已有含义，福音书在基督里把它==带到应验==。")+'</p>'+tbl(["地点类型","旧约背景","福音书中","记忆钩"],GEO_T))
     b.append('<h3 id="m5d">🚶 步行距离：耶稣与门徒怎样走路</h3>'+walk())
+    b.append('<h3 id="m5a">🌦️ 农事年历：比喻的四季</h3>'+p_v22.agri())
     b.append('<h3 id="m5f">🕎 节期轮：一年七个节期，都在基督身上应验</h3>'+feasts())
     b.append('<h2 id="m6">🏺 一世纪生活与文化</h2><h3 id="m6a">🏠 生活场景</h3><div class="kws">'+"".join(f'<div class="kwc"><span>{a}</span><b>{t}</b><p>{md(d)}</p></div>' for a,t,d in LIFE)+'</div>')
     b.append('<h3 id="m6b">💰 福音书里的钱</h3>'+tbl(["币值","大约价值","经文"],MONEY))
+    b.append('<h3 id="m6c">🗣️ 四种语言：福音进入哪些语言世界</h3>'+p_v22.languages())
     b.append('<h2 id="m7">🛰️ 底图来源与离线保障</h2><h3 id="m7a">⚙️ 载入与自动回退流程</h3><div class="flow">'+"".join(f'<div class="fstep"><span class="n">{k+1}</span>{t}</div>'+('<i class="farr">➜</i>' if k<4 else '') for k,t in enumerate(["滑到地图附近（IntersectionObserver）","载入本站自带的 Leaflet（无 CDN）","17 个底图并行测速 1 张瓦片（结果缓存 30 分钟），按钮亮绿点 / 红点","先用首选底图；它连不上 → 改用测速可用的下一个","中途 8 秒无瓦片或连续出错 → 再换；全部失败 → 讲解图照常可用"]))+'</div>')
     b.append('<h3 id="m7b">📡 17 个实测底图</h3>'+tbl(["底图","说明","适合"],[[f"**{a}**",c,d] for a,c,d in PROV]))
     b.append('<p class="note">'+md("底图版权分别属于 OpenStreetMap 贡献者、Esri 及其数据提供方、OpenTopoMap、DARE（Johan Åhlfeldt，哥德堡大学）与高德；地图右下角会显示当前底图署名。2026-11-14 实测：CARTO、Stadia/Stamen、Thunderforest 返回「API KEY REQUIRED」占位图，Wikimedia、Mapy.cz 拒绝外站调用（403），本站均未采用。")+'</p>')

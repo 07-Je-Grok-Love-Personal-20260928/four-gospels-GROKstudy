@@ -1,0 +1,286 @@
+{
+ "raw": {
+  "before": {
+   "matthew": [
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 377,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 257,
+     "ScriptDuration": 370,
+     "TaskDuration": 3147,
+     "frames": 378,
+     "slow_gt33": 17,
+     "p95_ms": 16.8
+    },
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 377,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 201,
+     "ScriptDuration": 228,
+     "TaskDuration": 2423,
+     "frames": 378,
+     "slow_gt33": 8,
+     "p95_ms": 16.7
+    },
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 359,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 323,
+     "ScriptDuration": 284,
+     "TaskDuration": 2992,
+     "frames": 360,
+     "slow_gt33": 20,
+     "p95_ms": 33.3
+    }
+   ],
+   "history": [
+    {
+     "LayoutCount": 27,
+     "RecalcStyleCount": 350,
+     "LayoutDuration": 70,
+     "RecalcStyleDuration": 492,
+     "ScriptDuration": 263,
+     "TaskDuration": 3650,
+     "frames": 346,
+     "slow_gt33": 35,
+     "p95_ms": 33.4
+    },
+    {
+     "LayoutCount": 28,
+     "RecalcStyleCount": 378,
+     "LayoutDuration": 51,
+     "RecalcStyleDuration": 389,
+     "ScriptDuration": 249,
+     "TaskDuration": 2619,
+     "frames": 372,
+     "slow_gt33": 13,
+     "p95_ms": 16.8
+    },
+    {
+     "LayoutCount": 28,
+     "RecalcStyleCount": 376,
+     "LayoutDuration": 52,
+     "RecalcStyleDuration": 483,
+     "ScriptDuration": 340,
+     "TaskDuration": 3316,
+     "frames": 374,
+     "slow_gt33": 17,
+     "p95_ms": 16.8
+    }
+   ],
+   "john": [
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 368,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 276,
+     "ScriptDuration": 362,
+     "TaskDuration": 3018,
+     "frames": 369,
+     "slow_gt33": 19,
+     "p95_ms": 33.2
+    },
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 363,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 310,
+     "ScriptDuration": 349,
+     "TaskDuration": 2864,
+     "frames": 364,
+     "slow_gt33": 14,
+     "p95_ms": 16.8
+    },
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 368,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 370,
+     "ScriptDuration": 253,
+     "TaskDuration": 2644,
+     "frames": 368,
+     "slow_gt33": 14,
+     "p95_ms": 16.8
+    }
+   ]
+  },
+  "after": {
+   "matthew": [
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 262,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 113,
+     "ScriptDuration": 407,
+     "TaskDuration": 2765,
+     "frames": 349,
+     "slow_gt33": 29,
+     "p95_ms": 33.3
+    },
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 271,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 181,
+     "ScriptDuration": 185,
+     "TaskDuration": 2991,
+     "frames": 368,
+     "slow_gt33": 14,
+     "p95_ms": 16.8
+    },
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 295,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 118,
+     "ScriptDuration": 193,
+     "TaskDuration": 1907,
+     "frames": 383,
+     "slow_gt33": 10,
+     "p95_ms": 16.8
+    }
+   ],
+   "history": [
+    {
+     "LayoutCount": 49,
+     "RecalcStyleCount": 339,
+     "LayoutDuration": 170,
+     "RecalcStyleDuration": 425,
+     "ScriptDuration": 339,
+     "TaskDuration": 3944,
+     "frames": 322,
+     "slow_gt33": 48,
+     "p95_ms": 33.4
+    },
+    {
+     "LayoutCount": 54,
+     "RecalcStyleCount": 396,
+     "LayoutDuration": 129,
+     "RecalcStyleDuration": 316,
+     "ScriptDuration": 181,
+     "TaskDuration": 3078,
+     "frames": 367,
+     "slow_gt33": 21,
+     "p95_ms": 33.3
+    },
+    {
+     "LayoutCount": 46,
+     "RecalcStyleCount": 290,
+     "LayoutDuration": 346,
+     "RecalcStyleDuration": 535,
+     "ScriptDuration": 377,
+     "TaskDuration": 4775,
+     "frames": 264,
+     "slow_gt33": 53,
+     "p95_ms": 66.6
+    }
+   ],
+   "john": [
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 278,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 157,
+     "ScriptDuration": 268,
+     "TaskDuration": 2117,
+     "frames": 374,
+     "slow_gt33": 4,
+     "p95_ms": 16.8
+    },
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 278,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 154,
+     "ScriptDuration": 250,
+     "TaskDuration": 2175,
+     "frames": 381,
+     "slow_gt33": 7,
+     "p95_ms": 16.8
+    },
+    {
+     "LayoutCount": 0,
+     "RecalcStyleCount": 275,
+     "LayoutDuration": 0,
+     "RecalcStyleDuration": 137,
+     "ScriptDuration": 176,
+     "TaskDuration": 1984,
+     "frames": 377,
+     "slow_gt33": 12,
+     "p95_ms": 16.8
+    }
+   ]
+  }
+ },
+ "median": {
+  "before": {
+   "matthew": {
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 257,
+    "ScriptDuration": 284,
+    "TaskDuration": 2992,
+    "slow_gt33": 17
+   },
+   "history": {
+    "LayoutDuration": 52,
+    "RecalcStyleDuration": 483,
+    "ScriptDuration": 263,
+    "TaskDuration": 3316,
+    "slow_gt33": 17
+   },
+   "john": {
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 310,
+    "ScriptDuration": 349,
+    "TaskDuration": 2864,
+    "slow_gt33": 14
+   },
+   "_total": {
+    "LayoutDuration": 52,
+    "RecalcStyleDuration": 1050,
+    "ScriptDuration": 896,
+    "TaskDuration": 9172,
+    "slow_gt33": 48
+   }
+  },
+  "after": {
+   "matthew": {
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 118,
+    "ScriptDuration": 193,
+    "TaskDuration": 2765,
+    "slow_gt33": 14
+   },
+   "history": {
+    "LayoutDuration": 170,
+    "RecalcStyleDuration": 425,
+    "ScriptDuration": 339,
+    "TaskDuration": 3944,
+    "slow_gt33": 48
+   },
+   "john": {
+    "LayoutDuration": 0,
+    "RecalcStyleDuration": 154,
+    "ScriptDuration": 250,
+    "TaskDuration": 2117,
+    "slow_gt33": 7
+   },
+   "_total": {
+    "LayoutDuration": 170,
+    "RecalcStyleDuration": 697,
+    "ScriptDuration": 782,
+    "TaskDuration": 8826,
+    "slow_gt33": 69
+   }
+  }
+ },
+ "rounds": 3,
+ "pages": [
+  "matthew",
+  "history",
+  "john"
+ ]
+}

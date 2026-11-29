@@ -1,4 +1,4 @@
-# v2 Playwright QA：5 种宽度 × 13 页；逐一点击/展开全部交互元素，检查横向溢出、裁切、顶栏重叠、弹层越界、JS 错误、地图载入与底图切换
+# v2 Playwright QA：5 种宽度 × 14 页；逐一点击/展开全部交互元素，检查横向溢出、裁切、顶栏重叠、弹层越界、JS 错误、地图载入与底图切换
 import asyncio, json, os, sys, subprocess, time, socket
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D=os.path.join(ROOT,"docs"); OUT=os.path.join(ROOT,"build","qa"); os.makedirs(OUT,exist_ok=True)
@@ -79,15 +79,35 @@ async def run_page(pg, url, f, w, errs):
     if not nm: log.append("marks toggle failed")
     await safe_click(pg, pg.locator("#markbtn2"), log, "markbtn2")
     await safe_click(pg, pg.locator("#themebtn"), log, "theme"); await safe_click(pg, pg.locator("#themebtn"), log, "theme2")
-    # 4 verse popovers (first 3)
-    vs=pg.locator("main .vs"); n=await vs.count(); stats["vs"]=n
-    for i in range(min(3,n)):
-        if await safe_click(pg, vs.nth(i*max(1,n//3)), log, "vs"):
-            await pg.wait_for_timeout(150)
-            r=await pg.evaluate("(()=>{const p=document.querySelector('#pop');if(!p)return null;const r=p.getBoundingClientRect();return [r.left,r.right,document.documentElement.clientWidth]})()")
-            if not r: log.append("popover missing")
-            elif r[0]<0 or r[1]>r[2]+1: log.append(f"popover overflow {r}")
-            await pg.keyboard.press("Escape")
+    # 4 经文弹窗（和合本修订版）：每页抽样 6 处；打开→内容→越界→再点同一处关闭；点外部关闭；Esc 关闭；手机为底部抽屉
+    vs=pg.locator("main .vr[data-r]"); n=await vs.count(); stats["vr"]=n; stats["vr_ok"]=0
+    PS="(()=>{const p=document.querySelector('#vpop');if(!p||p.hidden)return null;const r=p.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,vw:document.documentElement.clientWidth,vh:innerHeight,sheet:p.classList.contains('sheet'),txt:p.querySelector('.vpbd').textContent}})()"
+    picks=sorted(set([0,n-1]+[k*n//6 for k in range(6)])) if n else []
+    for k,i in enumerate(picks):
+        el=vs.nth(i)
+        if not await safe_click(pg, el, log, "vr"): continue
+        try: await pg.wait_for_function("(()=>{const p=document.querySelector('#vpop');return p&&!p.hidden&&!/载入经文/.test(p.textContent)})()",timeout=4000)
+        except Exception: log.append("popover not loaded "+(await el.get_attribute("data-r") or "")); continue
+        r=await pg.evaluate(PS)
+        if not r: log.append("popover missing"); continue
+        if r["l"]<-1 or r["r"]>r["vw"]+1 or r["b"]>r["vh"]+1 or r["t"]<0: log.append(f"popover overflow {r['l']:.0f},{r['r']:.0f},{r['t']:.0f},{r['b']:.0f}")
+        if (w<600)!=r["sheet"]: log.append("sheet mode wrong")
+        if "未收录" in r["txt"] or len(r["txt"].strip())<4: log.append("popover empty "+(await el.get_attribute("data-r") or ""))
+        else: stats["vr_ok"]+=1
+        m=k%3
+        if m==0:
+            await el.click(timeout=3000, force=True); await pg.wait_for_timeout(120)
+            if await pg.evaluate(PS): log.append("re-click did not close")
+        elif m==1:
+            await pg.keyboard.press("Escape"); await pg.wait_for_timeout(80)
+            if await pg.evaluate(PS): log.append("Esc did not close")
+        else:
+            await pg.mouse.click(4, 120 if w>=600 else 70); await pg.wait_for_timeout(120)
+            if await pg.evaluate(PS): log.append("outside click did not close")
+    if n:  # 键盘：Enter 打开，Esc 关闭
+        await vs.first.focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(200)
+        if not await pg.evaluate(PS): log.append("keyboard Enter did not open")
+        await pg.keyboard.press("Escape")
     # 5 expand all details, flip all cards
     stats["details"]=await pg.evaluate("(()=>{const d=[...document.querySelectorAll('main details')];d.forEach(x=>x.open=true);return d.length})()")
     fl=pg.locator(".flip"); nf=await fl.count(); stats["flip"]=nf
@@ -107,6 +127,17 @@ async def run_page(pg, url, f, w, errs):
     for sel in ["#fcshuf","#fcall","#czre",".cz2 .btn","#qzo button","#qznext","#qzre","#plan input"]:
         loc=pg.locator(sel)
         if await loc.count(): await safe_click(pg, loc.first, log, sel)
+    # 8b v2.2.0 新模块：故事动画、经文卡全开/全合、视频点击插入播放器（拦截外网）
+    for sel in [".sa-next",".sa-next",".sa-prev",".sa-play",".sa-play",".sa-dot","#kvall","#kvnone","#kvall",".kvc"]:
+        loc=pg.locator(sel)
+        if await loc.count(): await safe_click(pg, loc.first, log, sel)
+    if await pg.locator(".sa").count():
+        if await pg.locator(".sa-s.on").count()!=await pg.locator(".sa").count(): log.append("story anim no active scene")
+    vb=pg.locator(".vid-play"); stats["vids"]=await vb.count()
+    if stats["vids"]:
+        await pg.route("**/*youtube*/**", lambda r: r.fulfill(status=200, body="<html></html>", content_type="text/html"))
+        await safe_click(pg, vb.first, log, "vid"); await pg.wait_for_timeout(200)
+        if not await pg.locator(".vid.on iframe").count(): log.append("video iframe not inserted")
     # 9 map modules
     mods=pg.locator(".mapmod"); nm=await mods.count(); stats["maps"]=nm; stats["map_ok"]=0
     for i in range(nm):
@@ -121,7 +152,8 @@ async def run_page(pg, url, f, w, errs):
         info=await m.locator(".mm-info").text_content()
         if "📍" not in (info or "") and await hots.count(): log.append(f"hot info not updated map{i}")
         lbs=m.locator(".maptools .lb[data-l]")
-        if await lbs.count(): await safe_click(pg, lbs.first, log, "lb"); await safe_click(pg, lbs.first, log, "lb2"); await safe_click(pg, m.locator(".maptools .lb.play"), log, "play")
+        for k in range(await lbs.count()): await safe_click(pg, lbs.nth(k), log, "lb"); await safe_click(pg, lbs.nth(k), log, "lb2")
+        if await m.locator(".maptools .lb.play").count(): await safe_click(pg, m.locator(".maptools .lb.play"), log, "play")
         vb=m.locator(".veilbtn")
         if await vb.count(): await safe_click(pg, vb, log, "veil")
         await m.locator(".mm-canvas").scroll_into_view_if_needed()

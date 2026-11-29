@@ -66,13 +66,13 @@ function init(box){
     /* 滚轮只在点按地图后才缩放，避免劫持页面滚动 */
     map.on('click focus',function(){map.scrollWheelZoom.enable()});canvas.addEventListener('mouseleave',function(){map.scrollWheelZoom.disable()});
     var all=[],bounds=[];
-    (cfg.polys||[]).forEach(function(p){var g=L.polygon(p.p,{color:p.c,weight:2,dashArray:'6 4',fillOpacity:.22}).addTo(map);g.bindPopup(pop(p.n,p.i));all.push(g);p.p.forEach(function(x){bounds.push(x)})});
+    (cfg.polys||[]).forEach(function(p){var g=L.polygon(p.p,{color:p.c,weight:2,dashArray:'6 4',fillOpacity:.22}).addTo(map);g.bindPopup(pop(p.n,p.i,p.ih));all.push(g);p.p.forEach(function(x){bounds.push(x)})});
     var lines=(cfg.lines||[]).map(function(l){var g=L.polyline(l.p,{color:l.c,weight:3.5,opacity:.9,dashArray:'8 6'}).addTo(map);g.bindTooltip(l.n,{sticky:true});l.p.forEach(function(x){bounds.push(x)});return {g:g,l:l}});
     (cfg.pts||[]).forEach(function(p){
       var m;
       if(p.k!==undefined){m=L.marker([p.la,p.lo],{icon:L.divIcon({className:'',html:'<span class="mk" style="--c:'+(p.c||'#ffc94a')+'">'+p.k+'</span>',iconSize:[26,26],iconAnchor:[13,13]}),keyboard:true,title:p.n})}
       else m=L.circleMarker([p.la,p.lo],{radius:7,color:'#fff',weight:2,fillColor:p.c||'#ffc94a',fillOpacity:1});
-      m.addTo(map).bindPopup(pop(p.n,p.i));
+      m.addTo(map).bindPopup(pop(p.n,p.i,p.ih));
       if(cfg.lab)m.bindTooltip(p.n,{permanent:true,direction:'right',offset:[10,0],className:'lf-lab'});
       bounds.push([p.la,p.lo]);
     });
@@ -153,7 +153,7 @@ function init(box){
     status(box,'⚠️ 地图引擎载入失败，已保留离线讲解图。','err');if(ph)ph.innerHTML='🗺️ 实时地图暂不可用<br><small>请使用左侧离线讲解图</small>';
   });
 }
-function pop(n,i){var d=document.createElement('div');var b=document.createElement('b');b.textContent=n;d.appendChild(b);if(i){var s=document.createElement('span');s.textContent=i;d.appendChild(s)}return d}
+function pop(n,i,ih){var d=document.createElement('div');var b=document.createElement('b');b.textContent=n;d.appendChild(b);if(i){var s=document.createElement('span');if(ih)s.innerHTML=ih;else s.textContent=i;d.appendChild(s)}return d}
 var boxes=[].slice.call(document.querySelectorAll('.mm-live'));
 if(!boxes.length)return;
 if('IntersectionObserver' in window){

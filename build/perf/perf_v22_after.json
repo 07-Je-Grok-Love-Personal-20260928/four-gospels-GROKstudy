@@ -1,0 +1,182 @@
+{
+ "index": {
+  "scroll_mobile": {
+   "frames": 516,
+   "fps": 59.2,
+   "p95_ms": 16.8,
+   "jank_gt50": 0,
+   "longtasks": 0,
+   "lt_total_ms": 0,
+   "scrolled": 4480,
+   "height": 5767
+  },
+  "scroll_desktop": {
+   "frames": 502,
+   "fps": 58.9,
+   "p95_ms": 16.8,
+   "jank_gt50": 0,
+   "longtasks": 1,
+   "lt_total_ms": 69,
+   "scrolled": 3765,
+   "height": 3775
+  },
+  "lh_mobile": {
+   "score": 95,
+   "LCP_ms": 2065,
+   "TBT_ms": 72,
+   "CLS": 0,
+   "FCP_ms": 1915
+  },
+  "lh_desktop": {
+   "score": 100,
+   "LCP_ms": 477,
+   "TBT_ms": 0,
+   "CLS": 0.002,
+   "FCP_ms": 469
+  }
+ },
+ "matthew": {
+  "scroll_mobile": {
+   "frames": 506,
+   "fps": 59.3,
+   "p95_ms": 16.8,
+   "jank_gt50": 1,
+   "longtasks": 1,
+   "lt_total_ms": 90,
+   "scrolled": 4480,
+   "height": 13837
+  },
+  "scroll_desktop": {
+   "frames": 508,
+   "fps": 59.3,
+   "p95_ms": 16.8,
+   "jank_gt50": 0,
+   "longtasks": 0,
+   "lt_total_ms": 0,
+   "scrolled": 10250,
+   "height": 10357
+  },
+  "lh_mobile": {
+   "score": 98,
+   "LCP_ms": 2103,
+   "TBT_ms": 11,
+   "CLS": 0.002,
+   "FCP_ms": 1552
+  },
+  "lh_desktop": {
+   "score": 100,
+   "LCP_ms": 568,
+   "TBT_ms": 0,
+   "CLS": 0.004,
+   "FCP_ms": 568
+  }
+ },
+ "maps": {
+  "scroll_mobile": {
+   "frames": 505,
+   "fps": 58.6,
+   "p95_ms": 16.7,
+   "jank_gt50": 3,
+   "longtasks": 2,
+   "lt_total_ms": 144,
+   "scrolled": 4480,
+   "height": 15811
+  },
+  "scroll_desktop": {
+   "frames": 509,
+   "fps": 59.7,
+   "p95_ms": 16.8,
+   "jank_gt50": 0,
+   "longtasks": 0,
+   "lt_total_ms": 0,
+   "scrolled": 15248,
+   "height": 13222
+  },
+  "lh_mobile": {
+   "score": 95,
+   "LCP_ms": 2402,
+   "TBT_ms": 72,
+   "CLS": 0.003,
+   "FCP_ms": 2114
+  },
+  "lh_desktop": {
+   "score": 100,
+   "LCP_ms": 488,
+   "TBT_ms": 0,
+   "CLS": 0.001,
+   "FCP_ms": 466
+  }
+ },
+ "synoptic": {
+  "scroll_mobile": {
+   "frames": 507,
+   "fps": 59.5,
+   "p95_ms": 16.7,
+   "jank_gt50": 0,
+   "longtasks": 0,
+   "lt_total_ms": 0,
+   "scrolled": 4480,
+   "height": 5792
+  },
+  "scroll_desktop": {
+   "frames": 512,
+   "fps": 60.0,
+   "p95_ms": 16.8,
+   "jank_gt50": 0,
+   "longtasks": 0,
+   "lt_total_ms": 0,
+   "scrolled": 5403,
+   "height": 5162
+  },
+  "lh_mobile": {
+   "score": 90,
+   "LCP_ms": 1880,
+   "TBT_ms": 394,
+   "CLS": 0.001,
+   "FCP_ms": 1206
+  },
+  "lh_desktop": {
+   "score": 97,
+   "LCP_ms": 562,
+   "TBT_ms": 139,
+   "CLS": 0.001,
+   "FCP_ms": 343
+  }
+ },
+ "creeds": {
+  "scroll_mobile": {
+   "frames": 514,
+   "fps": 59.9,
+   "p95_ms": 16.7,
+   "jank_gt50": 0,
+   "longtasks": 0,
+   "lt_total_ms": 0,
+   "scrolled": 4480,
+   "height": 9886
+  },
+  "scroll_desktop": {
+   "frames": 484,
+   "fps": 56.7,
+   "p95_ms": 16.8,
+   "jank_gt50": 3,
+   "longtasks": 0,
+   "lt_total_ms": 0,
+   "scrolled": 7035,
+   "height": 6635
+  },
+  "lh_mobile": {
+   "score": 99,
+   "LCP_ms": 1653,
+   "TBT_ms": 34,
+   "CLS": 0.001,
+   "FCP_ms": 1203
+  },
+  "lh_desktop": {
+   "score": 100,
+   "LCP_ms": 481,
+   "TBT_ms": 0,
+   "CLS": 0.001,
+   "FCP_ms": 481
+  }
+ }
+}

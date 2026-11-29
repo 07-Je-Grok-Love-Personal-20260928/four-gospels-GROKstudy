@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from common import md, esc, cq, wq, sq, verse_card, vtext
+from p_v22 import videos
 from geo import minimap
 from ess import ESS
 import maps
@@ -82,6 +83,7 @@ def gospel(e):
 <h2 id="{i}-cfs">📘 信条与讲道（CCI 逐字）</h2>
 <h3 id="{i}-cf">📘 信条对照</h3><div class="confs">{confs}</div>
 <h3 id="{i}-sm">🎙️ CCI 讲道节录</h3><div class="confs">{serm}</div>
+<h2 id="{i}-vd">🎬 视频导读与改革宗对照</h2><p class="note">官方普通话视频，点击后才载入；每段附改革宗对照，<a href="media.html">全部视频与动画 →</a></p>{videos(e['id'])}
 <h2 id="{i}-ap">🌱 应用与记忆</h2><div class="two"><div class="card glass"><h4>🌱 今天怎样活</h4><ul class="apps">{apps}</ul></div><div class="flip" tabindex="0" role="button" aria-label="翻转记忆卡"><div class="fi-in"><div class="ff"><span>🧠 记忆钩</span><b>{e["n"]}</b><em>点按翻转</em></div><div class="fb"><p>{md(e["mn"])}</p></div></div></div></div>
 </section>'''
 # ---------- v2.1.0 地理节奏条：一章一格 ----------

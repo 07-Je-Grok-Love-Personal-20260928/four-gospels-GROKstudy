@@ -1,0 +1,100 @@
+{
+ "index": {
+  "LayoutCount": 18,
+  "RecalcStyleCount": 264,
+  "LayoutDuration": 252,
+  "RecalcStyleDuration": 479,
+  "ScriptDuration": 231,
+  "TaskDuration": 3548,
+  "frames": 259,
+  "slow_gt33": 71,
+  "p95_ms": 50.1
+ },
+ "matthew": {
+  "LayoutCount": 0,
+  "RecalcStyleCount": 387,
+  "LayoutDuration": 0,
+  "RecalcStyleDuration": 150,
+  "ScriptDuration": 124,
+  "TaskDuration": 1290,
+  "frames": 388,
+  "slow_gt33": 1,
+  "p95_ms": 16.7
+ },
+ "john": {
+  "LayoutCount": 0,
+  "RecalcStyleCount": 375,
+  "LayoutDuration": 0,
+  "RecalcStyleDuration": 160,
+  "ScriptDuration": 180,
+  "TaskDuration": 1706,
+  "frames": 376,
+  "slow_gt33": 7,
+  "p95_ms": 16.8
+ },
+ "maps": {
+  "LayoutCount": 3,
+  "RecalcStyleCount": 377,
+  "LayoutDuration": 142,
+  "RecalcStyleDuration": 208,
+  "ScriptDuration": 179,
+  "TaskDuration": 1987,
+  "frames": 369,
+  "slow_gt33": 9,
+  "p95_ms": 16.8
+ },
+ "history": {
+  "LayoutCount": 27,
+  "RecalcStyleCount": 376,
+  "LayoutDuration": 66,
+  "RecalcStyleDuration": 379,
+  "ScriptDuration": 178,
+  "TaskDuration": 2868,
+  "frames": 370,
+  "slow_gt33": 18,
+  "p95_ms": 16.8
+ },
+ "synoptic": {
+  "LayoutCount": 8,
+  "RecalcStyleCount": 321,
+  "LayoutDuration": 147,
+  "RecalcStyleDuration": 512,
+  "ScriptDuration": 244,
+  "TaskDuration": 3751,
+  "frames": 314,
+  "slow_gt33": 52,
+  "p95_ms": 50
+ },
+ "doctrine": {
+  "LayoutCount": 5,
+  "RecalcStyleCount": 389,
+  "LayoutDuration": 81,
+  "RecalcStyleDuration": 241,
+  "ScriptDuration": 157,
+  "TaskDuration": 2612,
+  "frames": 383,
+  "slow_gt33": 11,
+  "p95_ms": 16.8
+ },
+ "memory": {
+  "LayoutCount": 5,
+  "RecalcStyleCount": 384,
+  "LayoutDuration": 136,
+  "RecalcStyleDuration": 210,
+  "ScriptDuration": 105,
+  "TaskDuration": 2308,
+  "frames": 383,
+  "slow_gt33": 5,
+  "p95_ms": 16.8
+ },
+ "_total": {
+  "LayoutCount": 66,
+  "RecalcStyleCount": 2873,
+  "LayoutDuration": 824,
+  "RecalcStyleDuration": 2339,
+  "ScriptDuration": 1398,
+  "TaskDuration": 20070,
+  "frames": 2842,
+  "slow_gt33": 174
+ }
+}
