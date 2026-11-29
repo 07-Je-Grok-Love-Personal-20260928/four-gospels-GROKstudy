@@ -225,3 +225,25 @@ var ka=document.getElementById('kvall'),kn=document.getElementById('kvnone');
 if(ka)ka.addEventListener('click',function(){$$('.kvc').forEach(function(c){c.classList.add('show');c.setAttribute('aria-pressed','true')})});
 if(kn)kn.addEventListener('click',function(){$$('.kvc').forEach(function(c){c.classList.remove('show');c.setAttribute('aria-pressed','false')})});
 })();
+/* v2.3.0 图标记忆地图：模式切换（记住选择）+ ▶ 串讲（屏幕外自动停止） */
+(function(){
+var maps=document.querySelectorAll('.imap');if(!maps.length)return;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+maps.forEach(function(m){
+  var key='fg-im-'+(m.dataset.im||''),tabs=m.querySelectorAll('.im-tab'),panes=m.querySelectorAll('.im-pane'),cap=m.querySelector('.im-cap'),pb=m.querySelector('.im-play'),timer=0,k=-1;
+  m.classList.add('reveal');
+  function cur(){return m.querySelector('.im-pane:not([hidden])')}
+  function stop(){clearInterval(timer);timer=0;k=-1;pb.setAttribute('aria-pressed','false');pb.textContent='▶ 串讲';m.querySelectorAll('.im-t.on,.im-kw.on').forEach(function(x){x.classList.remove('on')})}
+  function show(name,anim){stop();tabs.forEach(function(t){var on=t.dataset.pane===name;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false')});
+    panes.forEach(function(p){var on=p.dataset.pane===name;p.hidden=!on;p.classList.remove('pop');if(on&&anim&&!reduce){void p.offsetWidth;p.classList.add('pop')}});
+    try{localStorage.setItem(key,name)}catch(e){}}
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.pane,true)})});
+  try{var s=localStorage.getItem(key);if(s&&m.querySelector('.im-pane[data-pane="'+s+'"]'))show(s,false)}catch(e){}
+  function step(){var els=cur().querySelectorAll('.im-t,.im-kw');if(!els.length)return;if(k>=0&&els[k])els[k].classList.remove('on');k=(k+1)%els.length;var el=els[k];el.classList.add('on');
+    cap.textContent='▶ '+(el.dataset.cap||el.title||el.textContent)}
+  pb.addEventListener('click',function(){if(timer){stop();return}pb.setAttribute('aria-pressed','true');pb.textContent='⏸ 暂停';step();timer=setInterval(step,reduce?2600:1500)});
+  m.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('.im-t,.im-kw');if(t&&!timer)cap.textContent='👆 '+(t.dataset.cap||t.title)},{passive:true});
+  m.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('.im-t,.im-kw');if(t&&!timer)cap.textContent='👆 '+(t.dataset.cap||t.title)});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)m.classList.add('in');else if(timer)stop()})},{rootMargin:'0px 0px -8% 0px'}).observe(m)}else m.classList.add('in');
+});
+})();

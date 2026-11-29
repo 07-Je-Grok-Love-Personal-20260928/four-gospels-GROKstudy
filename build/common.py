@@ -2,7 +2,7 @@
 import json, re, html as H
 from rcuv import verses
 CCI = "/workspace/cci"
-VER = "v2.2.0"; DATE = "2026-11-29"; ASSET_V = "20261129c"
+VER = "v2.3.0"; DATE = "2026-11-29"; ASSET_V = "20261129d"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -141,7 +141,8 @@ def _quick(fn):
     g = {"matthew.html":"mat","mark.html":"mrk","luke.html":"luk","john.html":"jhn"}.get(fn)
     return quick(fn, g)
 def page(fn, title, sub, body, hero_cls="", extra_head=""):
-    body = number_body(body)
+    import imap
+    body = number_body(imap.for_page(fn) + body)
     nav = "".join(f'<a href="{h}" class="{"on" if h==fn else ""}"><span>{i}</span>{t}</a>' for h, i, t in NAV)
     idx = [h for h, _, _ in NAV].index(fn)
     prv = NAV[idx-1] if idx > 0 else None; nxt = NAV[idx+1] if idx < len(NAV)-1 else None
