@@ -1,18 +1,18 @@
-# 四福音书-20261129-v2.2.0-GROKstudy
+# 四福音书-20261129-v2.3.0-GROKstudy
 
-> 主题：四福音书（马太 · 马可 · 路加 · 约翰）深读 ｜ 时间：2026-11-29（Asia/Shanghai） ｜ 版本号：v2.2.0 ｜ GROKstudy
+> 主题：四福音书（马太 · 马可 · 路加 · 约翰）深读 ｜ 时间：2026-11-29（Asia/Shanghai） ｜ 版本号：v2.3.0 ｜ GROKstudy
 
 以欧陆改革宗 / 正统立场（圣经神学 + 圣约神学）深读四福音书的简体中文学习网站：先看全本圣经大图景，再进入每卷书的成书因果（为何写）、本质核心、内容（写了什么）、地理足迹、应用（如何活出），配以时间线、故事线、多幅「讲解图 + 实时地图」、文化 / 地域背景、对观福音比较、记忆口诀、翻转卡、填空与测验。
 
-## 🔗 部署链接（v2.2.0，当前版本）
+## 🔗 部署链接（v2.3.0，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/four-gospels-GROKstudy/ |
-| Surge | https://four-gospels-20261129-v2-2-grokstudy.surge.sh |
-| Netlify | https://four-gospels-20261129-v2-2-grokstudy.netlify.app |
+| Surge | https://four-gospels-20261129-v2-3-grokstudy.surge.sh |
+| Netlify | https://four-gospels-20261129-v2-3-grokstudy.netlify.app |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy |
-| 固定版本 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.2.0 |
+| 固定版本 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.3.0 |
 
 ## 📚 页面（14）
 
@@ -29,6 +29,20 @@
 - 打开地图时**并行测速**（每源 1 张瓦片、6 秒超时、会话缓存 30 分钟），按钮显示绿点 / 红点，自动选用连得上的源；中途 8 秒无瓦片或连续出错再切换；全部失败时保留离线讲解图。
 - 进入视口前 400px 才加载（IntersectionObserver + 空闲回调）；滚轮缩放需先点按地图；支持适配视野、路线播放、拖动开关、全屏。
 - 共 11 幅：罗马世界、巴勒斯坦七段足迹、耶路撒冷受难周、希律王国分封、加利利海、约帕→死海高程剖面、希律圣殿平面，以及四卷福音书各自的地理足迹。
+
+## 🧩 图标记忆地图（v2.3.0）
+
+除来源页外，13 页顶部都有一张「图标记忆地图」，五种模式一键切换（记住上次选择）：
+| 模式 | 作用 |
+|---|---|
+| 一屏图块 | 一个图块 = 一章 / 一站 / 一个地点；手机一屏看完，标签完整、不截断 |
+| 完整标题 | 每块的完整主题 + 经文出处 |
+| 结构 | 本页自己的结构：如马太的五篇讲论、受难周逐日、使徒信经的父子灵 |
+| 脉络 | 圣约 / 救赎历史的线索：应许 → 预表 → 基督 → 教会 → 成全 |
+| 关键词谱 | 每块一个关键词，用来默背 |
+
+另有 **▶ 串讲**：逐个点亮图块并显示说明（离开屏幕自动停止，尊重「减少动态效果」）。带出处的图块点按即弹出和合本修订版（整章出处显示修订版段落标题），再点收起。
+内容：四卷福音书逐章（28 + 16 + 24 + 21 块）、整本圣经 16 站、历史 16 个时间点、地图 16 个地点、受难周 16 幕、十大教义、使徒信经 12 条、19 处钥节、十幕动画与五组视频、全站 14 页。图块标签为本站学习用语，不是信条原文。
 
 ## 📖 经文弹窗（v2.2.0）
 
@@ -81,14 +95,15 @@
 
 | 版本 | 日期（Asia/Taipei） | 链接 |
 |---|---|---|
-| v2.2.0（当前） | 2026-11-29 | [Surge](https://four-gospels-20261129-v2-2-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261129-v2-2-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/four-gospels-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.2.0) |
-| v2.1.1 | 2026-11-14 | [Surge](https://four-gospels-20261114-v2-1-1-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261114-v2-1-1-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.1.1)（GitHub Pages 已更新为 v2.2.0） |
-| v2.1.0 | 2026-11-14 | [Surge](https://four-gospels-20261114-v2-1-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261114-v2-1-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.1.0)（GitHub Pages 已更新为 v2.2.0） |
-| v2.0.0 | 2026-11-14 | [Surge](https://four-gospels-20261114-v2-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261114-v2-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.0.0)（GitHub Pages 已更新为 v2.2.0） |
-| v1.0.0 | 2026-10-31 | [Surge](https://four-gospels-20261031-v1-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261031-v1-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v1.0.0)（GitHub Pages 已更新为 v2.2.0） |
+| v2.3.0（当前） | 2026-11-29 | [Surge](https://four-gospels-20261129-v2-3-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261129-v2-3-grokstudy.netlify.app) · [GitHub Pages](https://07-je-grok-love-personal-20260928.github.io/four-gospels-GROKstudy/) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.3.0) |
+| v2.2.0 | 2026-11-29 | [Surge](https://four-gospels-20261129-v2-2-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261129-v2-2-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.2.0)（GitHub Pages 已更新为 v2.3.0） |
+| v2.1.1 | 2026-11-14 | [Surge](https://four-gospels-20261114-v2-1-1-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261114-v2-1-1-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.1.1)（GitHub Pages 已更新为 v2.3.0） |
+| v2.1.0 | 2026-11-14 | [Surge](https://four-gospels-20261114-v2-1-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261114-v2-1-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.1.0)（GitHub Pages 已更新为 v2.3.0） |
+| v2.0.0 | 2026-11-14 | [Surge](https://four-gospels-20261114-v2-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261114-v2-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.0.0)（GitHub Pages 已更新为 v2.3.0） |
+| v1.0.0 | 2026-10-31 | [Surge](https://four-gospels-20261031-v1-grokstudy.surge.sh) · [Netlify](https://four-gospels-20261031-v1-grokstudy.netlify.app) · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v1.0.0)（GitHub Pages 已更新为 v2.3.0） |
 
 - 版本号规则：`主版本.次版本.修订`。
-- 目录结构：`build/`（Python 生成器；`maps.py` 地图模块、`ess.py` 本质核心、`p_maps.py` 地图页、`palgeo.py` / `geo.py` 底图几何、`verify.py` 逐字核对）、`docs/`（静态站点，GitHub Pages 由 main 分支 `/docs` 发布；`assets/maps.js` 实时地图、`assets/vendor/` 本地 Leaflet 与 Lenis）、`tools/qa.py`（Playwright 多宽度交互质检）；v2.2 新增 `build/rcuv.py`（和合本修订版解析与打包）、`build/vref.py`（经文出处识别）、`build/p_v22.py`（新模块）、`docs/assets/verse.js`（经文弹窗）、`tools/refaudit.py`（出处审计）、`tools/perf2.py` / `tools/perfab.py`（滚动渲染开销与新旧交替对比）。
+- 目录结构：`build/`（Python 生成器；`maps.py` 地图模块、`ess.py` 本质核心、`p_maps.py` 地图页、`palgeo.py` / `geo.py` 底图几何、`verify.py` 逐字核对）、`docs/`（静态站点，GitHub Pages 由 main 分支 `/docs` 发布；`assets/maps.js` 实时地图、`assets/vendor/` 本地 Leaflet 与 Lenis）、`tools/qa.py`（Playwright 多宽度交互质检）；v2.2 新增 `build/rcuv.py`（和合本修订版解析与打包）、`build/vref.py`（经文出处识别）、`build/p_v22.py`（新模块）、`build/imap.py`（v2.3 图标记忆地图数据与渲染）、`docs/assets/verse.js`（经文弹窗）、`tools/refaudit.py`（出处审计）、`tools/perf2.py` / `tools/perfab.py`（滚动渲染开销与新旧交替对比）。
 - 重建：`cd build && python3 verify.py && python3 build.py`；质检：`WIDTHS=360,390,768,1024,1440 python3 tools/qa.py`（含目录逐级展开 / 折叠与拖动调宽）；断网回退：`python3 tools/offline.py`；性能：`python3 tools/perf.py <标签> [站点目录]`（Playwright 滚动帧率 / 长任务 + Lighthouse 移动 / 桌面）。
 
 ## ⚠️ 局限
