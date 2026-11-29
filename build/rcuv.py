@@ -38,7 +38,16 @@ def chapter(code, c):
         S = FN.sub(rep, S); S = FN2.sub(rep, S)
         for m in re.finditer(r'\x01(\d+)\x02([^\x01]*)', S):
             sec = int(m.group(1)); d[sec] = (_clean(m.group(2)), meta[sec][0], meta[sec][1], notes.get(sec, []))
-    _CH[k] = d; return d
+    mg = {}; head = None   # 修订版把数节合并成一段时，后续各节正文只是 "a"
+    for sec in sorted(d):
+        if d[sec][0] == 'a' and head is not None: mg[sec] = head; d[sec] = ('',) + d[sec][1:]
+        else: head = sec
+    MG[k] = mg; _CH[k] = d; return d
+MG = {}
+def span(code, c, h):
+    d = chapter(code, c); e = h
+    while MG[(code, c)].get(e + 1) == h: e += 1
+    return e
 def plain(t): return t.replace('{', '').replace('}', '').replace('\n', '')
 def verses(ref):
     """ref 形如 太5:3-12 / 约3:16 / 创12:1-3（单章）；返回去掉专名号与分行的纯文本。"""
@@ -47,7 +56,11 @@ def verses(ref):
     code = vref.NAME[m[1]]; c, v1, v2 = int(m[2]), int(m[3]), int(m[4] or m[3])
     ch = chapter(code, c)
     if not all(v in ch for v in range(v1, v2+1)): raise KeyError(ref)
-    return ''.join(plain(ch[v][0]) for v in range(v1, v2+1))
+    mg = MG[(code, c)]; vs = []
+    for v in range(v1, v2+1):
+        h = mg.get(v, v)
+        if h not in vs: vs.append(h)
+    return ''.join(plain(ch[v][0]) for v in vs)
 CAP = 40
 def build_json(site, out_stats):
     need = {}; heads = set(); miss = []; omit = []; tot = 0
@@ -65,8 +78,15 @@ def build_json(site, out_stats):
         o = {'v': {}, 'n': {}, 'h': {}, 'm': {}}
         chs = {c for c, _ in need.get(b, ())} | {c for bb, c in heads if bb == b}
         for c, v in sorted(need.get(b, ())):
-            tot += 1; d = chapter(b, c)
+            tot += 1; d = chapter(b, c); h = MG[(b, c)].get(v)
+            if h is not None:   # 并入前面的合并段：弹窗显示整段并标明节数范围
+                cv = o['v'].setdefault(str(c), {}); cv[str(v)] = '=' + str(h)
+                if str(h) not in cv or cv[str(h)].startswith('='): cv[str(h)] = d[h][0]
+                o.setdefault('g', {}).setdefault(str(c), {})[str(h)] = span(b, c, h)
+                if d[h][3]: o['n'].setdefault(str(c), {})[str(h)] = d[h][3]
+                continue
             if v in d and d[v][0]:
+                if MG[(b, c)] and span(b, c, v) > v: o.setdefault('g', {}).setdefault(str(c), {})[str(v)] = span(b, c, v)
                 o['v'].setdefault(str(c), {})[str(v)] = d[v][0]
                 if d[v][3]: o['n'].setdefault(str(c), {})[str(v)] = d[v][3]
             elif v in d and not d[v][0]:   # 修订版并入前一节 / 古卷无此节

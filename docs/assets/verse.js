@@ -20,11 +20,14 @@ function body(r,d){
     return{h:h+'<p class="vpx">整章经文较长：上面是和合本修订版的段落标题，点「读全章」阅读全文。</p>',t:''}}
   var o='',tx='',n=0,tot=0,notes=[];
   for(var c=r.c1;c<=r.c2;c++){var ch=(d.v||{})[c]||{},nn=(d.n||{})[c]||{},a=c===r.c1?r.v1:1,b=c===r.c2?r.v2:((d.m||{})[c]||176);
-    for(var v=a;v<=b;v++){var t=ch[v];if(t===undefined){if(d.m&&d.m[c]&&v>d.m[c])continue;tot++;continue}tot++;if(n>=CAP)continue;n++;
-      var lab=(r.c2!==r.c1?c+':':'')+v;
+    var gg=(d.g||{})[c]||{},seen={};
+    for(var v=a;v<=b;v++){var t=ch[v],hv=v;if(t===undefined){if(d.m&&d.m[c]&&v>d.m[c])continue;tot++;continue}tot++;
+      if(typeof t==='string'&&t.charAt(0)==='='){hv=+t.slice(1);t=ch[hv]}
+      if(seen[hv])continue;seen[hv]=1;if(n>=CAP)continue;n++;
+      var lab=(r.c2!==r.c1?c+':':'')+hv+(gg[hv]?'–'+gg[hv]:'');v=Math.max(v,gg[hv]&&gg[hv]<=b?gg[hv]:v);
       if(t==='')o+='<span class="vpv vpe"><sup>'+lab+'</sup>〔修订版此节并入上下文或仅见于部分古卷〕</span>';
       else{o+='<span class="vpv"><sup>'+lab+'</sup>'+fmt(t)+'</span>';tx+=plain(t)}
-      if(nn[v])nn[v].forEach(function(x){notes.push('<li><i>'+lab+'</i>'+esc(x)+'</li>')})}}
+      if(nn[hv])nn[hv].forEach(function(x){notes.push('<li><i>'+lab+'</i>'+esc(x)+'</li>')})}}
   if(!n)return{h:'<p class="vpx">本处经文尚未离线收录，请点下方链接在线阅读。</p>',t:''};
   if(tot>n)o+='<p class="vpx">… 共 '+tot+' 节，此处显示前 '+n+' 节；余下请点「读全章」。</p>';
   if(notes.length)o+='<details class="vpn"><summary>📝 修订版小注（'+notes.length+'）</summary><ol>'+notes.join('')+'</ol></details>';
