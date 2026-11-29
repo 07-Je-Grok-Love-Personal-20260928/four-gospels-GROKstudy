@@ -80,7 +80,7 @@ async def run_page(pg, url, f, w, errs):
     await safe_click(pg, pg.locator("#markbtn2"), log, "markbtn2")
     await safe_click(pg, pg.locator("#themebtn"), log, "theme"); await safe_click(pg, pg.locator("#themebtn"), log, "theme2")
     # 4 经文弹窗（和合本修订版）：每页抽样 6 处；打开→内容→越界→再点同一处关闭；点外部关闭；Esc 关闭；手机为底部抽屉
-    stats["vr"]=await pg.locator("main .vr[data-r]").count(); vs=pg.locator("main .vr[data-r]:not(.fb .vr):not(.sa .vr):visible"); n=await vs.count(); stats["vr_ok"]=0
+    stats["vr"]=await pg.locator("main .vr[data-r]").count(); vs=pg.locator("main .vr[data-r]:not(.fb .vr):not(.sa .vr):not(.imap .vr):visible"); n=await vs.count(); stats["vr_ok"]=0
     PS="(()=>{const p=document.querySelector('#vpop');if(!p||p.hidden)return null;const r=p.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,vw:document.documentElement.clientWidth,vh:innerHeight,sheet:p.classList.contains('sheet'),txt:p.querySelector('.vpbd').textContent}})()"
     picks=sorted(set([0,n-1]+[k*n//6 for k in range(6)])) if n else []
     for k,i in enumerate(picks):
@@ -159,6 +159,7 @@ async def run_page(pg, url, f, w, errs):
           const ts=[...p.querySelectorAll('.im-t,.im-kw')].map(t=>t.getBoundingClientRect());
           for(let i=0;i<ts.length;i++)for(let j=i+1;j<Math.min(ts.length,i+8);j++){const a=ts[i],b=ts[j];if(a.right>b.left+1&&b.right>a.left+1&&a.bottom>b.top+1&&b.bottom>a.top+1)bad.push('overlap '+i+'/'+j)}
           return {bad:bad.slice(0,5),n:ts.length,h:p.getBoundingClientRect().height}}"""
+        await pg.keyboard.press("Escape"); await pg.wait_for_timeout(100)
         for rnd in range(2):
             for k in range(nt):
                 await safe_click(pg, tabs.nth(k), log, "im-tab"); await pg.wait_for_timeout(420)
@@ -176,20 +177,24 @@ async def run_page(pg, url, f, w, errs):
                     if href and not href.startswith("#"):
                         if not os.path.exists(os.path.join(D,href.split("#")[0])): log.append("imap bad link "+href)
                         continue
+                    try: await t.scroll_into_view_if_needed(timeout=3000); await pg.wait_for_timeout(260 if w>1000 or not await pg.evaluate("matchMedia('(pointer:coarse)').matches") else 60)
+                    except Exception: pass
                     if not await safe_click(pg, t, log, "im-tile"): continue
                     stats["im_clicks"]+=1
                     if isref:
                         await pg.wait_for_timeout(180)
-                        if not await pg.evaluate("(()=>{const p=document.querySelector('#vpop');return p&&!p.hidden})()"): log.append("imap tile popover not open "+isref)
+                        if not await pg.evaluate("(()=>{const p=document.querySelector('#vpop');return p&&!p.hidden})()"): log.append("imap tile popover not open "+isref+" "+str(await pg.evaluate("(()=>{const c=window.__verse&&__verse.cur;const p=document.querySelector('#vpop');return [c?c.className+'|'+c.dataset.r+'|'+(c===arguments[0]):null,p&&p.hidden,document.activeElement&&document.activeElement.className, scrollY]})()")))
                         try: await t.click(timeout=2500)
                         except Exception: await pg.keyboard.press("Escape")
                         await pg.wait_for_timeout(120)
                         if await pg.evaluate("(()=>{const p=document.querySelector('#vpop');return p&&!p.hidden})()"): log.append("imap tile re-click did not close "+isref); await pg.keyboard.press("Escape")
                     else:
-                        await pg.wait_for_timeout(150)
+                        await pg.wait_for_timeout(1500)
                         if href and await pg.evaluate("h=>!document.querySelector(h)",href): log.append("imap anchor missing "+href)
+                        elif href and not await pg.evaluate("h=>{const r=document.querySelector(h).getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}",href): log.append("imap anchor not scrolled into view "+href)
                         await im.scroll_into_view_if_needed()
-        await safe_click(pg, tabs.nth(0), log, "im-tab0")
+        await pg.wait_for_timeout(1500); await im.scroll_into_view_if_needed(); await pg.wait_for_timeout(500)
+        await safe_click(pg, tabs.nth(0), log, "im-tab0"); await pg.wait_for_timeout(300)
         pb=im.locator(".im-play"); await safe_click(pg, pb, log, "im-play"); await pg.wait_for_timeout(1700)
         if not await im.locator(".im-t.on, .im-kw.on").count(): log.append("imap play did not highlight")
         await safe_click(pg, pb, log, "im-stop")
