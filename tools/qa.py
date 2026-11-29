@@ -243,6 +243,7 @@ async def run_page(pg, url, f, w, errs):
     r=await pg.evaluate(CHECK); r["log"]=log; r["stats"]=stats; r["errs"]=errs[:]; errs.clear()
     return r
 async def main():
+    global srv
     so=socket.socket(); so.bind(("127.0.0.1",0)); PORT=so.getsockname()[1]; so.close()
     srv=subprocess.Popen([sys.executable,"-m","http.server",str(PORT),"--bind","127.0.0.1","-d",D],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
     rep={}; bad=0
@@ -253,6 +254,8 @@ async def main():
             for f in PAGES:
               for attempt in range(3):
                 try:
+                    if srv.poll() is not None:
+                        srv=subprocess.Popen([sys.executable,"-m","http.server",str(PORT),"--bind","127.0.0.1","-d",D],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1)
                     if not b.is_connected(): b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
                     ctx=await b.new_context(viewport={"width":w,"height":800 if mob else 900},device_scale_factor=1,is_mobile=mob,has_touch=mob); pg=await ctx.new_page(); errs=[]
                     pg.on("pageerror",lambda e,errs=errs:errs.append(str(e)))
