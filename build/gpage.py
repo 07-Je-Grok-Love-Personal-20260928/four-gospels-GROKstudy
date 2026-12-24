@@ -106,5 +106,10 @@ def rhythm(e):
         if k+1 in marks:
             mi = sorted(marks).index(k+1); ty = 14 if mi % 2 == 0 else 31
             s.append(f'<line x1="{x+cw/2:.1f}" y1="38" x2="{x+cw/2:.1f}" y2="{ty+3}" class="rml"/><text x="{x+cw/2+(4 if k>=2 and k<=n-3 else 0):.1f}" y="{ty}" text-anchor="{"end" if k > n-3 else "start" if k < 2 else "middle"}" class="rmt">{esc(marks[k+1])}</text>')
-    s.append('</svg></div><div class="rlg">' + "".join(f'<span style="--c:{RG[r][0]}">{RG[r][1]}</span>' for r in dict.fromkeys(x for c in ch for x in c.split("|"))) + f'</div><figcaption>{md(cap)}</figcaption></figure>')
+    mob = []
+    for k, c in enumerate(ch):
+        parts = c.split("|"); col = RG[parts[0]][0]; mk = marks.get(k+1, "")
+        mtag = f'<em>★ {esc(mk)}</em>' if mk else ''
+        mob.append(f'<span class="rmc" style="--c:{col}" title="第 {k+1} 章 · {RG[parts[0]][1]}"><b>{k+1}</b>{mtag}</span>')
+    s.append('</svg></div><div class="rhy-mob" aria-label="' + e["n"] + '逐章地理节奏">' + "".join(mob) + '</div><div class="rlg">' + "".join(f'<span style="--c:{RG[r][0]}">{RG[r][1]}</span>' for r in dict.fromkeys(x for c in ch for x in c.split("|"))) + f'</div><figcaption>{md(cap)}</figcaption></figure>')
     return "".join(s)

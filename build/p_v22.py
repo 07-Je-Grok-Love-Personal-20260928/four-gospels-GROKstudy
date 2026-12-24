@@ -235,7 +235,7 @@ KEYV = [("mat", "太1:21", "名字就是使命"), ("mat", "太5:17", "成全，�
         ("jhn", "约1:14", "道成肉身"), ("jhn", "约1:29", "神的羔羊"), ("jhn", "约3:16", "福音中的福音"), ("jhn", "约11:25", "复活与生命"), ("jhn", "约14:6", "唯一的道路"), ("jhn", "约20:31", "全书目的")]
 def keyverses():
     from rcuv import verses
-    cols = {"mat": ("👑 马太", "#f5b942"), "mrk": ("🦁 马可", "#ff6b6b"), "luk": ("🩺 路加", "#34d399"), "jhn": ("🦅 约翰", "#60a5fa")}
+    cols = {"mat": ("👑 马太", "var(--gold)"), "mrk": ("🦁 马可", "var(--coral)"), "luk": ("🩺 路加", "var(--green)"), "jhn": ("🦅 约翰", "var(--blue)")}
     out = ['<div class="kvtools"><button type="button" class="btn sm" id="kvall">👁️ 全部显示</button><button type="button" class="btn sm" id="kvnone">🙈 全部遮住</button><span class="note">先看出处与钩子默背，再点卡片对答案；出处可点开和合本修订版。</span></div><div class="kvg">']
     for g, r, h in KEYV:
         n, c = cols[g]; t = verses(r)

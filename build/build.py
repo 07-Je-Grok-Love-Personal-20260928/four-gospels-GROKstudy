@@ -39,9 +39,46 @@ def _json_refs(html):
             if 'class="vr"' in w: q["xh"] = w
     js = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     return html[:m.start(2)] + js + html[m.end(2):]
+SEARCH_INDEX = []
+def _mobile_tables(html):
+    """v2.4.0：自动为所有表格的 td 注入 data-th 列名，以便窄屏转为卡片式（无截断）；含 colspan/rowspan 的表格标记为横向滚动并加滑动提示。"""
+    def _proc(m):
+        wrap_cls = m.group(1); tbl_html = m.group(2)
+        if 'colspan' in tbl_html or 'rowspan' in tbl_html:
+            return f'<div class="{wrap_cls} tbl-scroll"><div class="tbl-hint" aria-hidden="true">← 左右滑动查看完整表格 →</div>{tbl_html}</div>'
+        ths = [_re.sub(r'<[^>]+>', '', h).strip() for h in _re.findall(r'<th[^>]*>(.*?)</th>', tbl_html, _re.S)]
+        if not ths: return m.group(0)
+        def _tr(tm):
+            row = tm.group(1); idx = [0]
+            def _td(dm):
+                i = idx[0]; idx[0] += 1
+                lbl = _H.escape(ths[i] if i < len(ths) else "", quote=True)
+                return f'<td{dm.group(1)} data-th="{lbl}">{dm.group(2)}</td>'
+            return '<tr>' + _re.sub(r'<td([^>]*)>(.*?)</td>', _td, row, flags=_re.S) + '</tr>'
+        tbl_html = _re.sub(r'<tbody>(.*?)</tbody>', lambda bm: '<tbody>' + _re.sub(r'<tr>(.*?)</tr>', _tr, bm.group(1), flags=_re.S) + '</tbody>', tbl_html, flags=_re.S)
+        return f'<div class="{wrap_cls} tbl-card">{tbl_html}</div>'
+    return _re.sub(r'<div class="(tbl[^"]*)">(<table.*?</table>)</div>', _proc, html, flags=_re.S)
+
+def _collect_search(fn, html):
+    """v2.4.0：提取全站标题与摘要，写入 assets/search-index.json 供站内搜索使用。"""
+    mt = _re.search(r'<h1>(.*?)</h1>', html, _re.S)
+    ptitle = _re.sub(r'<[^>]+>', '', mt.group(1)).strip() if mt else fn
+    m = _re.search(r'<main[^>]*>(.*?)</main>', html, _re.S)
+    body = m.group(1) if m else html
+    heads = list(_re.finditer(r'<h([234]) id="([^"]+)"[^>]*>(.*?)</h\1>', body, _re.S))
+    for i, hm in enumerate(heads):
+        hid = hm.group(2)
+        htxt = _re.sub(r'<[^>]+>', '', hm.group(3)).strip()
+        start = hm.end(); end = heads[i+1].start() if i+1 < len(heads) else len(body)
+        chunk = _re.sub(r'<script.*?</script>|<style.*?</style>|<svg.*?</svg>', ' ', body[start:end], flags=_re.S)
+        txt = _re.sub(r'\s+', ' ', _re.sub(r'<[^>]+>', ' ', chunk)).strip()
+        SEARCH_INDEX.append({"p": fn, "pt": ptitle, "id": hid, "t": htxt, "s": txt[:260]})
+
 def W(fn, html):
     html = html.replace('<body>', '<body>' + maps.symbols(html, D), 1)
     n0 = vref.STATS['refs']; html = vref.wrap(html); html = _attr_refs(html); html = _json_refs(html)
+    html = _mobile_tables(html)
+    _collect_search(fn, html)
     vref.STATS['pages'][fn] = vref.STATS['refs'] - n0
     open(os.path.join(D, fn), "w", encoding="utf-8").write(html); print("wrote", fn, len(html)//1024, "KB")
 W("index.html", page("index.html", "四福音书深读", "马太 · 马可 · 路加 · 约翰 · 整本圣经与圣约 · 时间故事地图 · 欧陆改革宗 · 三项联合信条与三大信经逐字对照", p_misc.index(EPS), "home"))
@@ -66,4 +103,5 @@ stats = stats + [["经文弹出（和合本修订版 RCUV 2010）", f'全站 {VS
 W("sources.html", page("sources.html", "来源 · 校验", "引用来源、逐字校验结果、局限说明与版本记录", p_misc.sources(stats)))
 open(os.path.join(D, ".nojekyll"), "w").write("")
 VST = rcuv.build_json(D, os.path.join(ROOT, "build", "data", "vstats.json"))
-print("quotes:", len(QUOTES))
+json.dump(SEARCH_INDEX, open(os.path.join(D, "assets", "search-index.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print("search index:", len(SEARCH_INDEX), "quotes:", len(QUOTES))

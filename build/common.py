@@ -2,7 +2,7 @@
 import json, re, html as H
 from rcuv import verses
 CCI = "/workspace/cci"
-VER = "v2.3.0"; DATE = "2026-11-29"; ASSET_V = "20261129d"
+VER = "v2.4.0"; DATE = "2026-12-23"; ASSET_V = "20261223a"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -70,6 +70,11 @@ def md(s):
     s = re.sub(r'@@(.+?)@@', r'<span class="mem">\1</span>', s)
     s = re.sub(r'\+\+(.+?)\+\+', r'<span class="appl">\1</span>', s)
     s = re.sub(r'~~(.+?)~~', r'<s class="wrong">\1</s>', s)
+    def _mlink(m):
+        u = H.unescape(m.group(2))
+        ext = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
+        return f'<a href="{esc(u)}"{ext}>{m.group(1)}</a>'
+    s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', _mlink, s)
     return s
 
 def verse_card(ref, cls=""):
@@ -140,9 +145,23 @@ def _quick(fn):
     from quick import quick
     g = {"matthew.html":"mat","mark.html":"mrk","luke.html":"luk","john.html":"jhn"}.get(fn)
     return quick(fn, g)
+def extract_notes(body):
+    """v2.4.0：把穿插在正文中间的说明/图例/方法注释（<p class="note">）集中到页面底部低调区块。"""
+    notes = []
+    def _grab(m):
+        inner = m.group(1).strip()
+        if inner: notes.append(inner)
+        return ""
+    body = re.sub(r'<p class="note">(.*?)</p>', _grab, body, flags=re.S)
+    if not notes: return body, ""
+    lis = "".join(f'<li>{n}</li>' for n in notes)
+    block = f'<details class="page-notes glass" id="page-notes"><summary><span>📌 本页说明与注释</span><em>{len(notes)} 条 · 点开查看</em></summary><ul>{lis}</ul></details>'
+    return body, block
+
 def page(fn, title, sub, body, hero_cls="", extra_head=""):
     import imap
     body = number_body(imap.for_page(fn) + body)
+    body, pnotes = extract_notes(body)
     nav = "".join(f'<a href="{h}" class="{"on" if h==fn else ""}"><span>{i}</span>{t}</a>' for h, i, t in NAV)
     idx = [h for h, _, _ in NAV].index(fn)
     prv = NAV[idx-1] if idx > 0 else None; nxt = NAV[idx+1] if idx < len(NAV)-1 else None
@@ -155,17 +174,19 @@ def page(fn, title, sub, body, hero_cls="", extra_head=""):
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}"><script type="speculationrules">{{"prefetch":[{{"where":{{"selector_matches":".mainnav a, .pn a"}},"eagerness":"moderate"}}]}}</script>{extra_head}</head><body>
 <div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div><div id="prog"></div>
 <header class="top"><button id="tocbtn" class="ib" aria-label="目录" title="显示/隐藏目录 (T)">☰</button><a class="brand" href="index.html">✝️ 四福音书<b>深读</b></a>
-<nav class="mainnav">{nav}</nav><button id="navbtn" class="ib" aria-label="页面菜单">▦</button><button id="markbtn2" class="ib" aria-label="标记开关" title="重点标记 开/关 (M)">🖍️</button><button id="themebtn" class="ib" aria-label="切换主题" title="切换明暗">🌗</button></header>
+<nav class="mainnav" id="mainnav">{nav}</nav><div class="navmore-wrap" id="navmore-wrap" hidden><button type="button" id="navmore-btn" class="btn sm" aria-expanded="false" aria-controls="navmore-menu">更多 ▾</button><div class="navmore-menu glass" id="navmore-menu" hidden></div></div><button id="searchbtn" class="ib" aria-label="全站搜索" title="全站搜索 (/)">🔍</button><button id="navbtn" class="ib" aria-label="页面菜单">▦</button><button id="markbtn2" class="ib" aria-label="标记开关" title="重点标记 开/关 (M)">🖍️</button><button id="themebtn" class="ib" aria-label="切换主题" title="切换明暗">🌗</button></header>
 <div class="navdrop" id="navdrop">{nav}</div>
 <aside id="toc" aria-label="本页目录"><div class="toc-h"><b>📑 本页目录</b><input id="tocq" type="search" placeholder="筛选目录…" aria-label="筛选目录"><button class="ib sm" id="tocx" aria-label="收起目录">✕</button><span class="toc-tools"><button type="button" class="btn sm" data-tx="all">⊞ 全部展开</button><button type="button" class="btn sm" data-tx="l1">☰ 只看一级</button><button type="button" class="btn sm" data-tx="l2">≡ 展开到二级</button></span></div>{toc_from(body)}</aside><div id="tocrs" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度（双击复原）" tabindex="0" title="拖动调整目录宽度 · 双击复原"><i></i></div>
 <div id="scrim"></div>
 <main id="main"{bk}><section class="hero {hero_cls}"><div class="hero-in"><p class="eyebrow">四福音书 · 欧陆改革宗深读 · {VER} · {DATE}</p><h1>{title}</h1><p class="sub">{sub}</p></div></section>
-{legend_bar()}
 {_quick(fn)}
 {body}
+<section class="bot-meta" aria-label="页面说明与图例">{pnotes}{legend_bar()}</section>
 {pn}
 <footer class="foot"><p>四福音书深读 · 四福音书-{DATE.replace("-","")}-{VER}-GROKstudy · 信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（构建时程序核对）；经文为和合本修订版（RCUV 2010，点按出处即弹出）。讲解、图表与口诀为本站学习整理。</p></footer>
 </main><button id="totop" class="fab" aria-label="回到顶部">↑</button>
+<div id="searchmodal" class="smodal" hidden role="dialog" aria-modal="true" aria-label="全站搜索"><div class="smodal-box glass"><header><b>🔍 全站搜索</b><input id="smodal-q" type="search" placeholder="搜关键词、人名、地名、经文（如 拿但业 / 挽回祭 / 约3:16）…" autocomplete="off"><button type="button" class="ib sm" id="smodal-x" aria-label="关闭搜索">✕</button></header><div id="smodal-res" class="smodal-res"><p class="smodal-hint">输入关键词即可搜索全站 14 页标题、小节与核心条目。</p></div></div></div>
+<div id="imgmodal" class="imodal" hidden role="dialog" aria-modal="true" aria-label="放大查看讲解图"><div class="imodal-box glass"><header><b id="imodal-t">🔍 讲解图放大查看</b><button type="button" class="ib sm" id="imodal-x" aria-label="关闭放大图">✕</button></header><div id="imodal-bd" class="imodal-bd"></div></div></div>
 <script src="assets/app.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script>{maps_js}</body></html>'''
 
 _W = json.load(open("/workspace/Westminster-Standards-GROKstudy/generator/data/standards.json"))

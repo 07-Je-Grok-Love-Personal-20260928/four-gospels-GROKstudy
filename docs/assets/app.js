@@ -184,7 +184,7 @@ if(dEl){
     if(!ord.length)ord=shuffle(D.q);var k=ord.pop();
     var opts=shuffle(k.o.filter(function(x,i,a){return x!==k.a&&a.indexOf(x)===i})).slice(0,3);opts.push(k.a);done=false;
     $('#qzn').textContent='第 '+(++qi)+' 题 / 题库 '+D.q.length;$('#qzq').textContent=k.q;$('#qzf').textContent='';var o=$('#qzo');o.textContent='';
-    shuffle(opts).forEach(function(t){var b=document.createElement('button');b.textContent=t;b.addEventListener('click',function(){if(done)return;done=true;var ok=t===k.a;if(ok)sc++;b.classList.add(ok?'ok':'no');$$('button',o).forEach(function(x){if(x.textContent===k.a)x.classList.add('ok')});$('#qzs').textContent='得分 '+sc+' / '+qi;$('#qzf').textContent=(ok?'✅ 正确！':'❌ 正确答案：'+k.a)+(k.x?'　'+k.x:'')});o.appendChild(b)});
+    shuffle(opts).forEach(function(t){var b=document.createElement('button');b.textContent=t;b.addEventListener('click',function(){if(done)return;done=true;var ok=t===k.a;if(ok)sc++;else if(window.__addWrong)window.__addWrong(k);b.classList.add(ok?'ok':'no');$$('button',o).forEach(function(x){if(x.textContent===k.a)x.classList.add('ok')});$('#qzs').textContent='得分 '+sc+' / '+qi;$('#qzf').textContent=(ok?'✅ 正确！':'❌ 正确答案：'+k.a)+(k.x?'　'+k.x:'')});o.appendChild(b)});
   }
   if($('#quiz')){on($('#qznext'),'click',newQ);on($('#qzre'),'click',function(){qi=0;sc=0;ord=[];$('#qzs').textContent='得分 0';newQ()});newQ();}
   var saved={};try{saved=JSON.parse(store('fg-plan')||'{}')}catch(e){}
@@ -246,4 +246,116 @@ maps.forEach(function(m){
   m.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('.im-t,.im-kw');if(t&&!timer)cap.textContent='👆 '+(t.dataset.cap||t.title)});
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)m.classList.add('in');else if(timer)stop()})},{rootMargin:'0px 0px -8% 0px'}).observe(m)}else m.classList.add('in');
 });
+})();
+
+
+/* ===== v2.4.0：自适应桌面顶栏(更多▾) · 全站搜索 · 讲解图放大 · 错题本 ===== */
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+/* 1. 自适应桌面导航：把放不下的入口收进「更多 ▾」，保证当前页(.on)始终可见，1024-1920px 零裁切 */
+var nav=$('#mainnav'),wrap=$('#navmore-wrap'),btn=$('#navmore-btn'),menu=$('#navmore-menu');
+if(nav&&wrap&&btn&&menu){
+  var allLinks=$$('a',nav);
+  function closeMore(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}
+  function fitNav(){
+    if(innerWidth<=860){wrap.hidden=true;closeMore();allLinks.forEach(function(a){nav.appendChild(a)});return}
+    allLinks.forEach(function(a){nav.appendChild(a)});
+    wrap.hidden=true;menu.textContent='';
+    if(nav.scrollWidth<=nav.clientWidth+1)return;
+    wrap.hidden=false;
+    var active=nav.querySelector('a.on'),moved=[];
+    for(var i=allLinks.length-1;i>=0&&nav.scrollWidth>nav.clientWidth+1;i--){
+      var a=allLinks[i];
+      if(a===active&&i>0)continue;
+      moved.unshift(a);menu.insertBefore(a,menu.firstChild);
+    }
+    if(!moved.length){wrap.hidden=true}
+    else{btn.textContent='更多 ('+moved.length+') ▾'}
+  }
+  btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false')});
+  document.addEventListener('click',function(e){if(!menu.hidden&&!wrap.contains(e.target))closeMore()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)closeMore()});
+  var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fitNav,60)},{passive:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitNav);
+  fitNav();
+}
+/* 2. 全站搜索模态框 */
+var sbtn=$('#searchbtn'),smod=$('#searchmodal'),sq=$('#smodal-q'),sres=$('#smodal-res'),sx=$('#smodal-x'),sidx=null;
+function openSearch(){
+  if(!smod)return;smod.hidden=false;if(sq){sq.focus();sq.select()}
+  if(!sidx){fetch('assets/search-index.json').then(function(r){return r.json()}).then(function(d){sidx=d;if(sq&&sq.value.trim())runSearch(sq.value)}).catch(function(){sres.innerHTML='<p class="smodal-hint">搜索索引暂不可用</p>'})}
+}
+function closeSearch(){if(smod)smod.hidden=true}
+function runSearch(val){
+  var q=(val||'').trim().toLowerCase();
+  if(!q){sres.innerHTML='<p class="smodal-hint">输入关键词即可搜索全站 14 页标题、小节与核心条目。</p>';return}
+  if(!sidx){sres.innerHTML='<p class="smodal-hint">正在载入全站索引…</p>';return}
+  var terms=q.split(/\s+/).filter(Boolean),hits=[];
+  for(var i=0;i<sidx.length;i++){
+    var it=sidx[i],hay=(it.pt+' '+it.t+' '+it.s).toLowerCase(),ok=true,sc=0;
+    for(var j=0;j<terms.length;j++){if(hay.indexOf(terms[j])<0){ok=false;break}if(it.t.toLowerCase().indexOf(terms[j])>=0)sc+=3;else sc+=1}
+    if(ok)hits.push({it:it,sc:sc});
+  }
+  hits.sort(function(a,b){return b.sc-a.sc});
+  if(!hits.length){sres.innerHTML='<p class="smodal-hint">没有找到“'+q.replace(/</g,'&lt;')+'”相关内容。</p>';return}
+  sres.textContent='';
+  hits.slice(0,24).forEach(function(h){
+    var it=h.it,a=document.createElement('a');a.className='sres';a.href=it.p+'#'+it.id;
+    var sm=document.createElement('small');sm.textContent=it.pt;
+    var b=document.createElement('b');b.textContent=it.t;
+    var p=document.createElement('p');p.textContent=it.s.slice(0,110)+(it.s.length>110?'…':'');
+    a.appendChild(sm);a.appendChild(b);a.appendChild(p);
+    a.addEventListener('click',closeSearch);
+    sres.appendChild(a);
+  });
+}
+if(sbtn)sbtn.addEventListener('click',openSearch);
+if(sx)sx.addEventListener('click',closeSearch);
+if(smod)smod.addEventListener('click',function(e){if(e.target===smod)closeSearch()});
+if(sq)sq.addEventListener('input',function(){runSearch(sq.value)});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(smod&&!smod.hidden)closeSearch();if(imod&&!imod.hidden)closeImg()}
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openSearch()}
+});
+/* 3. 讲解图全屏放大查看 */
+var imod=$('#imgmodal'),ibd=$('#imodal-bd'),ititle=$('#imodal-t'),ix=$('#imodal-x');
+function closeImg(){if(imod){imod.hidden=true;if(ibd)ibd.textContent=''}}
+if(ix)ix.addEventListener('click',closeImg);
+if(imod)imod.addEventListener('click',function(e){if(e.target===imod)closeImg()});
+document.addEventListener('click',function(e){
+  var zb=e.target.closest&&e.target.closest('.mm-zoom');if(!zb||!imod||!ibd)return;
+  var c=zb.closest('.mm-concept'),svg=c&&c.querySelector('svg'),hd=zb.closest('.mapmod');
+  if(!svg)return;
+  if(ititle)ititle.textContent='🔍 '+(hd&&hd.querySelector('.mm-h b')?hd.querySelector('.mm-h b').textContent:'讲解图放大查看');
+  ibd.textContent='';ibd.appendChild(svg.cloneNode(true));imod.hidden=false;
+});
+/* 4. 记忆页错题本（localStorage） */
+var wbtn=$('#qzwrong'),wbox=$('#wrongbox');
+if(wbtn&&wbox){
+  var WKEY='fg-wrong-v24',wlist=[];
+  try{wlist=JSON.parse(localStorage.getItem(WKEY)||'[]')}catch(e){wlist=[]}
+  function renderWrong(){
+    wbtn.hidden=!wlist.length;wbtn.textContent='📒 错题本 ('+wlist.length+')';
+    if(!wlist.length){wbox.hidden=true;wbox.textContent='';return}
+    wbox.textContent='';
+    var h=document.createElement('h4');h.textContent='📒 错题复习（'+wlist.length+' 题）';
+    var clr=document.createElement('button');clr.className='btn sm ghost';clr.textContent='清空错题';
+    clr.addEventListener('click',function(){wlist=[];try{localStorage.removeItem(WKEY)}catch(e){}renderWrong()});
+    h.appendChild(clr);wbox.appendChild(h);
+    var ul=document.createElement('ul');
+    wlist.forEach(function(it){
+      var li=document.createElement('li');
+      var b=document.createElement('b');b.textContent=it.q;
+      li.appendChild(b);li.appendChild(document.createTextNode(' → 正解：'+it.a+(it.x?'（'+it.x+'）':'')));
+      ul.appendChild(li);
+    });
+    wbox.appendChild(ul);
+  }
+  window.__addWrong=function(k){
+    if(!wlist.some(function(x){return x.q===k.q})){wlist.push({q:k.q,a:k.a,x:k.x||''});try{localStorage.setItem(WKEY,JSON.stringify(wlist))}catch(e){}renderWrong()}
+  };
+  wbtn.addEventListener('click',function(){wbox.hidden=!wbox.hidden});
+  renderWrong();
+}
 })();

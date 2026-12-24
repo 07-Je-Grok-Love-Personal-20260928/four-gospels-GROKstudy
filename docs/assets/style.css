@@ -3,7 +3,7 @@
 :root{--bg:#0b1226;--bg2:#141d3a;--card:rgba(24,34,70,.78);--card2:rgba(38,50,96,.85);--fg:#eef1fb;--mut:#aab4cf;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.10);
 --gold:#ffc94a;--coral:#ff6b6b;--rose:#ff5c93;--cov:#b794ff;--term:#2dd4bf;--blue:#60a5fa;--green:#34d399;--pink:#f472b6;--orange:#fb923c;--hl:rgba(255,201,74,.30);--covbg:rgba(183,148,255,.14);--appbg:rgba(52,211,153,.18);--sh:0 6px 22px rgba(0,0,0,.28);--r:18px;--tocw:290px;--hh:58px;
 --f:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",system-ui,sans-serif;--fs:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,serif}
-[data-theme=light]{--bg:#f6f1e7;--bg2:#fffdf8;--card:rgba(255,253,248,.88);--card2:rgba(255,255,255,.95);--fg:#1c2333;--mut:#5b6478;--line:rgba(20,30,60,.13);--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.9);--gold:#a8650a;--coral:#d23c3c;--rose:#d6246b;--cov:#6d3fe0;--term:#0c8577;--blue:#1d64c8;--green:#13804f;--pink:#c0267a;--orange:#c2560c;--hl:rgba(255,200,60,.42);--covbg:rgba(124,77,255,.10);--appbg:rgba(19,128,79,.12);--sh:0 6px 18px rgba(40,40,80,.10)}
+[data-theme=light]{--bg:#f6f1e7;--bg2:#fffdf8;--card:rgba(255,253,248,.92);--card2:rgba(255,255,255,.97);--fg:#182030;--mut:#465066;--line:rgba(20,30,60,.14);--glass:rgba(255,255,255,.68);--glass2:rgba(255,255,255,.92);--gold:#8a4f00;--coral:#b52323;--rose:#b51c58;--cov:#582bc4;--term:#096b60;--blue:#1552a8;--green:#0d6b40;--pink:#9c1a60;--orange:#a34200;--hl:rgba(255,200,60,.42);--covbg:rgba(124,77,255,.10);--appbg:rgba(19,128,79,.12);--sh:0 6px 18px rgba(40,40,80,.10)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 14px);-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--f);background:var(--bg);color:var(--fg);line-height:1.8;font-size:16.5px;overflow-x:hidden}
 a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
@@ -678,3 +678,130 @@ html.vsheet body{padding-bottom:var(--vpad,0px)}
  .im-band{padding:6px 5px 6px}
 }
 @media (prefers-reduced-motion:reduce){.imap .im-t,.imap .im-kw,.imap .im-band{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+
+
+/* ===== v2.4.0：自适应顶栏+更多下拉、手机表格卡片化、触控热区、手机文氏图/节奏条、放大图、站内搜索、底部说明、P2新模块 ===== */
+.mainnav{overflow:hidden;gap:1px;margin-left:4px}
+.mainnav a{padding:5px 7px;font-size:13.5px;flex:none}
+.navmore-wrap{position:relative;flex:none;display:flex;align-items:center}
+.navmore-wrap[hidden]{display:none}
+.navmore-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:70;min-width:210px;max-height:72vh;overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.navmore-menu[hidden]{display:none}
+.navmore-menu a{white-space:nowrap;color:var(--fg);padding:8px 12px;border-radius:10px;font-size:14px;display:flex;gap:6px;align-items:center;text-decoration:none}
+.navmore-menu a:hover,.navmore-menu a.on{background:var(--glass2);color:var(--fg)}
+.navmore-menu a.on{box-shadow:inset 3px 0 0 var(--gold)}
+@media (max-width:860px){.navmore-wrap{display:none!important}}
+
+/* 经文芯片与动画圆点：不胀大外观但扩大可点击热区至 >= 36-44px */
+.vr{position:relative;padding:1px 2px;white-space:nowrap}
+.vr::after{content:"";position:absolute;left:-2px;right:-2px;top:-11px;bottom:-11px}
+.im-t.vr::after,.im-kw.vr::after,.sa .vr::after{display:none}
+@media (max-width:520px){.vr{white-space:nowrap}}
+.sa-dots{gap:0}
+.sa-dot{width:30px;height:30px;border:0;background:transparent;padding:0;display:grid;place-items:center;border-radius:50%;transform:none!important}
+.sa-dot::before{content:"";width:12px;height:12px;border-radius:50%;border:1px solid var(--line);background:var(--glass2);transition:transform .2s,background .2s}
+.sa-dot.on{background:transparent}
+.sa-dot.on::before{background:var(--gold);transform:scale(1.25)}
+.kvh small{font-weight:700}
+
+/* 手机表格卡片化（无横向截断）与宽矩阵滚动提示 */
+.tbl-hint{display:none}
+@media (max-width:640px){
+  .tbl.tbl-card{overflow-x:visible;background:transparent;border:0;border-radius:0}
+  .tbl.tbl-card table{min-width:0;width:100%;display:block;font-size:14.5px}
+  .tbl.tbl-card thead{display:none}
+  .tbl.tbl-card tbody{display:grid;gap:8px}
+  .tbl.tbl-card tr{display:block;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+  .tbl.tbl-card td{display:flex;flex-direction:column;gap:2px;padding:5px 0;border-bottom:1px dashed var(--line);word-break:break-word}
+  .tbl.tbl-card td:last-child{border-bottom:0;padding-bottom:0}
+  .tbl.tbl-card td:first-child{padding-top:0;font-weight:700;font-size:15px;color:var(--gold)}
+  .tbl.tbl-card td::before{content:attr(data-th);font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+  .tbl.tbl-scroll{position:relative}
+  .tbl.tbl-scroll .tbl-hint{display:block;text-align:center;font-size:12px;font-weight:700;color:var(--gold);padding:5px 8px;background:var(--glass2);border-bottom:1px solid var(--line);position:sticky;left:0}
+  .tbl.tbl-scroll th:first-child,.tbl.tbl-scroll td:first-child{position:sticky;left:0;background:var(--bg2);z-index:2;box-shadow:2px 0 6px rgba(0,0,0,.18)}
+}
+
+/* 手机版三大信经文氏图（保留共同核心交集） */
+.venn-mob{display:none}
+@media (max-width:620px){
+  .venn .vc,.venn .vcore{display:none}
+  .venn-mob{display:block;text-align:center}
+  .venn-mob svg{width:100%;max-width:360px;height:auto;margin:0 auto;display:block}
+  .venn-mob-core{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--glass);font-size:13px;line-height:1.55;text-align:left}
+}
+
+/* 手机版地理节奏条（全章一屏展示，不截断） */
+.rhy-mob{display:none}
+@media (max-width:640px){
+  .rhy .rsc{display:none}
+  .rhy-mob{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px;margin:4px 0 8px}
+  .rhy-mob .rmc{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 3px;border-radius:8px;background:var(--glass);border:1px solid var(--line);border-top:4px solid var(--c);font-size:12px;line-height:1.2;text-align:center}
+  .rhy-mob .rmc b{font-variant-numeric:tabular-nums;font-size:12.5px}
+  .rhy-mob .rmc em{font-style:normal;font-size:10px;color:var(--gold);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .rhy-mob .rmc:has(em){grid-column:span 2}
+}
+
+/* 讲解图放大按钮与全屏模态框、全站搜索模态框 */
+.mm-tag{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mm-zoom{font-size:12px;padding:3px 8px}
+.smodal,.imodal{position:fixed;inset:0;z-index:9600;background:rgba(5,10,24,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:12px}
+.smodal[hidden],.imodal[hidden]{display:none}
+.smodal-box{width:min(640px,100%);max-height:82vh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg2);border-radius:18px}
+.smodal-box header,.imodal-box header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.smodal-box header input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--fg);font:inherit;font-size:14.5px}
+.smodal-res{overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.smodal-hint{color:var(--mut);font-size:14px;margin:8px 4px}
+.sres{display:block;padding:10px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--fg);text-decoration:none}
+.sres:hover{background:var(--glass2);text-decoration:none}
+.sres small{display:block;color:var(--gold);font-size:12px;font-weight:700}
+.sres b{display:block;font-size:15px;margin:2px 0}
+.sres p{margin:0;font-size:13px;color:var(--mut);line-height:1.5}
+.imodal-box{width:min(1040px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg2);border-radius:18px}
+.imodal-box header b{flex:1}
+.imodal-bd{overflow:auto;padding:10px;-webkit-overflow-scrolling:touch}
+.imodal-bd svg{width:100%;min-width:640px;height:auto;display:block}
+
+/* 压缩图标记忆地图非图块模式（手机更贴近一屏） */
+@media (max-width:520px){
+  .im-full{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .im-full .im-t{padding:4px 6px;gap:4px}
+  .im-full .im-t i{font-size:16px}
+  .im-full .im-t b{font-size:10px}
+  .im-full .im-t small{font-size:11px;line-height:1.25}
+  .im-band{padding:5px 6px;margin-bottom:5px}
+  .im-band h4{font-size:12px;margin:0 0 4px}
+  .im-band .im-g{gap:4px}
+}
+
+/* 页面底部说明与图例低调区块 */
+.bot-meta{margin:24px 0 8px;display:flex;flex-direction:column;gap:8px;opacity:.92}
+.page-notes{padding:8px 12px;font-size:13.5px;color:var(--mut)}
+.page-notes summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;color:var(--fg);list-style:none}
+.page-notes summary::-webkit-details-marker{display:none}
+.page-notes summary em{font-style:normal;font-size:12px;color:var(--mut);font-weight:400}
+.page-notes ul{margin:8px 0 4px;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.page-notes li{line-height:1.6}
+
+/* P2 新模块样式：逐章导读、讨论题、四维应用、人物群像、错题本 */
+.chguide{margin:12px 0;padding:10px 12px}
+.chguide summary{cursor:pointer;font-weight:800;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none}
+.chguide summary::-webkit-details-marker{display:none}
+.chguide summary em{font-style:normal;font-size:12.5px;color:var(--gold);font-weight:600}
+.disc-list{display:grid;gap:8px;margin:12px 0}
+.disc{padding:10px 14px}
+.disc summary{cursor:pointer;font-weight:700;line-height:1.55;display:flex;align-items:baseline;gap:8px;list-style:none}
+.disc summary::-webkit-details-marker{display:none}
+.disc .dtag{flex:none;font-size:11.5px;padding:1px 7px;border-radius:99px;background:var(--glass2);color:var(--gold);border:1px solid var(--line)}
+.disc .dans{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.7}
+.appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}
+.appc{padding:12px 14px;border-top:3px solid var(--gc,var(--green))}
+.appc h4{margin:0 0 6px;font-size:15px}
+.appc ul{margin:0;padding-left:18px;font-size:14.5px}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:12px 0}
+.charc{padding:12px 14px;border-top:3px solid var(--c,var(--blue))}
+.charc h4{margin:0 0 4px;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.charc h4 small{font-size:12px;color:var(--mut);font-weight:500}
+.charc p{margin:4px 0;font-size:14px;line-height:1.6}
+.wrongbox{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.wrongbox h4{margin:0 0 8px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between}
+.wrongbox ul{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:6px}
