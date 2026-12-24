@@ -1,29 +1,29 @@
 {
-"refs": 2522,
-"unique_refs": 869,
+"refs": 2895,
+"unique_refs": 1004,
 "pages": {
 "index.html": 8,
 "bible.html": 154,
 "history.html": 192,
 "maps.html": 223,
-"matthew.html": 131,
-"mark.html": 147,
-"luke.html": 154,
-"john.html": 157,
-"synoptic.html": 111,
-"doctrine.html": 137,
+"matthew.html": 207,
+"mark.html": 203,
+"luke.html": 220,
+"john.html": 235,
+"synoptic.html": 192,
+"doctrine.html": 153,
 "creeds.html": 42,
 "memory.html": 89,
 "media.html": 16,
 "sources.html": 1
 },
-"needed": 2171,
-"embedded": 2170,
+"needed": 2615,
+"embedded": 2614,
 "missing": [],
 "omitted_in_rcuv": [
 "MAT.23.14"
 ],
-"chapters_with_headings": 195,
-"books": 37,
-"kb": 268
+"chapters_with_headings": 196,
+"books": 38,
+"kb": 313
 }

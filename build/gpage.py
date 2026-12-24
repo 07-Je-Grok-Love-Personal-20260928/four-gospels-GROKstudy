@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from common import md, esc, cq, wq, sq, verse_card, vtext
 from p_v22 import videos
+import p_v24
 from geo import minimap
 from ess import ESS
 import maps
@@ -74,8 +75,11 @@ def gospel(e):
 <h3 id="{i}-map">🛰️ 讲解图 + 实时地图</h3>{maps.gospel_geo(e)}
 <h2 id="{i}-what">📐 写了什么：结构与独特材料</h2>
 <h3 id="{i}-ol">🧱 全书结构</h3>{sbar(e["ol"])}<ol class="outline">{ol}</ol>{mindtree(e)}<div class="angs">{angs}</div>
+<h3 id="{i}-chg">📖 逐章导读（全 {e["ch"]} 章）</h3>{p_v24.chapter_guide(i)}
 <h3 id="{i}-uq">🔎 本卷独有的材料</h3><div class="card glass"><ul class="keys">{uq}</ul></div>
 {SPECIAL[i]()}
+{(f'<h3 id="mrk-end">📜 马可福音结尾（可16:9-20）抄本说明</h3>' + p_v24.mark_ending_note()) if i == "mrk" else ""}
+{(f'<h3 id="jhn-disc">🗣️ 约翰福音六大讲论与节期成全</h3>' + p_v24.john_discourses()) if i == "jhn" else ""}
 <h2 id="{i}-th">📜 神学：圣经神学 · 圣约神学</h2>
 <h3 id="{i}-bt">📖 圣经神学：在整本圣经中的位置</h3><div class="card glass bt"><p>{md(e["bt"])}</p></div>
 <h3 id="{i}-ct">🤝 圣约神学</h3><div class="card glass ct"><p>{md(e["ct"])}</p></div>
@@ -84,7 +88,9 @@ def gospel(e):
 <h3 id="{i}-cf">📘 信条对照</h3><div class="confs">{confs}</div>
 <h3 id="{i}-sm">🎙️ CCI 讲道节录</h3><div class="confs">{serm}</div>
 <h2 id="{i}-vd">🎬 视频导读与改革宗对照</h2><p class="note">官方普通话视频，点击后才载入；每段附改革宗对照，<a href="media.html">全部视频与动画 →</a></p>{videos(e['id'])}
-<h2 id="{i}-ap">🌱 应用与记忆</h2><div class="two"><div class="card glass"><h4>🌱 今天怎样活</h4><ul class="apps">{apps}</ul></div><div class="flip" tabindex="0" role="button" aria-label="翻转记忆卡"><div class="fi-in"><div class="ff"><span>🧠 记忆钩</span><b>{e["n"]}</b><em>点按翻转</em></div><div class="fb"><p>{md(e["mn"])}</p></div></div></div></div>
+<h2 id="{i}-ap">🌱 应用与记忆</h2><div class="two"><div class="card glass"><h4>🌱 核心应用</h4><ul class="apps">{apps}</ul></div><div class="flip" tabindex="0" role="button" aria-label="翻转记忆卡"><div class="fi-in"><div class="ff"><span>🧠 记忆钩</span><b>{e["n"]}</b><em>点按翻转</em></div><div class="fb"><p>{md(e["mn"])}</p></div></div></div></div>
+<h3 id="{i}-ap4">🌿 四维应用：个人 · 家庭 · 教会 · 宣教（感恩生活）</h3>{p_v24.app_four(i)}
+<h2 id="{i}-disc">💬 讨论题与答题要点（罪 · 救赎 · 感恩）</h2>{p_v24.discussions(i)}
 </section>'''
 # ---------- v2.1.0 地理节奏条：一章一格 ----------
 RG = {"B":("#a78bfa","降生·幼年"),"J":("#fb923c","约旦河·旷野"),"G":("#2dd4bf","加利利"),"X":("#60a5fa","外邦·边境"),"S":("#a3e635","撒玛利亚"),"R":("#ffc94a","上耶路撒冷的路"),"Jr":("#ff5c93","耶路撒冷·犹太")}

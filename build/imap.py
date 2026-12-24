@@ -294,8 +294,26 @@ def index():
                 ("学习顺序", "建议的五步路线"), ("关键词谱", "每页一个关键词")], parts, threads, items,
                 "点图块打开对应页面。建议顺序：大图景 → 时空 → 四卷 → 综合 → 记牢。")
 
+def sources():
+    rows = [("📜", "圣经正典", "和合本修订版 RCUV 2010", "正典", "#s1-2", 0, 0),
+            ("📘", "海德堡", "海德堡要理问答（CCI 逐字）", "海德堡", "#s1-0", 0, 0),
+            ("📗", "比利时", "比利时信条（CCI 逐字）", "比利时", "#s1-0", 0, 1),
+            ("📕", "多特信经", "多特信经（CCI 逐字）", "多特", "#s1-0", 0, 1),
+            ("✝️", "三大信经", "使徒 · 尼西亚 · 亚他那修", "三信经", "#s1-0", 1, 1),
+            ("📙", "威斯敏斯特", "长老会信仰准则参考", "威敏", "#s1-4", 1, 2),
+            ("🎙️", "CCI 讲道", "ccifellowship.org 讲道节录", "讲道", "#s1-1", 1, 2),
+            ("🏛️", "欧陆资源", "CanRC · URCNA · PRCA · CRTS", "欧陆", "#s1-3", 2, 2),
+            ("✅", "逐字校验", "构建时自动与源站核对", "校验", "#s2", 2, 3),
+            ("🔖", "版本记录", "v1.0 → v2.4 迭代日志", "版本", "#s4", 2, 3)]
+    items = mk(rows)
+    parts = groups(items, [("核心标准", "#f5b942", "圣经与三项联合信条"), ("普世与长老会", "#60a5fa", "三大信经与威敏"), ("参考与校验", "#34d399", "正统资源与程序核对")], "p")
+    threads = groups(items, [(a, C[i], b) for i, (a, b) in enumerate([("最高权威", "唯独圣经"), ("认信护栏", "欧陆三项联合信条与三大信经"), ("参考拓展", "长老会与正统神学院"), ("透明可查", "自动化逐字校验与版本")])], "t")
+    return imap("src", "图标记忆地图 · 来源与权威层级", [("一屏图块", "10 项来源一屏看完"), ("完整标题", "来源全称"), ("三块结构", "核心 / 普世 / 校验"),
+                ("权威层级", "圣经 → 信条 → 讲道 → 参考"), ("关键词谱", "每项一个关键词")], parts, threads, items,
+                "圣经是唯一无误的最高权威（BC 5, 7）；信经与信条是归顺圣经的次级权威。")
+
 def for_page(fn):
-    f = {"index.html": index, "bible.html": bible, "history.html": history, "maps.html": maps, "synoptic.html": synoptic, "doctrine.html": doctrine,
+    f = {"index.html": index, "sources.html": sources, "bible.html": bible, "history.html": history, "maps.html": maps, "synoptic.html": synoptic, "doctrine.html": doctrine,
          "creeds.html": creeds, "memory.html": memory, "media.html": media,
          "matthew.html": lambda: gospel("mat"), "mark.html": lambda: gospel("mrk"), "luke.html": lambda: gospel("luk"), "john.html": lambda: gospel("jhn")}.get(fn)
     return f() if f else ""

@@ -63,7 +63,7 @@ def power():
     rows="".join(f'<div class="pw-l reveal" style="--c:{c};--i:{k}"><span class="pw-ic">{ic}</span><div><b>{esc(t)}</b><small>{esc(w)}</small><p>{md(g)}</p></div></div>' for k,(ic,t,w,g,c) in enumerate(POW))
     return '<div class="pyr">'+rows+'<div class="pw-king">'+md("👑 **翻转**：坐在顶端的是凯撒，但福音书宣告的君王骑驴进城、被钉十字架，复活后说「天上地下所有的权柄都赐给我了」（{{太28:18}}）——@@真正的权柄不在金字塔顶，而在十字架上的王@@。")+'</div></div>'
 def build():
-    import p_v22
+    import p_v22, p_v24
     b=[]
     b.append('<h2 id="h1">一、时间线（主前 63–主后 95）</h2><p class="note">年代为改革宗与保守福音派学者常用的近似值。耶稣降生约在主前 6–5 年（大希律死于主前 4 年之前）；受难在主后 30 年或 33 年两说之间，本站并列。</p>'+timeline())
     b.append('<h3 id="h1b">📅 为什么是“主前”出生？</h3><div class="card glass"><p>'+md("六世纪修士狄奥尼修斯计算“主后元年”时算错了几年；而马太记载大希律在耶稣降生后仍在世（{{太2:1}}），大希律死于主前 4 年，所以耶稣约生于主前 6–5 年。路加说耶稣开始传道时“年纪约有三十岁”（{{路3:23}}），与提庇留十五年（约主后 28–29）大致吻合。")+'</p></div>')
@@ -77,4 +77,5 @@ def build():
     b.append('<h2 id="h5">五、地区与文化特征</h2><h3 id="h5m">🎭 文化区域速览</h3><p class="note">'+md("八种文化的**完整互动地图**在「地图 · 历史 · 文化」页（[文化区域图](maps.html#map-culture)）。下表是各区的要点。")+'</p><h3 id="h5t">📋 各区一览</h3>'+tbl(["地区","主要地点","福音书中的意义","社会宗教特征"],REG))
     b.append('<h2 id="h6">六、第二圣殿时期的群体</h2>'+tbl(["群体","特点","与耶稣的冲突/互动","人物"],PARTY))
     b.append('<h2 id="h7">七、第一世纪巴勒斯坦的十个关键词</h2><div class="kws">'+"".join(f'<div class="kwc glass reveal"><span>{a}</span><b>{c}</b><p>{md(d)}</p></div>' for a,c,d in KW)+'</div>')
+    b.append('<h2 id="h8">八、第二圣殿时期史料来源（如何帮助读懂四福音）</h2>'+p_v24.second_temple_sources())
     return "".join(b)

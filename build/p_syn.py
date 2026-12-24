@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import p_v24
 from common import md, esc, cq, wq
 from p_hist import tbl
 def venn():
@@ -60,4 +61,7 @@ def build():
     b.append(cq(("hc",44)))
     b.append('<h2 id="s4">四、复活显现</h2><h3 id="s4a">🌅 十一次显现一览</h3>'+tbl(["向谁显现","地点","经文"],APPEAR))
     b.append('<h3 id="s4b">🔍 复活的历史证据</h3><div class="callout"><b>🌅 复活的历史证据：</b>'+md("①空坟（连敌对者也承认，{{太28:11-15}}）；②多次、多人、多地的显现（{{林前15:5-8}}）；③门徒从惧怕到放胆、甘心殉道；④妇女作第一见证人——在当时女子的证词不被重视，编造者不会这样写。")+'</div>'+cq(("hc",45)))
+    b.append('<h2 id="s5">五、跨卷比喻总表</h2>'+p_v24.parables_table())
+    b.append('<h2 id="s6">六、跨卷神迹总表（自然 · 医治 · 赶鬼 · 复活）</h2>'+p_v24.miracles_table())
+    b.append('<h2 id="s7">七、福音书人物群像：遇见耶稣前后</h2>'+p_v24.character_spotlights())
     return "".join(b)
