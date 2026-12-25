@@ -105,7 +105,7 @@ FULC = [("🛣️", "罗马和平与道路", "帝国统一、海陆大道通畅�
         ("🔭", "弥赛亚盼望", "人们“盼望以色列的安慰者”（{{路2:25}}），但以理的年代预言（{{但9:24-27}}）使盼望升到高点。"),
         ("💔", "律法与哲学的尽头", "律法叫人知罪（{{罗3:20}}）；哲学与宗教都给不出义与生命。")]
 def fulness():
-    fl = "".join(f'<div class="fstep fl5" style="--c:{c};--k:{k}"><span class="n">{a}</span><b>{esc(t)}</b><small>{esc(d)}</small></div>' + ('<i class="farr">➜</i>' if k < 4 else '') for k, (a, t, d, c) in enumerate(FUL))
+    fl = "".join(f'<div class="fstep fl5" style="--c:{c};--k:{k}"><span class="fl-lab">{a}</span><b>{esc(t)}</b><small>{esc(d)}</small></div>' + ('<i class="farr">➜</i>' if k < 4 else '') for k, (a, t, d, c) in enumerate(FUL))
     cs = "".join(f'<div class="kwc glass"><span>{a}</span><b>{esc(t)}</b><p>{md(d)}</p></div>' for a, t, d in FULC)
     return (f'<div class="flow fl-ful">{fl}</div><div class="kws">{cs}</div>'
             '<div class="callout c-cov"><b>🤝 圣约视角</b><p>' + md("{{加4:4-5}}：“时候成熟”（旧和合本作“日期满足”）不是说世界变好了，而是**神的护理**把列国历史排成了恩典之约应验的舞台。四百年“沉默”并不是神缺席：==应许在列国的兴衰中被保守==，直到大卫的子孙在伯利恒出生（{{弥5:2}}）。") + '</p></div>'

@@ -521,7 +521,12 @@ main h4[id]{scroll-margin-top:calc(var(--hh) + 14px)}
 @keyframes tri{50%{transform:translateY(-3px);box-shadow:0 6px 14px color-mix(in srgb,var(--c) 30%,transparent)}}
 /* 日期满足流程 */
 .fl-ful .fstep{border-top:3px solid var(--c);display:flex;flex-direction:column;gap:2px;animation:fpop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*120ms)}
-.fl-ful .fstep .n{font-size:20px}.fl-ful .fstep small{color:var(--mut);font-size:13px;line-height:1.55}
+.fl-ful .fstep .n{font-size:20px}
+/* v2.5.0：日期满足阶段标签。旧版复用了 .fstep .n（24×24 圆形序号徽章，深色字 #1a1300），导致「🏛️ 波斯」等被挤成竖排黑字并溢出卡片。改为独立的胶囊标签。 */
+.fl-ful .fstep .fl-lab{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.45;white-space:nowrap;color:var(--fg);background:color-mix(in srgb,var(--c) 20%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);margin:2px 0 3px}
+.fl-ful .fstep b{font-size:16px;color:var(--c)}
+[data-theme=light] .fl-ful .fstep b{color:color-mix(in srgb,var(--c) 55%,#1a2030)}
+[data-theme=light] .fl-ful .fstep .fl-lab{background:color-mix(in srgb,var(--c) 16%,#fff)}.fl-ful .fstep small{color:var(--mut);font-size:13px;line-height:1.55}
 .fl-ful .fstep:last-child{background:linear-gradient(135deg,rgba(255,201,74,.22),rgba(255,92,147,.14));border-color:var(--gold)}
 @keyframes fpop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 /* 三个逾越节 */
@@ -810,3 +815,70 @@ html.vsheet body{padding-bottom:var(--vpad,0px)}
 
 main p{overflow-wrap:anywhere;padding-right:4px}
 @media (max-width:640px){.tbl.tbl-kv td::before{display:none}.tbl.tbl-kv td:first-child{color:var(--gold)}}
+
+/* ===== v2.5.0 可拖动的年代轴 ===== */
+.dxt{margin:12px 0 16px;padding:12px 12px 10px;border-radius:18px;--dxw:1180px}
+.dx-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.dx-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mut)}
+.dx-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.dx-legend i{width:11px;height:11px;border-radius:50%;background:var(--c);display:inline-block}
+.dxt .c-w{--c:#fb923c}.dxt .c-j{--c:#f5c451}.dxt .c-g{--c:#60a5fa}
+.dx-ctl{display:flex;align-items:center;gap:6px}
+.dx-ctl button{width:38px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--glass2);color:var(--fg);font-size:14px;cursor:pointer}
+.dx-ctl button:hover{border-color:var(--gold)}
+.dx-count{min-width:52px;text-align:center;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.dx-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;cursor:grab;border-radius:14px;background:linear-gradient(180deg,rgba(96,165,250,.07),rgba(245,185,66,.05));border:1px solid var(--line);scrollbar-width:thin;touch-action:pan-x pan-y}
+.dx-scroll.drag{cursor:grabbing;user-select:none}
+.dx-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dx-track{position:relative;width:var(--dxw);height:236px;margin:0 26px}
+.dx-eras{position:absolute;left:0;right:0;top:8px;height:22px}
+.dx-era{position:absolute;top:0;height:22px;line-height:20px;text-align:center;font-size:12px;font-weight:700;color:var(--fg);border-radius:6px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-sizing:border-box;overflow:hidden;white-space:nowrap}
+.dx-axis{position:absolute;left:0;right:0;top:118px;height:4px;border-radius:4px;background:linear-gradient(90deg,#a78bfa,#60a5fa,#34d399,#fb923c,#f5c451)}
+.dx-tick{position:absolute;top:196px;transform:translateX(-50%);font-size:11.5px;color:var(--mut);white-space:nowrap}
+.dx-tick::before{content:"";position:absolute;left:50%;top:-74px;width:1px;height:70px;background:var(--line)}
+.dx-tick:first-child,.dx-eras+*{}
+.dx-node{position:absolute;width:30px;height:30px;margin:0;padding:0;border:0;background:transparent;transform:translateX(-50%);cursor:pointer;z-index:2}
+.dx-node i{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:var(--c);border:2px solid var(--bg2);box-shadow:0 0 0 1px var(--c);transition:transform .18s}
+.dx-node b{display:none;position:absolute;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:700;color:var(--fg);white-space:nowrap;line-height:1.2;padding:1px 4px;border-radius:5px;background:color-mix(in srgb,var(--bg2) 80%,transparent)}
+.dx-up{top:62px;height:56px}
+.dx-up i{top:auto;bottom:2px;margin:-7.5px 0 0 -7.5px}
+.dx-up b{bottom:22px}
+.dx-dn{top:122px;height:56px}
+.dx-dn i{top:2px;margin:0 0 0 -7.5px}
+.dx-dn b{top:22px}
+.dx-node:hover i,.dx-node.on i{transform:scale(1.45)}
+.dx-node:hover b,.dx-node:focus-visible b{display:block}.dx-node.on b{color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--bg2));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent)}
+.dx-node.on{z-index:3}
+.dx-scrub{position:absolute;top:40px;height:150px;width:28px;margin-left:-14px;cursor:ew-resize;z-index:4;touch-action:none}
+.dx-scrub::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:2px;background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 70%,transparent)}
+.dx-scrub span{position:absolute;left:5px;top:72px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:2px solid var(--bg2);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.dx-scrub:focus-visible{outline:2px solid var(--gold);border-radius:8px}
+.dx-cards{margin-top:10px}
+.dx-card{display:grid;grid-template-columns:auto auto 1fr;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 9%,var(--glass));border-left:4px solid var(--c)}
+.dx-card[hidden]{display:none}
+.dx-card .dx-yr{font-weight:800;color:var(--fg);white-space:nowrap;font-size:14px}
+.dx-card .dx-lane{font-size:12px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--fg);white-space:nowrap}
+.dx-card b{font-size:15.5px;color:var(--fg)}
+.dx-card p{grid-column:1/-1;margin:2px 0 0;font-size:14px;line-height:1.65;color:var(--fg)}
+.dx-hint{margin:6px 2px 0;font-size:12px;color:var(--mut)}
+@media (max-width:640px){.dxt{--dxw:1040px;padding:10px 8px 8px}.dx-track{margin:0 22px}.dx-card{grid-template-columns:auto 1fr}.dx-card b{grid-column:1/-1}}
+[data-theme=light] .dx-scroll{background:linear-gradient(180deg,rgba(96,165,250,.08),rgba(245,185,66,.08))}
+/* v2.5.0 记忆宫殿：括号内的经文出处整体不拆行 */
+.nw{white-space:nowrap}
+/* v2.5.0 回到本页目录 */
+.fab.fab-toc{bottom:74px;font-size:18px}
+
+/* ===== v2.5.0 全站重叠 / 对比度排查修复 ===== */
+/* 历史页时间线：年份列 48px 放不下「前6/5」「50s」等，文字向右溢出压住圆点 */
+.tl::before{left:82px}
+.tli{grid-template-columns:64px 1fr;gap:30px}
+.tli::before{left:76px}
+.tli .yr{padding-right:4px}
+.tli .yr{white-space:nowrap}
+@media (max-width:480px){.tl::before{left:74px}.tli{grid-template-columns:58px 1fr;gap:26px}.tli::before{left:68px}.tli .yr{font-size:13.5px}}
+/* 浅色主题：--gold 变为深棕 #8a4f00，但这些金色底徽章仍用深色字 #1a1300，形成深底深字 */
+[data-theme=light] .fstep .n,[data-theme=light] .tlf button.on,[data-theme=light] .rmodes button.on,[data-theme=light] .qk-ic{background:#f6c453;color:#1a1300;border-color:#e0a82e}
+[data-theme=light] .mt-root{background:linear-gradient(135deg,#ffd36b,#ff9f43);color:#1a1300}
+[data-theme=light] .dm-c{background:radial-gradient(circle,#ffd36b,#f0a830);color:#1a1300}
+[data-theme=light] .im-tab.on{background:linear-gradient(135deg,#ffd36b,#ff9ec0);color:#1a1206}
+[data-theme=light] .rung .rn{background:var(--gc,#f6c453)}

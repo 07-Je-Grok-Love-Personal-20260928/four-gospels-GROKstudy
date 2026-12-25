@@ -73,11 +73,11 @@ function setSmooth(v){
 on(sb,'click',function(){setSmooth(store('fg-smooth')==='0')});
 if(smoothOK)(window.requestIdleCallback||setTimeout)(function(){setSmooth(store('fg-smooth')!=='0')});else setSmooth(false);
 /* ---------- 滚动：只读 scrollY，写 transform；无强制同步布局 ---------- */
-var prog=$('#prog'),top=$('#totop'),ticking=false,maxS=1,shown=false,bodyH=0,vh=innerHeight;
+var prog=$('#prog'),top=$('#totop'),tocFab=$('#totoc'),ticking=false,maxS=1,shown=false,bodyH=0,vh=innerHeight;
 /* 进度条：支持 CSS scroll-timeline 的浏览器完全交给合成线程，JS 不再写样式 */
 var cssProg=!!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','scroll()'));if(cssProg)html.classList.add('sprog');
 function measure(){maxS=Math.max(1,(bodyH||html.scrollHeight)-vh)}
-function frame(){var y=window.scrollY;if(!cssProg)prog.style.transform='scaleX('+Math.min(1,y/maxS).toFixed(4)+')';var sh=y>600;if(sh!==shown){shown=sh;top.classList.toggle('show',sh)}ticking=false}
+function frame(){var y=window.scrollY;if(!cssProg)prog.style.transform='scaleX('+Math.min(1,y/maxS).toFixed(4)+')';var sh=y>600;if(sh!==shown){shown=sh;top.classList.toggle('show',sh);if(tocFab)tocFab.classList.toggle('show',sh)}ticking=false}
 /* 滚动进行中：给 html 加 .scrolling，暂停“行进虚线”等需要重绘的装饰动画，滚动停下 160ms 后恢复 */
 var sT=0,sOn=false;function scrolling(){if(!sOn){sOn=true;html.classList.add('scrolling')}clearTimeout(sT);sT=setTimeout(function(){sOn=false;html.classList.remove('scrolling')},160)}
 function queue(){scrolling();if(!ticking){ticking=true;requestAnimationFrame(frame)}}
@@ -192,6 +192,45 @@ if(dEl){
 }
 /* draw svg in twoage */
 if('IntersectionObserver' in window)$$('.twoage').forEach(function(f){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('.draw',f).forEach(function(d){d.classList.add('in')});o.disconnect()}})});o.observe(f)});
+
+/* v2.5.0 回到本页目录：打开目录抽屉 / 侧栏，并滚动到当前章节 */
+on(tocFab,'click',function(){tocToggle(true);var a=$('#toc a.act');if(a){tocReveal(a);try{a.scrollIntoView({block:'center'})}catch(e){}}if(!wide()){var f=$('#tocq');}});
+/* v2.5.0 可拖动的年代轴 */
+(function(){
+  var box=$('#dxt'); if(!box) return;
+  var sc=$('.dx-scroll',box), track=$('.dx-track',box), scrub=$('.dx-scrub',box);
+  var nodes=$$('.dx-node',box), cards=$$('.dx-card',box), count=$('.dx-count',box), cur=0;
+  function center(n){var x=n.offsetLeft+track.offsetLeft-sc.clientWidth/2;sc.scrollTo({left:Math.max(0,x),behavior:reduce?'auto':'smooth'})}
+  function sel(k,scroll){k=Math.max(0,Math.min(nodes.length-1,k));cur=k;
+    nodes.forEach(function(n,i){n.classList.toggle('on',i===k);n.setAttribute('aria-pressed',i===k?'true':'false')});
+    cards.forEach(function(c,i){c.hidden=i!==k});
+    scrub.style.left=nodes[k].style.left;scrub.setAttribute('aria-valuenow',k+1);
+    scrub.setAttribute('aria-valuetext',nodes[k].getAttribute('aria-label'));
+    if(count)count.textContent=(k+1)+' / '+nodes.length;
+    if(scroll)center(nodes[k]);}
+  nodes.forEach(function(n,i){on(n,'click',function(e){e.stopPropagation();sel(i,false)})});
+  on($('.dx-prev',box),'click',function(){sel(cur-1,true)});
+  on($('.dx-next',box),'click',function(){sel(cur+1,true)});
+  function keynav(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();sel(cur+1,true)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();sel(cur-1,true)}else if(e.key==='Home'){e.preventDefault();sel(0,true)}else if(e.key==='End'){e.preventDefault();sel(nodes.length-1,true)}}
+  on(sc,'keydown',function(e){if(e.target===sc||e.target===scrub||e.target.classList.contains('dx-node'))keynav(e)});
+  /* 鼠标拖动横向滚动（触屏交给原生滚动） */
+  var down=false,sx=0,sl=0,moved=false,pid=null;
+  on(sc,'pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0||scrub.contains(e.target))return;down=true;moved=false;sx=e.clientX;sl=sc.scrollLeft;pid=e.pointerId});
+  on(sc,'pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;sc.classList.add('drag');try{sc.setPointerCapture(pid)}catch(x){}}if(moved)sc.scrollLeft=sl-dx});
+  function up(){down=false;sc.classList.remove('drag')}
+  on(sc,'pointerup',up);on(sc,'pointercancel',up);
+  on(sc,'click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  /* 拖动滑块：跟随指针，松手吸附到最近事件 */
+  var sd=false;
+  function nearest(clientX){var r=track.getBoundingClientRect();var best=0,bd=1e9;nodes.forEach(function(n,i){var d=Math.abs(n.getBoundingClientRect().left+n.offsetWidth/2-clientX);if(d<bd){bd=d;best=i}});return best}
+  on(scrub,'pointerdown',function(e){sd=true;e.preventDefault();try{scrub.setPointerCapture(e.pointerId)}catch(x){}});
+  on(scrub,'pointermove',function(e){if(!sd)return;var r=track.getBoundingClientRect();var p=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));scrub.style.left=p+'%';
+    var k=nearest(e.clientX);if(k!==cur){cur=k;nodes.forEach(function(n,i){n.classList.toggle('on',i===k)});cards.forEach(function(c,i){c.hidden=i!==k});if(count)count.textContent=(k+1)+' / '+nodes.length}
+    var sr=sc.getBoundingClientRect();if(e.clientX>sr.right-30)sc.scrollLeft+=12;else if(e.clientX<sr.left+30)sc.scrollLeft-=12});
+  function sup(e){if(!sd)return;sd=false;sel(nearest(e.clientX),false)}
+  on(scrub,'pointerup',sup);on(scrub,'pointercancel',function(){sd=false;sel(cur,false)});
+  sel(0,false);
+})();
 })();
 /* ===== v2.2.0：视频点击后载入 · 十幕动画 · 必背钥节 ===== */
 (function(){

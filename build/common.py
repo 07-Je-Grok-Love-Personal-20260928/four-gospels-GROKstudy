@@ -2,7 +2,7 @@
 import json, re, html as H
 from rcuv import verses
 CCI = "/workspace/cci"
-VER = "v2.4.0"; DATE = "2026-12-25"; ASSET_V = "20261225a"
+VER = "v2.5.0"; DATE = "2026-12-25"; ASSET_V = "20261225b"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -184,7 +184,7 @@ def page(fn, title, sub, body, hero_cls="", extra_head=""):
 <section class="bot-meta" aria-label="页面说明与图例">{pnotes}{legend_bar()}</section>
 {pn}
 <footer class="foot"><p>四福音书深读 · 四福音书-{DATE.replace("-","")}-{VER}-GROKstudy · 信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（构建时程序核对）；经文为和合本修订版（RCUV 2010，点按出处即弹出）。讲解、图表与口诀为本站学习整理。</p></footer>
-</main><button id="totop" class="fab" aria-label="回到顶部">↑</button>
+</main><button id="totop" class="fab" aria-label="回到顶部">↑</button><button id="totoc" class="fab fab-toc" aria-label="回到本页目录" title="回到本页目录">📑</button>
 <div id="searchmodal" class="smodal" hidden role="dialog" aria-modal="true" aria-label="全站搜索"><div class="smodal-box glass"><header><b>🔍 全站搜索</b><input id="smodal-q" type="search" placeholder="搜关键词、人名、地名、经文（如 拿但业 / 挽回祭 / 约3:16）…" autocomplete="off"><button type="button" class="ib sm" id="smodal-x" aria-label="关闭搜索">✕</button></header><div id="smodal-res" class="smodal-res"><p class="smodal-hint">输入关键词即可搜索全站 14 页标题、小节与核心条目。</p></div></div></div>
 <div id="imgmodal" class="imodal" hidden role="dialog" aria-modal="true" aria-label="放大查看讲解图"><div class="imodal-box glass"><header><b id="imodal-t">🔍 讲解图放大查看</b><button type="button" class="ib sm" id="imodal-x" aria-label="关闭放大图">✕</button></header><div id="imodal-bd" class="imodal-bd"></div></div></div>
 <script src="assets/app.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script>{maps_js}</body></html>'''

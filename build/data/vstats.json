@@ -1,10 +1,10 @@
 {
-"refs": 2895,
-"unique_refs": 1004,
+"refs": 2919,
+"unique_refs": 1013,
 "pages": {
 "index.html": 8,
 "bible.html": 154,
-"history.html": 192,
+"history.html": 216,
 "maps.html": 223,
 "matthew.html": 207,
 "mark.html": 203,
@@ -17,13 +17,13 @@
 "media.html": 16,
 "sources.html": 1
 },
-"needed": 2615,
-"embedded": 2614,
+"needed": 2626,
+"embedded": 2625,
 "missing": [],
 "omitted_in_rcuv": [
 "MAT.23.14"
 ],
 "chapters_with_headings": 196,
 "books": 38,
-"kb": 313
+"kb": 315
 }

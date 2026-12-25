@@ -56,7 +56,7 @@ def build(eps):
     b.append('<h3 id="m3k">🎯 19 处必背钥节（遮住默背 · 点开核对）</h3>'+p_v22.keyverses())
     b.append('<h3 id="m4">✍️ 钥节填空</h3><div class="fc-tools"><button id="czre" class="btn">🔄 换一组</button></div><div class="cloze" id="cloze"></div><p class="note">随机挖去钥节中的一个词，点按“显示”核对。</p>')
     b.append('<h3 id="m5">✅ 自测小考</h3><div class="quiz glass" id="quiz"><div class="qz-h"><span id="qzn">第 1 题</span><span id="qzs">得分 0</span></div><p class="qz-q" id="qzq"></p><div class="qz-o" id="qzo"></div><p class="qz-f" id="qzf" aria-live="polite"></p><div class="qz-b"><button class="btn" id="qznext">下一题 ➜</button><button class="btn ghost" id="qzre">重新开始</button><button class="btn ghost" id="qzwrong" hidden>📒 错题本 (0)</button></div><div id="wrongbox" class="wrongbox" hidden></div></div>')
-    b.append('<h2 id="mg3">🏰 长期记忆：宫殿与通读</h2><h3 id="m6">🏠 记忆宫殿：在你家里走一遍耶稣的一生</h3><div class="palace">'+"".join(f'<div class="pl glass reveal"><span>{a}</span><b>{c}</b><i>{d}</i><p>{e}</p></div>' for a,c,d,e in PAL)+'</div>')
+    b.append('<h2 id="mg3">🏰 长期记忆：宫殿与通读</h2><h3 id="m6">🏠 记忆宫殿：在你家里走一遍耶稣的一生</h3><div class="palace">'+"".join(f'<div class="pl glass reveal"><span>{a}</span><b>{c}</b><i>{d}</i><p>{re.sub(r"（[^（）]*）", lambda m: '<span class="nw">'+m.group(0)+'</span>', e)}</p></div>' for a,c,d,e in PAL)+'</div>')
     plan=[]; day=1
     for e,per in ((eps[1],[(1,3),(4,6),(7,9),(10,12),(13,14),(15,16)]),(eps[0],[(1,4),(5,7),(8,10),(11,13),(14,16),(17,19),(20,22),(23,25),(26,28)]),(eps[2],[(1,2),(3,5),(6,8),(9,11),(12,14),(15,17),(18,20),(21,22),(23,24)]),(eps[3],[(1,3),(4,6),(7,9),(10,12),(13,17),(18,21)])):
         for a,c in per: plan.append((day,f'{e["ab"]}{a}–{c}')); day+=1
