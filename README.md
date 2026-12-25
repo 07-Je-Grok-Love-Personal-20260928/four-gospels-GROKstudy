@@ -1,23 +1,24 @@
-# 四福音书-20261225-v2.4.0-GROKstudy
+# 四福音书-20261225-v2.5.0-GROKstudy
 
-> 主题：四福音书（马太 · 马可 · 路加 · 约翰）深读 ｜ 时间：2026-12-25（Asia/Shanghai） ｜ 版本号：v2.4.0 ｜ GROKstudy
+> 主题：四福音书（马太 · 马可 · 路加 · 约翰）深读 ｜ 时间：2026-12-25（Asia/Shanghai） ｜ 版本号：v2.5.0 ｜ GROKstudy
 
 以欧陆改革宗 / 正统立场（圣经神学 + 圣约神学）深读四福音书的简体中文学习网站：先看全本圣经大图景，再进入每卷书的成书因果（为何写）、本质核心、内容（写了什么）、地理足迹、应用（如何活出），配以时间线、故事线、多幅「讲解图 + 实时地图」、文化 / 地域背景、对观福音比较、记忆口诀、翻转卡、填空与测验。
 
-## 🔗 部署链接（v2.4.0，当前版本）
+## 🔗 部署链接（v2.5.0，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/four-gospels-GROKstudy/ |
-| Surge | https://four-gospels-20261225-v2-4-grokstudy.surge.sh |
-| Netlify | https://four-gospels-20261225-v2-4-grokstudy.netlify.app |
+| Surge | https://four-gospels-20261225-v2-5-grokstudy.surge.sh |
+| Netlify | https://four-gospels-20261225-v2-5-grokstudy.netlify.app |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy |
-| 固定版本 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.4.0 |
+| 固定版本 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.5.0 |
 
 ### 历史版本部署（可随时对照 / 恢复）
 
 | 版本 | Surge | Netlify | Release |
 |---|---|---|---|
+| v2.4.0 | https://four-gospels-20261225-v2-4-grokstudy.surge.sh | https://four-gospels-20261225-v2-4-grokstudy.netlify.app | [v2.4.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.4.0) |
 | v2.3.0 | https://four-gospels-20261129-v2-3-grokstudy.surge.sh | https://four-gospels-20261129-v2-3-grokstudy.netlify.app | [v2.3.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.3.0) |
 | v2.2.0 | https://four-gospels-20261129-v2-2-grokstudy.surge.sh | https://four-gospels-20261129-v2-2-grokstudy.netlify.app | [v2.2.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.2.0) |
 
@@ -71,6 +72,15 @@
 - 非逐字的转述一律用「」标示，不用 “ ” 冒充原文。
 
 ## 📝 更新说明（Update Notes）
+
+- **2026-12-25（Asia/Shanghai）· v2.5.0**
+  - **修复「日期满足」黑色文字重叠**：历史页「⏳ 日期满足」阶段卡片的标签（🏛️ 波斯、🌐 希腊…）原先误用了 24×24 圆形序号徽章样式（深色字 #1a1300），被挤成竖排黑字并溢出卡片；改为独立的胶囊标签 `.fl-lab`，横排显示、随主题配色。
+  - **全站深浅双主题排查**：浅色主题金色徽章深底深字、图标记忆地图图块编号与关键词谱编号偏淡、实时地图占位文字看不清、历史页时间线年份压住圆点、记忆宫殿卡片括号经文「（太2；路2）」被拆成多行——均已修复。
+  - **h2 编号徽章对比度**：紫色 / 蓝色渐变徽章原为白字，在浅紫、浅蓝一端对比度仅约 1.8；改为深色字并略提亮紫色深端，两端均 ≥ 4.5:1。
+  - **字形溢出**：流程箭头 ➜ 与表情图标（🐑、🌳 等）的字形超出自身行框，补足留白 / 行高。
+  - **新增可拖动年代轴**（历史页「🎚️ 可拖动的年代轴（主前 539 – 主后 95）」）：左右拖动、拖动金色滑块、点按节点、◀ ▶ 按钮与键盘 ← → 切换 24 个事件，下方卡片显示年代、类别、事件与经文（出处可弹出和合本修订版）。
+  - **新增「回到本页目录」浮动按钮** 📑（回到顶部按钮上方）：打开目录并定位到当前章节。
+  - **质检加强**：`tools/qa.py` 新增文字重叠、徽章文字溢出、时间线年份压圆点、深浅主题低对比度自动检查（按动画结束后的最终状态测量），六种宽度 × 14 页。
 
 - **2026-12-25（Asia/Shanghai）· v2.4.0**
   - **桌面顶栏**：自适应宽度，放不下的入口收进「更多 ▾」下拉；1024 / 1280 / 1366 / 1440 / 1600 / 1920 宽下 14 个入口全部可见或可点，当前页始终留在顶栏，顶栏无重叠。

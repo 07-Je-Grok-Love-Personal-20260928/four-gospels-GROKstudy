@@ -28,7 +28,7 @@ async def main():
     res={}
     try:
         async with async_playwright() as p:
-            br=await p.chromium.launch()
+            br=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
             for f in PAGES: res[f]=await run(br,f); print(f,res[f],flush=True)
             await br.close()
     finally: srv.kill()

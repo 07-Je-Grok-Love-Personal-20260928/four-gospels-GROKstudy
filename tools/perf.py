@@ -39,7 +39,7 @@ async def main():
     res={}
     try:
         async with async_playwright() as p:
-            br=await p.chromium.launch(args=["--enable-gpu-rasterization"])
+            br=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox","--enable-gpu-rasterization"])
             for f in PAGES:
                 ensure_srv(); res[f]={"scroll_mobile":await scroll_test(br,f,True),"scroll_desktop":await scroll_test(br,f,False)}
             await br.close()

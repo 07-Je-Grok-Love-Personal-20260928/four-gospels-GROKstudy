@@ -421,8 +421,8 @@ b.key,strong.chr,span.hard,span.cov,span.term,span.mem,span.appl,s.wrong{display
 h2 .hn{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .35em;margin-right:.45em;border-radius:.6em;font-size:.72em;vertical-align:.12em;color:#1a1300;background:linear-gradient(135deg,#ffd36b,#ff9f43);box-shadow:0 4px 14px rgba(255,170,60,.35);font-family:var(--f)}
 main h2{border-bottom:0;padding-bottom:10px;background:linear-gradient(90deg,var(--line),transparent) bottom/100% 1px no-repeat}
 main h2::after{content:"";display:block;width:84px;height:3px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--gold),var(--rose),var(--cov))}
-main h2:nth-of-type(5n+2) .hn{background:linear-gradient(135deg,#ff8fb3,#ff5c93)}main h2:nth-of-type(5n+3) .hn{background:linear-gradient(135deg,#c4b5fd,#8b5cf6);color:#fff}
-main h2:nth-of-type(5n+4) .hn{background:linear-gradient(135deg,#5eead4,#14b8a6)}main h2:nth-of-type(5n) .hn{background:linear-gradient(135deg,#93c5fd,#3b82f6);color:#fff}
+main h2:nth-of-type(5n+2) .hn{background:linear-gradient(135deg,#ff8fb3,#ff5c93)}main h2:nth-of-type(5n+3) .hn{background:linear-gradient(135deg,#c4b5fd,#9d6ff8);color:#1a1300}
+main h2:nth-of-type(5n+4) .hn{background:linear-gradient(135deg,#5eead4,#14b8a6)}main h2:nth-of-type(5n) .hn{background:linear-gradient(135deg,#93c5fd,#3b82f6);color:#1a1300}
 main h3{padding-left:12px;border-left:4px solid var(--gc,var(--cov));border-radius:2px}
 main h4[id]{scroll-margin-top:calc(var(--hh) + 14px)}
 /* 步行距离 */
@@ -591,7 +591,7 @@ main h4[id]{scroll-margin-top:calc(var(--hh) + 14px)}
 .sa-list{list-style:none;margin:0;padding:0;position:absolute;inset:0}
 .sa-s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 22px;gap:6px;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s linear .6s;pointer-events:none;visibility:hidden}
 .sa-s.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
-.sa-ic{font-size:clamp(40px,8vw,64px);line-height:1;animation:float 3s ease-in-out infinite alternate}
+.sa-ic{font-size:clamp(40px,8vw,64px);line-height:1.5;animation:float 3s ease-in-out infinite alternate}
 .sa-s b{font-size:clamp(20px,3.4vw,28px);color:var(--gold);letter-spacing:.06em}
 .sa-s p{margin:0;font-family:var(--fs);font-size:clamp(16px,2.4vw,20px);max-width:36em}
 .sa-s em{font-style:normal;font-size:14px}
@@ -882,3 +882,21 @@ main p{overflow-wrap:anywhere;padding-right:4px}
 [data-theme=light] .dm-c{background:radial-gradient(circle,#ffd36b,#f0a830);color:#1a1300}
 [data-theme=light] .im-tab.on{background:linear-gradient(135deg,#ffd36b,#ff9ec0);color:#1a1206}
 [data-theme=light] .rung .rn{background:var(--gc,#f6c453)}
+/* 浅色主题：图标记忆地图图块编号用亮色 --c，在浅底上对比度仅约 1.4–2.5；加深为同色系深色 */
+[data-theme=light] .im-t b,[data-theme=light] .imap .im-t b{color:color-mix(in srgb,var(--c) 42%,#141a2a)}
+/* 实时地图画布底色始终是深蓝渐变，浅色主题下占位文字 --mut 为深灰，几乎看不见；改为浅色字 */
+.mm-ph,.mm-ph small{color:#c9d4ea}
+[data-theme=light] .im-kw b,[data-theme=light] .im-band h5 span{color:color-mix(in srgb,var(--c) 42%,#141a2a)}
+/* 记忆宫殿卡片：.pl span 把图标设为 block/26px，连带把括号内经文 .nw 与出处 .vr 也变成块级大字，导致「（太2；路2）」被拆成多行 */
+.pl p span.nw{display:inline;font-size:inherit;white-space:nowrap}
+.pl p .vr{display:inline;font-size:inherit}
+
+/* v2.5.0：h2 编号徽章紫色 / 蓝色渐变原为白字，在浅紫 #c4b5fd、浅蓝 #93c5fd 一端对比度仅约 1.8；改为深色字并略提亮紫色深端，两端均 ≥4.5:1 */
+/* v2.5.0：流程箭头 ➜ 的字形比行框高出约 5px（手机旋转 90° 后向左右各超出 4–5px）；上下留白把字形包进自身盒子 */
+.farr{padding:6px 0}
+/* v2.5.0：逾越节图的 🐑 表情字形上下超出行框约 5–6px；加大行高 */
+.p3d{line-height:1.5}
+
+/* v2.5.0：故事线卡片右上角幕号 .sn 原用 --line（透明度 0.12–0.14），对比度仅约 1.3；加深为仍属背景水印的淡色，但 ≥ 2.5:1 */
+.st .sn{color:rgba(255,255,255,.34)}
+[data-theme=light] .st .sn{color:rgba(20,30,60,.48)}

@@ -14,7 +14,7 @@ async def main():
     out={"before":{},"after":{}}
     try:
         async with async_playwright() as p:
-            br=await p.chromium.launch()
+            br=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
             for f in PAGES:
                 for r in range(R):
                     for lab,pt in (("before",8971),("after",8972)) if r%2==0 else (("after",8972),("before",8971)):

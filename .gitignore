@@ -3,3 +3,6 @@ build/qa/
 __pycache__/
 *.pyc
 build/perf/lh_*
+
+# Local Netlify folder
+.netlify
