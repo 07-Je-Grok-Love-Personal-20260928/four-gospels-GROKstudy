@@ -210,7 +210,7 @@ APP4 = {
 def app_four(gid):
     cards = []
     for title, a, b in APP4[gid]:
-        cards.append(f'<div class="appc glass"><h4>{title}</h4><ul><li>{md(a)}</li><li>{md(b)}</li></ul></div>')
+        cards.append(f'<div class="appc glass"><div class="appc-h">{title}</div><ul><li>{md(a)}</li><li>{md(b)}</li></ul></div>')
     return '<div class="appgrid">' + "".join(cards) + '</div>'
 
 # ==================== 4. 跨卷比喻总表 & 神迹总表 ====================
@@ -299,7 +299,7 @@ CHARACTERS = [
 def character_spotlights():
     cards = []
     for name, ref, col, before, after in CHARACTERS:
-        cards.append(f'<div class="charc glass" style="--c:{col}"><h4><span>👤 {esc(name)}</span><small>{md(ref)}</small></h4>'
+        cards.append(f'<div class="charc glass" style="--c:{col}"><div class="charc-h"><span>👤 {esc(name)}</span><small>{md(ref)}</small></div>'
                      f'<p><b>遇见前：</b>{md(before)}</p><p><b>遇见后：</b>{md(after)}</p></div>')
     return '<div class="chars">' + "".join(cards) + '</div>'
 
@@ -329,7 +329,7 @@ def doctrine_concepts():
          cq(("bc", 21, "正如众先知所预言的那样，他代替我们，在父面前献上自己；藉着他的补赎，平息了神的忿怒，他甘愿被挂在木头十架上，流宝血洗去我们的罪。"))),
     ]
     out = ['<div class="dconcepts">']
-    for title, desc, quote in items:
-        out.append(f'<article class="card glass" style="margin:12px 0"><h4>{title}</h4><p>{md(desc)}</p>{quote}</article>')
+    for k, (title, desc, quote) in enumerate(items, 1):
+        out.append(f'<h3 id="dc-{k}">{title}</h3><article class="card glass" style="margin:8px 0 14px"><p>{md(desc)}</p>{quote}</article>')
     out.append('</div>')
     return "".join(out)
