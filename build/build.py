@@ -47,7 +47,16 @@ def _mobile_tables(html):
         if 'colspan' in tbl_html or 'rowspan' in tbl_html:
             return f'<div class="{wrap_cls} tbl-scroll"><div class="tbl-hint" aria-hidden="true">← 左右滑动查看完整表格 →</div>{tbl_html}</div>'
         ths = [_re.sub(r'<[^>]+>', '', h).strip() for h in _re.findall(r'<th[^>]*>(.*?)</th>', tbl_html, _re.S)]
-        if not ths: return m.group(0)
+        if not ths:
+            if '<thead' in tbl_html: return m.group(0)
+            def _tr2(tm):
+                row = tm.group(1); idx = [0]
+                def _td2(dm):
+                    i = idx[0]; idx[0] += 1
+                    return f'<td{dm.group(1)} data-th="">{dm.group(2)}</td>'
+                return '<tr>' + _re.sub(r'<td([^>]*)>(.*?)</td>', _td2, row, flags=_re.S) + '</tr>'
+            tbl_html = _re.sub(r'<tr>(.*?)</tr>', _tr2, tbl_html, flags=_re.S)
+            return f'<div class="{wrap_cls} tbl-card tbl-kv">{tbl_html}</div>'
         def _tr(tm):
             row = tm.group(1); idx = [0]
             def _td(dm):

@@ -809,3 +809,4 @@ html.vsheet body{padding-bottom:var(--vpad,0px)}
 @media (max-width:480px){.top{gap:5px;padding:0 8px}.top .ib{width:34px;height:34px;font-size:15px}.brand{font-size:14px}}
 
 main p{overflow-wrap:anywhere;padding-right:4px}
+@media (max-width:640px){.tbl.tbl-kv td::before{display:none}.tbl.tbl-kv td:first-child{color:var(--gold)}}

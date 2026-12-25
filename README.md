@@ -1,18 +1,25 @@
-# 四福音书-20261129-v2.3.0-GROKstudy
+# 四福音书-20261225-v2.4.0-GROKstudy
 
-> 主题：四福音书（马太 · 马可 · 路加 · 约翰）深读 ｜ 时间：2026-11-29（Asia/Shanghai） ｜ 版本号：v2.3.0 ｜ GROKstudy
+> 主题：四福音书（马太 · 马可 · 路加 · 约翰）深读 ｜ 时间：2026-12-25（Asia/Shanghai） ｜ 版本号：v2.4.0 ｜ GROKstudy
 
 以欧陆改革宗 / 正统立场（圣经神学 + 圣约神学）深读四福音书的简体中文学习网站：先看全本圣经大图景，再进入每卷书的成书因果（为何写）、本质核心、内容（写了什么）、地理足迹、应用（如何活出），配以时间线、故事线、多幅「讲解图 + 实时地图」、文化 / 地域背景、对观福音比较、记忆口诀、翻转卡、填空与测验。
 
-## 🔗 部署链接（v2.3.0，当前版本）
+## 🔗 部署链接（v2.4.0，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/four-gospels-GROKstudy/ |
-| Surge | https://four-gospels-20261129-v2-3-grokstudy.surge.sh |
-| Netlify | https://four-gospels-20261129-v2-3-grokstudy.netlify.app |
+| Surge | https://four-gospels-20261225-v2-4-grokstudy.surge.sh |
+| Netlify | https://four-gospels-20261225-v2-4-grokstudy.netlify.app |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy |
-| 固定版本 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.3.0 |
+| 固定版本 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.4.0 |
+
+### 历史版本部署（可随时对照 / 恢复）
+
+| 版本 | Surge | Netlify | Release |
+|---|---|---|---|
+| v2.3.0 | https://four-gospels-20261129-v2-3-grokstudy.surge.sh | https://four-gospels-20261129-v2-3-grokstudy.netlify.app | [v2.3.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.3.0) |
+| v2.2.0 | https://four-gospels-20261129-v2-2-grokstudy.surge.sh | https://four-gospels-20261129-v2-2-grokstudy.netlify.app | [v2.2.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.2.0) |
 
 ## 📚 页面（14）
 
@@ -64,6 +71,18 @@
 - 非逐字的转述一律用「」标示，不用 “ ” 冒充原文。
 
 ## 📝 更新说明（Update Notes）
+
+- **2026-12-25（Asia/Shanghai）· v2.4.0**
+  - **桌面顶栏**：自适应宽度，放不下的入口收进「更多 ▾」下拉；1024 / 1280 / 1366 / 1440 / 1600 / 1920 宽下 14 个入口全部可见或可点，当前页始终留在顶栏，顶栏无重叠。
+  - **手机表格**：≤640px 全部表格改为卡片式（每行一张卡片，列名作小标签），含无表头的校验结果表；不再横向截断。
+  - **修复** history 页显示的 Markdown 原文 `（[文化区域图](maps.html#map-culture)）`，改为真正的链接；全站扫描无其他 Markdown 原文。
+  - **可读性与触控**：浅色主题记忆卡小字对比度提升到 ≥ 4.5:1（实测 5.8）；经文出处与动画圆点扩大点击热区，外观不变。
+  - **手机可视化**：三大信经「异同一图」手机版保留三圆相交与共同核心；四卷地理节奏条手机版改为全章网格一屏显示；讲解图新增「🔍 放大」全屏查看。
+  - **图标记忆地图**：压缩手机上「完整标题」等模式的间距；来源页新增五种模式图标记忆地图（14/14 页覆盖）。
+  - **说明文字**：正文中间的说明 / 图例 / 方法注释统一移到页面底部「📌 本页说明与注释」低调折叠区，标记图例也移到底部。
+  - **新增内容**：四卷逐章导读（马太 28 + 马可 16 + 路加 24 + 约翰 21 = 89 章：核心事件、钥节、圣约与救赎脉络、地点，可折叠）；四卷与教义页共 20 道「罪 · 救赎 · 感恩」讨论题与答题要点；四卷「个人 · 家庭 · 教会 · 宣教」四维应用；对观页跨卷比喻总表（16）、神迹总表（18，自然 / 医治 / 赶鬼 / 复活）、福音书人物群像（8 位）；约翰福音六大讲论与节期成全；历史页第二圣殿时期史料来源（约瑟弗斯、死海古卷 / 昆兰 / 爱色尼、拉比文献）；马可福音结尾（16:9-20）抄本说明；教义页位格联合、虚己、主动 / 被动顺服、挽回祭（CCI 逐字引文）。新增章节均进入三级目录。
+  - **其他**：顶栏新增 🔍 全站搜索（关键词 / 人名 / 经文出处，快捷键 /）；记忆页小考新增错题本（本机保存）。
+  - **核对与质检**：CCI 信条 113/113 段逐字一致，讲道 6/6，三大信经 3/3，威斯敏斯特 8/8，FAIL 0；正文引号未匹配 0；RCUV 出处 2895 处，所需 2615 节、缺 0；出处审计未包装 0。
 
 - **2026-11-29 20:40（Asia/Shanghai）· v2.3.0**
   - 新增 🧩 **图标记忆地图**（13 页，置于每页第一节）：五种模式可切换——一屏图块 / 完整标题 / 结构 / 圣约脉络 / 关键词谱；手机一屏装下、标签完整不截断；经文图块点击弹出和合本修订版（RCUV），锚点图块跳到本页对应段落；「▶ 串讲」依次高亮、离屏自动停止；首次出现渐显、切换模式弹入动画；尊重「减少动态效果」；记住上次所选模式。
