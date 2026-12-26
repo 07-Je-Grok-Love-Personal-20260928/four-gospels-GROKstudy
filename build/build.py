@@ -90,7 +90,7 @@ def W(fn, html):
     _collect_search(fn, html)
     vref.STATS['pages'][fn] = vref.STATS['refs'] - n0
     open(os.path.join(D, fn), "w", encoding="utf-8").write(html); print("wrote", fn, len(html)//1024, "KB")
-W("index.html", page("index.html", "四福音书深读", "马太 · 马可 · 路加 · 约翰 · 整本圣经与圣约 · 时间故事地图 · 欧陆改革宗 · 三项联合信条与三大信经逐字对照", p_misc.index(EPS), "home"))
+W("index.html", page("index.html", "四福音书", "一位基督，四重见证 · 从旧约应许到十字架与空坟墓的欧陆改革宗深读", p_misc.index(EPS), "hero-home"))
 W("bible.html", page("bible.html", "整本圣经与圣约", "先看全景：福音书在创造—堕落—救赎—成全的救赎历史与恩典之约中的位置", p_whole.build()))
 W("history.html", page("history.html", "时间 · 故事 · 地图", "主前 63–主后 95：第二圣殿时期、耶稣生平十幕、巴勒斯坦地图、耶路撒冷受难周、文化与群体", p_hist.build()))
 W("maps.html", page("maps.html", "地图 · 历史 · 文化", "罗马世界、加利利海、地形剖面、希律圣殿：每张图都有离线讲解图 + 多源实时地图", p_maps.build()))
@@ -98,17 +98,20 @@ SUB = {"mat":"君王弥赛亚与天国：应验旧约的大卫子孙、五篇讲
        "luk":"万人的救主：按次序考察的历史、寻找失丧的人、圣灵与祷告","jhn":"道成肉身的神子：七神迹、七个“我是”、信而得生命"}
 for e in EPS: W(e["fn"], page(e["fn"], f'{e["ic"]} {e["n"]}', SUB[e["id"]], gospel(e)))
 W("synoptic.html", page("synoptic.html", "对观 · 和谐 · 受难周", "对观问题与改革宗默示观、福音和谐对照表、受难周逐日、十架七言、复活显现", p_syn.build()))
+import p_topics
+W("topics.html", page("topics.html", "核心专题", "登山宝训与主祷文 · 弥赛亚预言与旧约应验总谱 · 橄榄山讲论与改革宗末世观", p_topics.build()))
 W("doctrine.html", page("doctrine.html", "教义主题 · 信条对照", "十大教义主题，从福音书经文到三项联合信条（CCI 逐字）与威斯敏斯特标准", p_doc.build()))
 W("creeds.html", page("creeds.html", "三大普世信经", "使徒信经 · 尼西亚信经 · 亚他那修信经：干净背诵版、深度对比、为何有三份", p_creed.build()))
 W("memory.html", page("memory.html", "记忆 · 自测", "口诀、钥字、记忆卡、钥节填空、题库小考、记忆宫殿与通读计划", p_mem.build(EPS)))
 import p_v22
-W("media.html", page("media.html", "视频 · 动画", "十幕离线动画看懂从应许到成全；BibleProject 官方普通话视频（点击后载入）与改革宗对照", p_v22.media_page()))
+W("media.html", page("media.html", "视频 · 动画", "十幕离线动画看懂从应许到成全；BibleProject 官方普通话视频与改革宗对照", p_v22.media_page()))
 json.dump([[k, str(a), b] for k, a, b in QUOTES], open(os.path.join(ROOT, "build", "quotes.json"), "w"), ensure_ascii=False, indent=0)
 stats_f = os.path.join(ROOT, "build", "verify_stats.json")
 stats = json.load(open(stats_f)) if os.path.exists(stats_f) else [["状态", "尚未运行 verify.py"]]
 VST = rcuv.build_json(D, os.path.join(ROOT, "build", "data", "vstats.json"))
 stats = stats + [["经文弹出（和合本修订版 RCUV 2010）", f'全站 {VST["refs"]} 处出处可点按（{VST["unique_refs"]} 个不同出处）；所需 {VST["needed"]} 节中 {VST["embedded"]} 节已离线打包，缺 {len(VST["missing"])} 节'],
                   ["经文来源", "信望爱站 bible.fhl.net JSON API（version=rcuv，简体），构建时缓存 1189 章，按卷打包为 assets/data/rcuv/*.json，首次点按时才载入"]]
+W("guide.html", page("guide.html", "阅读导览 · 使用说明", "七步学习路线、四福音总思维导图、八种标注体系与站内阅读工具说明", p_misc.guide(EPS)))
 W("sources.html", page("sources.html", "来源 · 校验", "引用来源、逐字校验结果、局限说明与版本记录", p_misc.sources(stats)))
 open(os.path.join(D, ".nojekyll"), "w").write("")
 VST = rcuv.build_json(D, os.path.join(ROOT, "build", "data", "vstats.json"))

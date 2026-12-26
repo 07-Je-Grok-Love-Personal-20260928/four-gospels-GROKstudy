@@ -2,7 +2,7 @@
 import json, re, html as H
 from rcuv import verses
 CCI = "/workspace/cci"
-VER = "v2.5.0"; DATE = "2026-12-25"; ASSET_V = "20261225b"
+VER = "v2.6.0"; DATE = "2026-12-26"; ASSET_V = "20261226a"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -79,29 +79,75 @@ def md(s):
 
 def verse_card(ref, cls=""):
     t = vtext(ref); assert t, ref
-    return f'<figure class="kv {cls}"><blockquote>{esc(t)}</blockquote><figcaption>— {esc(ref)}（和合本修订版）</figcaption></figure>'
+    return f'<figure class="kv {cls}"><blockquote>{esc(t)}</blockquote><figcaption>— <span class="vsx">{esc(ref)}</span> · 和合本修订版</figcaption></figure>'
 
-NAV = [("index.html","🏠","首页总览"),("bible.html","📜","整本圣经·圣约"),("history.html","🗺️","时间·故事·地图"),("maps.html","🌍","地图·历史·文化"),
-       ("matthew.html","👑","马太福音"),("mark.html","🦁","马可福音"),("luke.html","🩺","路加福音"),("john.html","🦅","约翰福音"),
-       ("synoptic.html","🔀","对观·和谐·受难周"),("doctrine.html","🧭","教义主题·信条"),("creeds.html","✝️","三大信经"),
-       ("memory.html","🧠","记忆·自测"),("media.html","🎬","视频·动画"),("sources.html","🔖","来源·校验")]
+# v2.6.0：参考 whole-bible-study-continental-GROKstudy 的分组编号下拉导航体系
+NAV_GROUPS = [
+    ("①", "✝️", "四福音", [
+        ("1.1", "index.html", "✝️", "四福音书", "四幅肖像 · 一位基督 · 圣约成全"),
+        ("1.2", "bible.html", "📖", "圣经与圣约", "救赎历史 · 三约六约 · 神国已然未然"),
+        ("1.3", "history.html", "⏳", "历史 · 文化", "两约之间 · 年代轴 · 文化区域 · 史料"),
+        ("1.4", "maps.html", "🗺️", "地理 · 地图", "巴勒斯坦 · 耶路撒冷 · 实景底图"),
+    ]),
+    ("②", "📚", "四卷深读", [
+        ("2.1", "matthew.html", "👑", "马太福音", "大卫子孙 · 天国君王 · 28章导读"),
+        ("2.2", "mark.html", "🦁", "马可福音", "受苦仆人 · 立刻舍命 · 16章导读"),
+        ("2.3", "luke.html", "🕊️", "路加福音", "万人救主 · 寻找失丧 · 24章导读"),
+        ("2.4", "john.html", "🦅", "约翰福音", "太初有道 · 七神迹七我是 · 21章导读"),
+    ]),
+    ("③", "🔗", "对照 · 专题", [
+        ("3.1", "synoptic.html", "🔗", "对观 · 受难周", "对观问题 · 平行对照 · 比喻神迹总表"),
+        ("3.2", "topics.html", "⛰️", "核心专题", "登山宝训 · 弥赛亚应验 · 橄榄山末世观"),
+    ]),
+    ("④", "⛪", "教义 · 信经", [
+        ("4.1", "doctrine.html", "⛪", "十大教义", "基督位格工作 · 救恩 · 争议经文"),
+        ("4.2", "creeds.html", "📜", "三大信经", "干净背诵版 · 深度对比 · 为何有三份"),
+    ]),
+    ("⑤", "🧠", "记忆 · 影音", [
+        ("5.1", "memory.html", "🧠", "记忆 · 自测", "口诀 · 闪卡 · 钥节填空 · 错题本"),
+        ("5.2", "media.html", "🎬", "视频 · 动画", "十幕动画 · 中文导读 · 改革宗对照"),
+    ]),
+    ("⑥", "🧭", "导览 · 来源", [
+        ("6.1", "guide.html", "🧭", "阅读导览", "七步学习路线 · 思维导图 · 使用说明"),
+        ("6.2", "sources.html", "📚", "来源 · 校验", "逐字校验 · 资料来源 · 版本记录"),
+    ]),
+]
+
+NAV = [(fn, ic, t) for _, _, _, items in NAV_GROUPS for _, fn, ic, t, _ in items]
+NAV_META = {fn: (gn, pn, ic, t, sub) for gn, _, _, items in NAV_GROUPS for pn, fn, ic, t, sub in items}
 
 CN = "一二三四五六七八九十"
 def cnum(n): return CN[n-1] if n <= 10 else ("十" + CN[n-11] if n < 20 else str(n))
+
 def number_body(body):
-    """v2.1.0：h2 统一编号「一、二、…」；为没有 id 的 h4 补 id，使 h2/h3/h4 对应目录三级。"""
-    k = [0]
-    def h2(m):
-        k[0] += 1; txt = re.sub(r'[一二三四五六七八九十]+、\s*', '', m.group(3), count=1)
-        return f'<h2 id="{m.group(1)}"{m.group(2)}><span class="hn">{cnum(k[0])}、</span>{txt}</h2>'
-    body = re.sub(r'<h2 id="([^"]+)"([^>]*)>(.*?)</h2>', h2, body)
-    n = [0]
-    def h4(m):
-        n[0] += 1; return f'<h4 id="h4-{n[0]}"{m.group(1)}>'
-    body = re.sub(r'<h4(?![^>]*\bid=)([^>]*)>', h4, body)
-    return body
+    """v2.6.0：三级同步编号（h2: 一、 / h3: 1. / h4: 1.1），与左侧目录完全一致。"""
+    c2 = [0]; c3 = [0]; c4 = [0]; aid = [0]
+    def _rep(m):
+        lv = int(m.group(1))
+        attrs = m.group(2)
+        txt = m.group(3)
+        if 'id="' not in attrs:
+            aid[0] += 1
+            attrs = f' id="h{lv}-{aid[0]}"' + attrs
+        # 去掉已有手工编号避免重复
+        txt = re.sub(r'^<span class="hn">.*?</span>', '', txt)
+        if lv == 2:
+            c2[0] += 1; c3[0] = 0; c4[0] = 0
+            txt = re.sub(r'^[一二三四五六七八九十]+、\s*', '', txt)
+            num = f"{cnum(c2[0])}、"
+        elif lv == 3:
+            c3[0] += 1; c4[0] = 0
+            txt = re.sub(r'^\d+\.\s*', '', txt)
+            num = f"{c3[0]}."
+        else:
+            c4[0] += 1
+            txt = re.sub(r'^\d+(?:\.\d+)?[\.、]\s*', '', txt)
+            num = f"{c3[0] or 1}.{c4[0]}"
+        return f'<h{lv}{attrs}><span class="hn">{num}</span>{txt}</h{lv}>'
+    return re.sub(r'<h([234])([^>]*)>(.*?)</h\1>', _rep, body, flags=re.S)
+
 def toc_from(body):
-    items = re.findall(r'<h([234]) id="([^"]+)"[^>]*>(.*?)</h\1>', body)
+    items = re.findall(r'<h([234])[^>]*\bid="([^"]+)"[^>]*>(.*?)</h\1>', body, flags=re.S)
     tree = []
     for lv, i, t in items:
         num = ""
@@ -122,14 +168,34 @@ def toc_from(body):
             tg = f'<button type="button" class="tg" aria-label="展开/折叠" aria-expanded="{"true" if depth==1 else "false"}"></button>' if has else '<span class="tg0"></span>'
             sub = f'<ol class="lv{depth+1}">{render(nd["c"], depth+1)}</ol>' if has else ""
             cls = f'l{depth}' + (' has' if has else '') + ('' if depth == 1 or not has else ' shut')
-            out.append(f'<li class="{cls}"><div class="tcr">{tg}<a href="#{nd["id"]}" class="t{depth+1}"><span class="tn">{num}</span><span class="tt">{esc(nd["t"])}</span></a></div>{sub}</li>')
+            out.append(f'<li class="{cls}"><div class="tcr">{tg}<a href="#{nd["id"]}" class="t{depth+1}"><span class="tn">{esc(num)}</span><span class="tt">{esc(nd["t"])}</span></a></div>{sub}</li>')
         return "".join(out)
     return f'<ol class="toc-l lv1">{render(tree, 1)}</ol>'
+
+def _render_nav(fn):
+    desktop = []
+    mobile = []
+    for gn, gi, gname, items in NAV_GROUPS:
+        is_on = any(h == fn for _, h, _, _, _ in items)
+        links = []
+        mlinks = []
+        for pn, h, ic, t, sub in items:
+            ac = ' class="on"' if h == fn else ''
+            links.append(f'<a href="{h}"{ac}><span class="pn">{pn}</span><span class="pt">{ic} {esc(t)}</span><small>{esc(sub)}</small></a>')
+            mlinks.append(f'<a href="{h}"{ac}><span class="pn">{pn}</span>{ic} {esc(t)}</a>')
+        desktop.append(
+            f'<div class="ng{" on" if is_on else ""}">'
+            f'<button type="button" class="ngb" aria-haspopup="true" aria-expanded="false">'
+            f'<span class="gn">{gn}</span><span class="gi">{gi}</span><span class="gt">{esc(gname)}</span><i>▾</i></button>'
+            f'<div class="ndd" role="menu"><b class="ndh">{gn} {gi} {esc(gname)}</b>{"".join(links)}</div></div>'
+        )
+        mobile.append(f'<div class="ndg"><b class="ndgh">{gn} {gi} {esc(gname)}</b><div class="ndgl">{"".join(mlinks)}</div></div>')
+    return "".join(desktop), "".join(mobile)
 
 LEGEND = [("key","重点","**金色粗体 + 荧光底**","必须记住的核心句、核心教义"),
           ("chr","基督·福音核心","^^玫红粗体 + 实线下划线^^","指向基督位格与工作的枢纽句"),
           ("cov","圣约线索","==紫色 + 双下划线 + 淡紫底==","恩典之约、立约记号、约的应许与应验"),
-          ("hard","难点","!!红色 + 波浪线!!","历来争议、容易误解之处（点开看改革宗解答）"),
+          ("hard","难点","!!红色 + 波浪线!!","历来争议与常见误区"),
           ("term","术语","[[青色 + 虚线]]","专有名词、地名、原文概念"),
           ("mem","记忆钩","@@粉色 + 点线 + 粗体@@","口诀、对照、一句话记忆点"),
           ("appl","应用","++绿色底块++","今天怎样活出来"),
@@ -145,8 +211,9 @@ def _quick(fn):
     from quick import quick
     g = {"matthew.html":"mat","mark.html":"mrk","luke.html":"luk","john.html":"jhn"}.get(fn)
     return quick(fn, g)
+
 def extract_notes(body):
-    """v2.4.0：把穿插在正文中间的说明/图例/方法注释（<p class="note">）集中到页面底部低调区块。"""
+    """把穿插在正文中间的说明/图例/方法注释（<p class="note">）集中到页面底部低调区块。"""
     notes = []
     def _grab(m):
         inner = m.group(1).strip()
@@ -162,30 +229,31 @@ def page(fn, title, sub, body, hero_cls="", extra_head=""):
     import imap
     body = number_body(imap.for_page(fn) + body)
     body, pnotes = extract_notes(body)
-    nav = "".join(f'<a href="{h}" class="{"on" if h==fn else ""}"><span>{i}</span>{t}</a>' for h, i, t in NAV)
+    nav_desktop, nav_mobile = _render_nav(fn)
     idx = [h for h, _, _ in NAV].index(fn)
     prv = NAV[idx-1] if idx > 0 else None; nxt = NAV[idx+1] if idx < len(NAV)-1 else None
+    pn_code = NAV_META[fn][1]
     pn = '<nav class="pn">' + (f'<a href="{prv[0]}">← {prv[1]} {prv[2]}</a>' if prv else '<span></span>') + (f'<a href="{nxt[0]}">{nxt[1]} {nxt[2]} →</a>' if nxt else '<span></span>') + '</nav>'
     bk = {"matthew.html":' data-bk="MAT"',"mark.html":' data-bk="MRK"',"luke.html":' data-bk="LUK"',"john.html":' data-bk="JHN"'}.get(fn, "")
     maps_js = f'<script src="assets/maps.js?v={ASSET_V}" defer></script>' if 'class="mapmod"' in body else ''
     return f'''<!doctype html><html lang="zh-CN" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{esc(title) + " · " if title != "四福音书深读" else ""}四福音书深读 GROKstudy · {DATE} {VER}</title><meta name="description" content="{esc(sub)}"><meta name="theme-color" content="#0b1226"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E✝️%3C/text%3E%3C/svg%3E">
+<title>{esc(title) + " · " if title != "四福音书" else ""}四福音书 · 欧陆改革宗深读 GROKstudy {VER}</title><meta name="description" content="{esc(sub)}"><meta name="theme-color" content="#0b1226"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E✝️%3C/text%3E%3C/svg%3E">
 <script>try{{var d=document.documentElement,t=localStorage.getItem('fg-theme');if(t)d.dataset.theme=t;if(localStorage.getItem('fg-toc')==='0')d.classList.add('toc-off');if(localStorage.getItem('fg-mark')==='0')d.classList.add('nomark');var w=+localStorage.getItem('fg-tocw');if(w>=220&&w<=720)d.style.setProperty('--tocw',w+'px')}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}"><script type="speculationrules">{{"prefetch":[{{"where":{{"selector_matches":".mainnav a, .pn a"}},"eagerness":"moderate"}}]}}</script>{extra_head}</head><body>
 <div class="sky" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div><div id="prog"></div>
-<header class="top"><button id="tocbtn" class="ib" aria-label="目录" title="显示/隐藏目录 (T)">☰</button><a class="brand" href="index.html">✝️ 四福音书<b>深读</b></a>
-<nav class="mainnav" id="mainnav">{nav}</nav><div class="navmore-wrap" id="navmore-wrap" hidden><button type="button" id="navmore-btn" class="btn sm" aria-expanded="false" aria-controls="navmore-menu">更多 ▾</button><div class="navmore-menu glass" id="navmore-menu" hidden></div></div><button id="searchbtn" class="ib" aria-label="全站搜索" title="全站搜索 (/)">🔍</button><button id="navbtn" class="ib" aria-label="页面菜单">▦</button><button id="markbtn2" class="ib" aria-label="标记开关" title="重点标记 开/关 (M)">🖍️</button><button id="themebtn" class="ib" aria-label="切换主题" title="切换明暗">🌗</button></header>
-<div class="navdrop" id="navdrop">{nav}</div>
-<aside id="toc" aria-label="本页目录"><div class="toc-h"><b>📑 本页目录</b><input id="tocq" type="search" placeholder="筛选目录…" aria-label="筛选目录"><button class="ib sm" id="tocx" aria-label="收起目录">✕</button><span class="toc-tools"><button type="button" class="btn sm" data-tx="all">⊞ 全部展开</button><button type="button" class="btn sm" data-tx="l1">☰ 只看一级</button><button type="button" class="btn sm" data-tx="l2">≡ 展开到二级</button></span></div>{toc_from(body)}</aside><div id="tocrs" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度（双击复原）" tabindex="0" title="拖动调整目录宽度 · 双击复原"><i></i></div>
+<header class="top" id="topbar"><button id="tocbtn" class="ib" aria-label="目录" title="显示/隐藏目录 (T)">☰</button><a class="brand" href="index.html">✝️ <b>四福音书</b><small>{VER}</small></a>
+<nav class="mainnav" id="mainnav" aria-label="全站导航">{nav_desktop}</nav><button id="searchbtn" class="ib" aria-label="全站搜索" title="全站搜索 (/)">🔍</button><button id="navbtn" class="ib" aria-label="页面菜单">▦</button><button id="markbtn2" class="ib" aria-label="标记开关" title="重点标记 开/关 (M)">🖍️</button><button id="themebtn" class="ib" aria-label="切换主题" title="切换明暗">🌗</button></header>
+<div class="navdrop" id="navdrop">{nav_mobile}</div>
+<aside id="toc" aria-label="本页目录"><div class="toc-h"><b>📑 本页目录</b><button class="ib sm" id="tocx" aria-label="收起目录">✕</button><div class="toclv" role="group" aria-label="目录展开层级"><span>展开到</span><button type="button" class="btn sm" data-tx="l1" aria-pressed="false">1级</button><button type="button" class="btn sm" data-tx="l2" aria-pressed="true">2级</button><button type="button" class="btn sm" data-tx="l3" aria-pressed="false">3级</button><button type="button" class="btn sm" data-tx="all" aria-pressed="false">全部</button></div><input id="tocq" type="search" placeholder="🔍 筛选目录…" aria-label="筛选目录"></div>{toc_from(body)}</aside><div id="tocrs" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度（双击复原）" tabindex="0" title="拖动调整目录宽度 · 双击复原"><i></i></div>
 <div id="scrim"></div>
-<main id="main"{bk}><section class="hero {hero_cls}"><div class="hero-in"><p class="eyebrow">四福音书 · 欧陆改革宗深读 · {VER} · {DATE}</p><h1>{title}</h1><p class="sub">{sub}</p></div></section>
+<main id="main"{bk}><section class="hero {hero_cls}"><div class="hero-in"><p class="eyebrow"><span class="pbadge">{pn_code}</span>四福音书 · 欧陆改革宗深读 · {VER}</p><h1>{title}</h1><p class="sub">{sub}</p></div></section>
 {_quick(fn)}
 {body}
 <section class="bot-meta" aria-label="页面说明与图例">{pnotes}{legend_bar()}</section>
 {pn}
-<footer class="foot"><p>四福音书深读 · 四福音书-{DATE.replace("-","")}-{VER}-GROKstudy · 信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（构建时程序核对）；经文为和合本修订版（RCUV 2010，点按出处即弹出）。讲解、图表与口诀为本站学习整理。</p></footer>
+<footer class="foot"><p>四福音书-{DATE.replace("-","")}-{VER}-GROKstudy · 信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a> · 经文为和合本修订版 RCUV 2010。</p></footer>
 </main><button id="totop" class="fab" aria-label="回到顶部">↑</button><button id="totoc" class="fab fab-toc" aria-label="回到本页目录" title="回到本页目录">📑</button>
-<div id="searchmodal" class="smodal" hidden role="dialog" aria-modal="true" aria-label="全站搜索"><div class="smodal-box glass"><header><b>🔍 全站搜索</b><input id="smodal-q" type="search" placeholder="搜关键词、人名、地名、经文（如 拿但业 / 挽回祭 / 约3:16）…" autocomplete="off"><button type="button" class="ib sm" id="smodal-x" aria-label="关闭搜索">✕</button></header><div id="smodal-res" class="smodal-res"><p class="smodal-hint">输入关键词即可搜索全站 14 页标题、小节与核心条目。</p></div></div></div>
+<div id="searchmodal" class="smodal" hidden role="dialog" aria-modal="true" aria-label="全站搜索"><div class="smodal-box glass"><header><b>🔍 全站搜索</b><input id="smodal-q" type="search" placeholder="搜关键词、人名、地名、经文（如 登山宝训 / 挽回祭 / 约3:16）…" autocomplete="off"><button type="button" class="ib sm" id="smodal-x" aria-label="关闭搜索">✕</button></header><div id="smodal-res" class="smodal-res"><p class="smodal-hint">输入关键词即可搜索全站 16 页标题、小节与核心条目。</p></div></div></div>
 <div id="imgmodal" class="imodal" hidden role="dialog" aria-modal="true" aria-label="放大查看讲解图"><div class="imodal-box glass"><header><b id="imodal-t">🔍 讲解图放大查看</b><button type="button" class="ib sm" id="imodal-x" aria-label="关闭放大图">✕</button></header><div id="imodal-bd" class="imodal-bd"></div></div></div>
 <script src="assets/app.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script>{maps_js}</body></html>'''
 

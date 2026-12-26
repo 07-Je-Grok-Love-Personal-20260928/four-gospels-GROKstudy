@@ -1,0 +1,100 @@
+{
+ "index": {
+  "LayoutCount": 40,
+  "RecalcStyleCount": 340,
+  "LayoutDuration": 57,
+  "RecalcStyleDuration": 154,
+  "ScriptDuration": 50,
+  "TaskDuration": 1044,
+  "frames": 389,
+  "slow_gt33": 1,
+  "p95_ms": 16.8
+ },
+ "matthew": {
+  "LayoutCount": 2,
+  "RecalcStyleCount": 292,
+  "LayoutDuration": 6,
+  "RecalcStyleDuration": 80,
+  "ScriptDuration": 115,
+  "TaskDuration": 951,
+  "frames": 387,
+  "slow_gt33": 2,
+  "p95_ms": 16.8
+ },
+ "john": {
+  "LayoutCount": 2,
+  "RecalcStyleCount": 288,
+  "LayoutDuration": 6,
+  "RecalcStyleDuration": 87,
+  "ScriptDuration": 98,
+  "TaskDuration": 889,
+  "frames": 386,
+  "slow_gt33": 2,
+  "p95_ms": 16.7
+ },
+ "maps": {
+  "LayoutCount": 20,
+  "RecalcStyleCount": 300,
+  "LayoutDuration": 182,
+  "RecalcStyleDuration": 160,
+  "ScriptDuration": 124,
+  "TaskDuration": 1433,
+  "frames": 375,
+  "slow_gt33": 5,
+  "p95_ms": 16.8
+ },
+ "history": {
+  "LayoutCount": 62,
+  "RecalcStyleCount": 406,
+  "LayoutDuration": 112,
+  "RecalcStyleDuration": 239,
+  "ScriptDuration": 111,
+  "TaskDuration": 2139,
+  "frames": 381,
+  "slow_gt33": 10,
+  "p95_ms": 16.8
+ },
+ "synoptic": {
+  "LayoutCount": 23,
+  "RecalcStyleCount": 316,
+  "LayoutDuration": 74,
+  "RecalcStyleDuration": 138,
+  "ScriptDuration": 45,
+  "TaskDuration": 1114,
+  "frames": 386,
+  "slow_gt33": 4,
+  "p95_ms": 16.8
+ },
+ "doctrine": {
+  "LayoutCount": 6,
+  "RecalcStyleCount": 295,
+  "LayoutDuration": 46,
+  "RecalcStyleDuration": 84,
+  "ScriptDuration": 50,
+  "TaskDuration": 929,
+  "frames": 387,
+  "slow_gt33": 3,
+  "p95_ms": 16.8
+ },
+ "memory": {
+  "LayoutCount": 10,
+  "RecalcStyleCount": 309,
+  "LayoutDuration": 64,
+  "RecalcStyleDuration": 97,
+  "ScriptDuration": 50,
+  "TaskDuration": 984,
+  "frames": 382,
+  "slow_gt33": 4,
+  "p95_ms": 16.8
+ },
+ "_total": {
+  "LayoutCount": 165,
+  "RecalcStyleCount": 2546,
+  "LayoutDuration": 547,
+  "RecalcStyleDuration": 1039,
+  "ScriptDuration": 643,
+  "TaskDuration": 9483,
+  "frames": 3073,
+  "slow_gt33": 31
+ }
+}

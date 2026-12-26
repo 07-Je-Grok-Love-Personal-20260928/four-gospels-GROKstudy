@@ -66,7 +66,7 @@ def build():
     b.append(cq(("bc",25)))
     import p_v22
     b.append('<h3 id="w2r">🔁 耶稣重演以色列：真以色列、末后的亚当</h3>'+p_v22.israel())
-    b.append('<h3 id="w2c">🧭 救赎历史的读法（Vos · Ridderbos）</h3>')
+    b.append('<h3 id="w2c">🧭 救赎历史的读法</h3>')
     b.append(f'<div class="two"><div class="card glass"><h4>Geerhardus Vos（荷裔，普林斯顿）</h4><p>{md("“圣经神学”之父：启示是**有历史进程的**，随救赎行动逐步展开。他的《圣经神学》把耶稣的教训放在旧约启示的高峰：耶稣既是启示者，也是启示的内容。")}</p></div><div class="card glass"><h4>Herman Ridderbos（荷兰坎彭）</h4><p>{md("《神国的降临》（1950）：福音书的中心主题是**神国在耶稣身上的降临**，它是末世性的、却已在今世开始；耶稣的神迹、赦罪、比喻都是这国度临到的记号。这是欧陆改革宗对福音书研究的标志性贡献。")}</p></div></div>')
     b.append('<h2 id="w3">三、圣约神学：一个恩典之约，多次施行</h2>')
     b.append('<h3 id="w3a">🤝 圣约的历史脉络在福音书中的会合</h3>'+covflow())
@@ -83,7 +83,7 @@ def build():
     b.append('<h3 id="w4b">🔺 海德堡三段式在福音书中</h3>'+cq(("hc",2)))
     b.append('<div class="tri"><div class="tr t1 reveal"><b>① 罪与愁苦</b><span>HC 3–11</span><p>法利赛人与税吏（路18）</p><small>“从心里发出来的……这都是污秽人的”（可7:21-23）</small></div><div class="tr t2 reveal"><b>② 救赎</b><span>HC 12–85</span><p>十字架与空坟</p><small>“人子来……作多人的赎价”（可10:45）</small></div><div class="tr t3 reveal"><b>③ 感恩</b><span>HC 86–129</span><p>登山宝训、主祷文</p><small>“你们的光也当这样照在人前”（太5:16）</small></div></div>')
     b.append('<h2 id="w5">五、福音书的体裁与读法</h2>')
-    b.append('<h3 id="w5a">📜 “福音”是什么体裁？</h3>'+f'<div class="card glass"><p>{md("福音书在形式上接近希腊罗马的**传记**（bios），但目的不同：它们是**宣讲**——宣告一位君王已经来到、成就了救恩。全书篇幅的三分之一到二分之一集中在最后一周，说明作者认为**十字架与复活是故事的高潮**。")}</p></div>')
+    b.append('<h3 id="w5a">📜 “福音”是什么体裁？</h3>'+f'<div class="card glass"><p>{md("福音书在形式上接近希腊罗马的**传记**，但目的不同：它们是**宣讲**——宣告一位君王已经来到、成就了救恩。全书篇幅的三分之一到二分之一集中在最后一周，说明作者认为**十字架与复活是故事的高潮**。")}</p></div>')
     G=[("叙事","问：神在这段里做了什么？耶稣显明自己是谁？人物怎样回应？"),("比喻","找出一个中心要点；注意结尾的“翻转”；不要把每个细节都寓意化"),("神迹","是“神迹”（记号）：指向耶稣的身份与国度的临到，不只是展示能力"),("讲论","注意听众（门徒/群众/对手）与场合"),("对观平行","比较三卷的异同，看每位作者的强调"),("受难叙事","每卷都放慢节奏：注意时间、地点与旧约引用")]
     b.append('<div class="letter">'+"".join(f'<div class="lp reveal" style="--i:{i}"><b>{a}</b><span>{c}</span></div>' for i,(a,c) in enumerate(G))+'</div>')
     b.append('<h3 id="w5b">👁️ 八个视角读福音书</h3>')

@@ -1,14 +1,14 @@
 {
  "sermon_blocks": 6,
  "sermon_ok": 6,
- "cci_blocks": 73,
- "cci_paras": 113,
- "cci_live_ok": 113,
- "cci_local_ok": 113,
+ "cci_blocks": 83,
+ "cci_paras": 132,
+ "cci_live_ok": 132,
+ "cci_local_ok": 132,
  "creed_ok": 3,
  "ws_paras": 8,
  "ws_ok": 8,
  "fail": [],
- "prose_quotes": 433,
+ "prose_quotes": 432,
  "prose_unmatched": []
 }

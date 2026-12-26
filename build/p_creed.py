@@ -17,7 +17,7 @@ def recite(k, title, ic, cls):
     body="".join(f'<p class="rl"><span class="rn">{i+1}</span><span class="rt">{esc(x)}</span></p>' for i,x in enumerate(L))
     c=CREEDS[k]
     return (f'<article class="recite {cls} glass" id="r-{k}" data-creed="{k}"><header><span class="ric">{ic}</span><h3 id="c-{k}">{title}</h3><a href="{c["url"]}" target="_blank" rel="noopener">CCI 原文 ↗</a></header>'
-            f'<div class="rmodes" role="group" aria-label="背诵模式"><button class="on" data-m="read">📖 阅读</button><button data-m="hint">🔤 首字提示</button><button data-m="hide">🙈 遮盖（点按显示）</button><button data-m="big">🔠 大字</button><button data-m="tts" class="tts">🔊 朗读</button></div>'
+            f'<div class="rmodes" role="group" aria-label="背诵模式"><button class="on" data-m="read">📖 阅读</button><button data-m="hint">🔤 首字提示</button><button data-m="hide">🙈 遮盖</button><button data-m="big">🔠 大字</button><button data-m="tts" class="tts">🔊 朗读</button></div>'
             f'<div class="rbody">{body}</div><details class="intro"><summary>CCI 导言（逐字）</summary><p>{esc(c["intro_text"][0])}</p></details></article>')
 def build():
     b=[]
@@ -25,7 +25,7 @@ def build():
     b.append(recite('apostles','使徒信经','🕊️','ap')+recite('nicene','尼西亚信经','🔥','ni')+recite('athanasian','亚他那修信经','🛡️','at'))
     b.append('<h2 id="c1">二、为什么接受三大信经</h2>'+cq(("bc",9,"从使徒时代直到今天，三位一体的教义一直为真教会所持守，它有效地抵制了犹太教、伊斯兰教对教会的影响，以及被早期教会的教父们定为异端的假基督徒与异端分子，如马吉安、摩尼、帕克西亚、撒伯流、萨摩斯岛的保罗及亚流等人对教会的侵蚀。因此，在这一教义上，我们甘愿接受《使徒信经》、《尼西亚信经》和《亚他拿修信经》，以及其他与它们不相悖，且受到教父们一致认可的信经。")))
     n={k:len(re.sub(r'\s','',CREEDS[k]['text'])) for k in CREEDS}
-    rows=[("成形","以约主后 400 年罗马教会信经为基础（CCI 导言），根源可追溯到二世纪的罗马洗礼信条","325 尼西亚会议驳亚流；381 君士坦丁堡会议采纳并扩充圣灵条款","约 6 世纪上半叶，源于西方，作者不详（CCI 导言）"),
+    rows=[("成形","以约主后 400 年罗马教会信经为基础，根源可追溯到二世纪的罗马洗礼信条","325 尼西亚会议驳亚流；381 君士坦丁堡会议采纳并扩充圣灵条款","约 6 世纪上半叶，源于西方，作者不详"),
           ("教会区域","西方（拉丁）教会","东西方共同承认（“和子”句为西方所加）","西方教会；东正教不认可"),
           ("回答的问题","我们受洗归入的是谁？（信仰的基本内容）","子是完全的神吗？圣灵是神吗？","三位一体与基督神人二性应当怎样精确表达？"),
           ("针对的错误","马吉安、诺斯底：否认创造主与基督真实的肉身、受苦","亚流主义（子是受造的）；否认圣灵神性者","亚流、撒伯流（形态论）；把基督二性相混或分裂的错误"),

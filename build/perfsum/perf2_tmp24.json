@@ -1,0 +1,45 @@
+{
+ "history": {
+  "LayoutCount": 60,
+  "RecalcStyleCount": 407,
+  "LayoutDuration": 108,
+  "RecalcStyleDuration": 249,
+  "ScriptDuration": 127,
+  "TaskDuration": 2111,
+  "frames": 383,
+  "slow_gt33": 8,
+  "p95_ms": 16.8
+ },
+ "maps": {
+  "LayoutCount": 19,
+  "RecalcStyleCount": 297,
+  "LayoutDuration": 209,
+  "RecalcStyleDuration": 117,
+  "ScriptDuration": 129,
+  "TaskDuration": 1457,
+  "frames": 373,
+  "slow_gt33": 4,
+  "p95_ms": 16.8
+ },
+ "doctrine": {
+  "LayoutCount": 6,
+  "RecalcStyleCount": 296,
+  "LayoutDuration": 42,
+  "RecalcStyleDuration": 89,
+  "ScriptDuration": 52,
+  "TaskDuration": 1128,
+  "frames": 389,
+  "slow_gt33": 2,
+  "p95_ms": 16.8
+ },
+ "_total": {
+  "LayoutCount": 85,
+  "RecalcStyleCount": 1000,
+  "LayoutDuration": 359,
+  "RecalcStyleDuration": 455,
+  "ScriptDuration": 308,
+  "TaskDuration": 4696,
+  "frames": 1145,
+  "slow_gt33": 14
+ }
+}

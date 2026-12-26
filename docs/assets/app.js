@@ -28,7 +28,7 @@ if(location.hash.length>1){var h0=document.getElementById(decodeURIComponent(loc
 /* 三级目录：折叠 / 展开 */
 function tocSet(li,open){li.classList.toggle('shut',!open);var b=li.querySelector(':scope>.tcr>.tg');if(b)b.setAttribute('aria-expanded',open)}
 $$('#toc .tg').forEach(function(b){on(b,'click',function(e){e.preventDefault();var li=b.closest('li');tocSet(li,li.classList.contains('shut'))})});
-$$('#toc [data-tx]').forEach(function(b){on(b,'click',function(){var m=b.dataset.tx;$$('#toc li.has').forEach(function(li){var l1=li.classList.contains('l1'),l2=li.classList.contains('l2');tocSet(li,m==='all'||(m==='l2'&&l1))})})});
+$('#toc [data-tx]').forEach(function(b){on(b,'click',function(){var m=b.dataset.tx;$('#toc [data-tx]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('#toc li.has').forEach(function(li){var l1=li.classList.contains('l1');var open=(m==='all'||m==='l3')?true:(m==='l2'?l1:false);tocSet(li,open)})})});
 function tocReveal(a){for(var li=a.closest('li');li;li=li.parentElement&&li.parentElement.closest('#toc li')){if(li.classList.contains('has')&&li.classList.contains('shut')&&li.querySelector(':scope>ol').contains(a))tocSet(li,true)}}
 on($('#tocq'),'input',function(){var q=this.value.trim().toLowerCase();$$('#toc li').forEach(function(li){var hit=!q||li.textContent.toLowerCase().indexOf(q)>=0;li.classList.toggle('hid',!hit);if(q&&hit&&li.classList.contains('has'))tocSet(li,true)})});
 /* 拖动目录边缘调整宽度（鼠标 / 触控笔 / 平板触摸；键盘 ←→；双击复原），宽度存 localStorage */
@@ -328,7 +328,7 @@ function openSearch(){
 function closeSearch(){if(smod)smod.hidden=true}
 function runSearch(val){
   var q=(val||'').trim().toLowerCase();
-  if(!q){sres.innerHTML='<p class="smodal-hint">输入关键词即可搜索全站 14 页标题、小节与核心条目。</p>';return}
+  if(!q){sres.innerHTML='<p class="smodal-hint">输入关键词即可搜索全站 16 页标题、小节与核心条目。</p>';return}
   if(!sidx){sres.innerHTML='<p class="smodal-hint">正在载入全站索引…</p>';return}
   var terms=q.split(/\s+/).filter(Boolean),hits=[];
   for(var i=0;i<sidx.length;i++){
@@ -397,4 +397,30 @@ if(wbtn&&wbox){
   wbtn.addEventListener('click',function(){wbox.hidden=!wbox.hidden});
   renderWrong();
 }
+
+/* v2.6.0 分组下拉导航交互 */
+(function(){
+  var ngs=$$('.mainnav .ng');
+  function closeAll(except){
+    ngs.forEach(function(g){
+      if(g===except)return;
+      g.classList.remove('open');
+      var b=g.querySelector('.ngb');
+      if(b)b.setAttribute('aria-expanded','false');
+    });
+  }
+  ngs.forEach(function(g){
+    var b=g.querySelector('.ngb');
+    if(!b)return;
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var willOpen=!g.classList.contains('open');
+      closeAll(g);
+      g.classList.toggle('open',willOpen);
+      b.setAttribute('aria-expanded',willOpen?'true':'false');
+    });
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.mainnav .ng'))closeAll(null)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null)});
+})();
 })();

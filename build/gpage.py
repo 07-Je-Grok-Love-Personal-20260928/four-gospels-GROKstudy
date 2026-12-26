@@ -67,7 +67,7 @@ def gospel(e):
 <div class="ep-banner glass reveal"><div class="kwbox"><span class="kwl">钥字</span><span class="kw">{e["kw"]}</span></div><p class="core">💎 {md(e["core"])}</p>{verse_card(e["kv"])}</div>
 <h2 id="{i}-ess">💎 本质核心</h2>{essence(e)}
 <h2 id="{i}-ctx">🏺 背景：谁 · 何时 · 何地 · 为什么</h2>
-<h3 id="{i}-f">🪪 基本资料</h3><div class="facts-wrap"><div class="facts">{fx}</div><figure class="mm glass">{minimap(e)}<figcaption>{loc}（真实底图：Natural Earth；按经纬度定位）</figcaption></figure></div>
+<h3 id="{i}-f">🪪 基本资料</h3><div class="facts-wrap"><div class="facts">{fx}</div><figure class="mm glass">{minimap(e)}<figcaption>{loc}</figcaption></figure></div>
 <h3 id="{i}-bg">🌍 历史背景与文化区域</h3><div class="two"><div class="card glass"><h4>🏛️ 历史背景</h4><p>{md(e["bg"])}</p></div><div class="card glass culture"><h4>🧭 文化区域特征</h4><p>{md(e["cul"])}</p></div></div>
 <h3 id="{i}-why">❓ 为什么写（前因后果）</h3>{flow(e["why"], "于是写下《"+e["n"]+"》")}
 <h2 id="{i}-geo">🗺️ 地理足迹</h2>
@@ -84,7 +84,7 @@ def gospel(e):
 <h3 id="{i}-bt">📖 圣经神学：在整本圣经中的位置</h3><div class="card glass bt"><p>{md(e["bt"])}</p></div>
 <h3 id="{i}-ct">🤝 圣约神学</h3><div class="card glass ct"><p>{md(e["ct"])}</p></div>
 <h3 id="{i}-kh">🎯 重点与难点</h3><div class="two"><div class="card glass"><h4>⭐ 重点</h4><ul class="keys">{keys}</ul></div><div class="card glass"><h4>⚠️ 难点（点开看改革宗解答）</h4>{hards}</div></div>
-<h2 id="{i}-cfs">📘 信条与讲道（CCI 逐字）</h2>
+<h2 id="{i}-cfs">📘 信条与讲道</h2>
 <h3 id="{i}-cf">📘 信条对照</h3><div class="confs">{confs}</div>
 <h3 id="{i}-sm">🎙️ CCI 讲道节录</h3><div class="confs">{serm}</div>
 <h2 id="{i}-vd">🎬 视频导读与改革宗对照</h2><p class="note">官方普通话视频，点击后才载入；每段附改革宗对照，<a href="media.html">全部视频与动画 →</a></p>{videos(e['id'])}

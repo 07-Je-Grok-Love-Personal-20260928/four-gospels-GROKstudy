@@ -64,7 +64,7 @@ def build():
     cards = [("map-med","maps.html","🌍","罗马世界与四福音写作地"),("map-galilee","maps.html","⛵","加利利海事工圈"),("map-elev","maps.html","⛰️","地形剖面：上耶路撒冷"),("map-temple","maps.html","🏛️","希律圣殿平面"),("map-culture","maps.html","🎭","文化区域：福音跨越的八种文化"),
              ("map-pal","history.html","🗺️","巴勒斯坦七段路线"),("map-jer","history.html","🏙️","耶路撒冷受难周"),("map-herod","history.html","👑","希律分封与罗马巡抚"),
              ("map-mat","matthew.html","👑","马太的足迹"),("map-mrk","mark.html","🦁","马可的足迹"),("map-luk","luke.html","🩺","路加的足迹"),("map-jhn","john.html","🦅","约翰的足迹")]
-    b.append('<h2 id="m0">🧭 地图总览：12 张地图 × 2 层</h2><div class="callout c-key"><b>💡 怎样用这些地图</b><p>'+md("每张地图 = **🎨 讲解图**（内联 SVG，离线也一定显示，可点按地点） + **🛰️ 实时地图**（Leaflet 本地打包，不依赖 CDN）。实时地图有 **17 个全球底图**：打开时先@@并行测速@@，把你网络下连得上的排在前面；某个源中途失败就@@自动换下一个@@；全部失败时讲解图照常可用。地图在滑到附近时才载入，不拖慢页面。")+'</p></div>')
+    b.append('<h2 id="m0">🧭 地图总览：12 张地图 × 2 层</h2><div class="callout c-key"><b>💡 怎样用这些地图</b><p>'+md("每张地图 = **🎨 讲解图** + **🛰️ 实时地图**。实时地图有 **17 个全球底图**：打开时先@@并行测速@@，把你网络下连得上的排在前面；某个源中途失败就@@自动换下一个@@；全部失败时讲解图照常可用。地图在滑到附近时才载入，不拖慢页面。")+'</p></div>')
     b.append('<div class="atlas">'+"".join(f'<a class="atl" href="{h if h!="maps.html" else ""}#{i}"><span>{ic}</span><b>{t}</b><small>{h.replace(".html","")}</small></a>' for i,h,ic,t in cards)+'</div>')
     b.append('<h2 id="mw">🗺️ 五张专题地图</h2>')
     b.append('<h3 id="m1">🌍 罗马世界：福音从耶路撒冷到万邦</h3>'+maps.med())
