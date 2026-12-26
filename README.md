@@ -1,30 +1,31 @@
-# 四福音书-20261225-v2.5.0-GROKstudy
+# 四福音书-20261226-v2.6.0-GROKstudy
 
-> 主题：四福音书（马太 · 马可 · 路加 · 约翰）深读 ｜ 时间：2026-12-25（Asia/Shanghai） ｜ 版本号：v2.5.0 ｜ GROKstudy
+> 主题：四福音书（马太 · 马可 · 路加 · 约翰）深读 ｜ 时间：2026-12-26（Asia/Shanghai） ｜ 版本号：v2.6.0 ｜ GROKstudy
 
 以欧陆改革宗 / 正统立场（圣经神学 + 圣约神学）深读四福音书的简体中文学习网站：先看全本圣经大图景，再进入每卷书的成书因果（为何写）、本质核心、内容（写了什么）、地理足迹、应用（如何活出），配以时间线、故事线、多幅「讲解图 + 实时地图」、文化 / 地域背景、对观福音比较、记忆口诀、翻转卡、填空与测验。
 
-## 🔗 部署链接（v2.5.0，当前版本）
+## 🔗 部署链接（v2.6.0，当前版本）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/four-gospels-GROKstudy/ |
-| Surge | https://four-gospels-20261225-v2-5-grokstudy.surge.sh |
-| Netlify | https://four-gospels-20261225-v2-5-grokstudy.netlify.app |
+| Surge | https://four-gospels-20261226-v2-6-grokstudy.surge.sh |
+| Netlify | https://four-gospels-20261226-v2-6-grokstudy.netlify.app |
 | 源码仓库 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy |
-| 固定版本 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.5.0 |
+| 固定版本 | https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.6.0 |
 
 ### 历史版本部署（可随时对照 / 恢复）
 
 | 版本 | Surge | Netlify | Release |
 |---|---|---|---|
+| v2.5.0 | https://four-gospels-20261225-v2-5-grokstudy.surge.sh | https://four-gospels-20261225-v2-5-grokstudy.netlify.app | [v2.5.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.5.0) |
 | v2.4.0 | https://four-gospels-20261225-v2-4-grokstudy.surge.sh | https://four-gospels-20261225-v2-4-grokstudy.netlify.app | [v2.4.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.4.0) |
 | v2.3.0 | https://four-gospels-20261129-v2-3-grokstudy.surge.sh | https://four-gospels-20261129-v2-3-grokstudy.netlify.app | [v2.3.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.3.0) |
 | v2.2.0 | https://four-gospels-20261129-v2-2-grokstudy.surge.sh | https://four-gospels-20261129-v2-2-grokstudy.netlify.app | [v2.2.0](https://github.com/07-Je-Grok-Love-Personal-20260928/four-gospels-GROKstudy/releases/tag/v2.2.0) |
 
-## 📚 页面（14）
+## 📚 页面（16）
 
-`index` 总览 · `bible` 全本圣经视角与圣约神学 · `history` 时间线 / 故事线 / 巴勒斯坦与耶路撒冷地图 / 希律王国 · `maps` 地图 · 历史 · 文化（v2 新增） · `matthew` · `mark` · `luke` · `john`（各含 💎 本质核心与 🗺️ 地理足迹） · `synoptic` 对观福音与受难周 · `doctrine` 十大教义主题 · `creeds` 三大信经（背诵版 + 朗读、深度对比、为何需要三个） · `memory` 记忆宫殿 / 翻转卡 / 测验 / 31 天计划 / 19 处必背钥节 · `media` 视频·动画（v2.2 新增：十幕动画 + BibleProject 官方普通话导读与改革宗对照） · `sources` 来源、核对与标记图例
+`index` 总览 · `bible` 全本圣经视角与圣约神学 · `history` 时间线 / 故事线 / 巴勒斯坦与耶路撒冷地图 / 希律王国 · `maps` 地图 · 历史 · 文化（v2 新增） · `matthew` · `mark` · `luke` · `john`（各含 💎 本质核心与 🗺️ 地理足迹） · `synoptic` 对观福音与受难周 · `topics` 核心专题（v2.6 新增：登山宝训与天国伦理、旧约弥赛亚预言应验总谱、橄榄山讲论与改革宗末世观） · `doctrine` 十大教义主题 · `creeds` 三大信经（背诵版 + 朗读、深度对比、为何需要三个） · `memory` 记忆宫殿 / 翻转卡 / 测验 / 31 天计划 / 19 处必背钥节 · `media` 视频·动画（v2.2 新增：十幕动画 + BibleProject 官方普通话导读与改革宗对照） · `guide` 阅读导览（v2.6 后置为 6.1：七步学习路线、总思维导图、使用说明） · `sources` 来源、核对与标记图例
 
 ## 📑 目录（v2.1.x）
 
@@ -72,6 +73,16 @@
 - 非逐字的转述一律用「」标示，不用 “ ” 冒充原文。
 
 ## 📝 更新说明（Update Notes）
+
+- **2026-12-26（Asia/Shanghai）· v2.6.0**
+  - **结构导航重构（参考 `whole-bible-study-continental-GROKstudy`）**：顶栏由单行平铺导航改为六组编号下拉导航 ① 四福音 · ② 四卷深读 · ③ 对照 · 专题 · ④ 教义 · 信经 · ⑤ 记忆 · 影音 · ⑥ 导览 · 来源，组内页面按 1.1–6.2 编号并附一行说明；手机菜单同样按六组编号排列；每页眉标显示所属编号（如 1.1、3.2）。
+  - **三级同步编号目录**：正文标题与左侧目录统一编号——一级「一、二、…」（h2）、二级「1. 2. …」（h3）、三级「1.1 1.2 …」（h4），目录与正文序号完全同步；目录提供「展开到 1级 / 2级 / 3级 / 全部」快捷按钮、筛选与拖动调宽，可隐藏。
+  - **首页改为「四福音书」核心正文**：首页直接进入四福音书实质研读（为何是四卷、圣约历史中的枢纽、全站六大板块），标题为「四福音书」；原首页的导航说明后置为独立的「6.1 阅读导览」页。
+  - **新增「3.2 核心专题」页**：登山宝训与天国伦理（恩典先于命令、八福双翼结构、六个「只是我告诉你们」、主祷文与海德堡要理问答对照）、福音书中的旧约应验总谱（十二处核心弥赛亚预言与四福音应验总表）、橄榄山讲论与改革宗末世观（双重地平线、太 24–25 警醒比喻）。
+  - **正文清理与排版**：删除正文中影响阅读的冗余括号说明与元提示，修复教义页原始经文标记；统一段落与标题间距，卡片与图块排版更整齐。
+  - **经文弹窗**：全站 3121 处经文出处可点按弹出和合本修订版（RCUV 2010），再点同一处即收起；出处审计未包装 0、缺节 0。
+  - **发布前修复**：目录「展开到 1级/2级/3级/全部」按钮因脚本笔误失效，已修复；「以色列→基督→教会」对照样式 `.in` 误作用于所有渐显卡片，导致卡片内边距被改写、对观页「十架七言」序号压住文字，已限定为 `.isr .in`；窄屏下圣经页「影儿与实体」与马可页身份宣告个别长句单行略超宽，收窄内边距；浅色主题目录一级序号与彩色小标题加深，768px「完整标题」记忆图块长标签不再裁切。
+  - **核对与质检**：CCI 信条 132/132 段逐字一致，讲道 6/6，三大信经 3/3，威斯敏斯特 8/8，正文引号 432 处未匹配 0；Playwright 六种宽度（360 / 390 / 768 / 1024 / 1440 / 1920）× 16 页 = 96 项逐一点击展开检查，全部通过（360px 视频·动画页一次在十幕动画切换淡入淡出的瞬间被记为低对比度，复测通过）。滚动性能（390px 手机模拟、CPU 6 倍降速、8 页各滚动 6 秒）：p95 帧间隔 16.7–16.8ms，>33ms 慢帧合计 14 帧（v2.5.0 为 31 帧）。
 
 - **2026-12-25（Asia/Shanghai）· v2.5.0**
   - **修复「日期满足」黑色文字重叠**：历史页「⏳ 日期满足」阶段卡片的标签（🏛️ 波斯、🌐 希腊…）原先误用了 24×24 圆形序号徽章样式（深色字 #1a1300），被挤成竖排黑字并溢出卡片；改为独立的胶囊标签 `.fl-lab`，横排显示、随主题配色。

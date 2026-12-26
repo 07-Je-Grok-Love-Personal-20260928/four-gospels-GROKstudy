@@ -6,3 +6,4 @@ build/perf/lh_*
 
 # Local Netlify folder
 .netlify
+build/qa26/

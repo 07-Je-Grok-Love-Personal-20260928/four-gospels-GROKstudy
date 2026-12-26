@@ -558,8 +558,8 @@ main h4[id]{scroll-margin-top:calc(var(--hh) + 14px)}
 .isrs{display:grid;gap:8px;margin:12px 0}
 .isr{display:grid;grid-template-columns:40px minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
 .isr.ih{background:none;border:0;padding:0 12px;font-size:14px}.isr.ih b:last-child{color:var(--gold)}
-.ii{font-size:24px;text-align:center}.io b{display:block;font-size:14.5px}.io p,.in p{margin:0;font-size:14px;line-height:1.65}
-.io p{color:var(--mut)}.in{padding:8px 10px;border-radius:12px;background:linear-gradient(135deg,rgba(255,201,74,.14),rgba(255,92,147,.10));border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.ii{font-size:24px;text-align:center}.io b{display:block;font-size:14.5px}.io p,.isr .in p{margin:0;font-size:14px;line-height:1.65}
+.io p{color:var(--mut)}.isr .in{padding:8px 10px;border-radius:12px;background:linear-gradient(135deg,rgba(255,201,74,.14),rgba(255,92,147,.10));border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
 .iarr{font-style:normal;color:var(--gold);font-size:20px;text-align:center}
 @media (max-width:640px){.isr{grid-template-columns:32px minmax(0,1fr)}.isr .iarr{display:none}.isr .in{grid-column:2}.isr.ih{display:none}}
 /* 争议经文 */
@@ -971,3 +971,21 @@ main h2{margin-top:34px;margin-bottom:14px}
 main h3{margin-top:22px;margin-bottom:10px}
 main p{margin:0 0 12px}
 main .card p:last-child{margin-bottom:0}
+
+/* v2.6.0：浅色主题目录一级序号与彩色小标题加深，保证不切换主题也可清晰阅读 */
+[data-theme=light] .toc-l li.l1>.tcr .tn{filter:none}
+[data-theme=light] .toc-l li.l1:nth-child(6n+1)>.tcr .tn{color:#7a4a00}
+[data-theme=light] .toc-l li.l1:nth-child(6n+2)>.tcr .tn{color:#a3154f}
+[data-theme=light] .toc-l li.l1:nth-child(6n+3)>.tcr .tn{color:#5b2bbf}
+[data-theme=light] .toc-l li.l1:nth-child(6n+4)>.tcr .tn{color:#0b6558}
+[data-theme=light] .toc-l li.l1:nth-child(6n+5)>.tcr .tn{color:#15499c}
+[data-theme=light] .toc-l li.l1:nth-child(6n)>.tcr .tn{color:#9a3d00}
+[data-theme=light] .ang b,[data-theme=light] .fwl b,[data-theme=light] .mt-b b{color:color-mix(in srgb,var(--gc,var(--c,var(--gold))) 42%,#14100a)}
+[data-theme=light] .fwl b{color:color-mix(in srgb,var(--c,var(--gold)) 42%,#14100a)}
+.wd .wn{background:#b52323;color:#fff}
+
+/* v2.6.0：768px 左右「完整标题」模式个别长标签单行略超宽，略缩字号避免裁切 */
+.im-full .im-t small{font-size:12px}
+
+/* v2.6.0：窄屏下「影儿与实体」对照与马可「身份宣告」引文个别长句单行略超宽，收窄左右内边距留出空间 */
+@media (max-width:430px){.types .type{padding-left:10px;padding-right:10px}.rung{padding-left:10px;padding-right:10px}.rung p{padding-right:0}}
